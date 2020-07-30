@@ -1,1 +1,1 @@
-[Parameters for `acme_srv.cfg`](doc/acme_srv.md)
+[Parameters for `acme_srv.cfg`](../doc/acme_srv.md)
