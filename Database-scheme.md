@@ -1,0 +1,1 @@
+![database scheme](https://github.com/grindsa/acme2certifier/blob/master/docs/database_scheme.png)
