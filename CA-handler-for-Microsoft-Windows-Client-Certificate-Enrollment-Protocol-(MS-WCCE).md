@@ -13,7 +13,8 @@ When using the handler please be aware of the following limitations:
 
 1. Active Directory Certificate Services (AD-CS) must be enabled and configured - of course :-)
 2. The CA handler is using RPC/DCOM to communicate with the CA server. That means that your CA-server must be reachable via TCP port 445.
-3. You need to have a set of credentials with permissions to access the service and enrollment templates
+3. (optional): In case you are installing from RPM or DEB and plan to use kerberos authentication you need an updated [impacket modules of version 0.11 or higher](https://github.com/fortra/impacket) as older versions have issues with the handling of utf8-encoded passwords. If you have no clue from where to get these packaages feel free to use the one being part of [the a2c github repository](https://github.com/grindsa/sbom/tree/main/rpm-repo/RPMs)
+4. You need to have a set of credentials with permissions to access the service and enrollment templates
 
 ## Installation
 
@@ -36,6 +37,7 @@ domain_controller: <ip address of domain controller>
 ca_name: <ca name>
 ca_bundle: <filename>
 template: <template name>
+use_kerberos: False
 ```
 
 - host - hostname of the system providing the enrollment service
@@ -45,7 +47,8 @@ template: <template name>
 - password - password
 - password_variable - *optional* - name of the environment variable containing the password used for service access (a configured `password` parameter in acme_srv.cfg takes precedence)
 - target_domain - *optional* - ads domain name
-- domain_controller - *optional* - IP Address of the domain controller.
+- domain_controller - *optional* - IP Address of the domain controller / dns server.
 - ca_name: - certificate authority name
 - ca_bundle - CA certificate chain in pem format delievered along with the client certificate
 - template - certificate template used for enrollment
+- use_kerberos - use kerboros for authentication; if set to `False` authentication will be done via NTLM. Considering a [Microsoft accouncement from October 2023](https://techcommunity.microsoft.com/t5/windows-it-pro-blog/the-evolution-of-windows-authentication/ba-p/3926848) the usage of Kerberos should be preferred. Nevertheless, for backwards compatibility reasons the default setting is `False`
