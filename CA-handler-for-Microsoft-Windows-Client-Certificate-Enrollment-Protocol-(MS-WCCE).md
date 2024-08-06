@@ -37,7 +37,9 @@ domain_controller: <ip address of domain controller>
 ca_name: <ca name>
 ca_bundle: <filename>
 template: <template name>
+timeout: 5
 use_kerberos: False
+allowed_domainlist: ["example.com", "*.example2.com"]
 ```
 
 - host - hostname of the system providing the enrollment service
@@ -48,7 +50,34 @@ use_kerberos: False
 - password_variable - *optional* - name of the environment variable containing the password used for service access (a configured `password` parameter in acme_srv.cfg takes precedence)
 - target_domain - *optional* - ads domain name
 - domain_controller - *optional* - IP Address of the domain controller / dns server.
-- ca_name: - certificate authority name
+- dns_server - *optional* - IP Address of dns server.
+- ca_name - certificate authority name
 - ca_bundle - CA certificate chain in pem format delievered along with the client certificate
 - template - certificate template used for enrollment
+- timeout - *optional* - enrollment timeout (default: 5)
 - use_kerberos - use kerboros for authentication; if set to `False` authentication will be done via NTLM. Considering a [Microsoft accouncement from October 2023](https://techcommunity.microsoft.com/t5/windows-it-pro-blog/the-evolution-of-windows-authentication/ba-p/3926848) the usage of Kerberos should be preferred. Nevertheless, for backwards compatibility reasons the default setting is `False`
+- allowed_domainlist - *optional* - list of domain-names allowed for enrollment in json format example: ["bar.local$, bar.foo.local]
+
+## Passing a template from client to server
+
+The handler makes use of the [header_info_list feature](header_info.md) allowing an acme-client to specify a template name to be used during certificate enrollment. This feature is disabled by default and must be activate in `acme_srv.cfg` as shown below
+
+```config
+[Order]
+...
+header_info_list: ["HTTP_USER_AGENT"]
+```
+
+The acme-client can then specify the temmplate name as part of its user-agent string.
+
+Example for acme.sh:
+
+```bash
+docker exec -i acme-sh acme.sh --server http://<acme-srv> --issue -d <fqdn> --standalone --useragent template=foo --debug 3 --output-insecure
+```
+
+Example for lego:
+
+```bash
+docker run -i -v $PWD/lego:/.lego/ --rm --name lego goacme/lego -s http://<acme-srv> -a --email "lego@example.com" --user-agent template=foo -d <fqdn> --http run
+```
