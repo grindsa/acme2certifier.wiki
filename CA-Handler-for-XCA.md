@@ -1,5 +1,7 @@
 <!-- markdownlint-disable MD013 -->
+
 <!-- wiki-title CA Handler for XCA -->
+
 # Support for XCA-Based Certificate Authorities
 
 This handler allows **acme2certifier** to store **certificates** and **requests** in an [XCA](https://github.com/chris2511/xca/) SQLite database.
@@ -66,7 +68,7 @@ template_name: XCA template to be applied to CSRs
 
 - **Certificate validity** (`validN`/`validM`)
 - **Basic Constraints** (`ca`)
-- **Key Usage Attributes** (`keyUse`) – Defaults to:  
+- **Key Usage Attributes** (`keyUse`) – Defaults to:
   `digitalSignature, nonRepudiation, keyEncipherment, keyAgreement` if not specified.
 - **Extended Key Usage Attributes** (`eKeyUse`)
 - **CRL Distribution Points** (`crlDist`)
