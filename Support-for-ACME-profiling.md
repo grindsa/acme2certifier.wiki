@@ -1,6 +1,7 @@
 <!-- markdownlint-disable MD013 -->
 
 <!-- wiki-title: Support for ACME profiling -->
+<!-- wiki-category: Features -->
 
 # Support for ACME Profiles Extension
 
@@ -8,7 +9,7 @@ The [Automated Certificate Management Environment (ACME) Profiles Extension draf
 
 acme2certifier supports acme profiling starting from version v0.38.
 
-ACME profiling must be must be specified in `acme_srv.cfg`:
+ACME profiling must be specified in `acme_srv.cfg`:
 
 ```config
 [Order]
@@ -18,10 +19,10 @@ profiles: {"profile1": "http://foo.bar/profile1", "profile2": "http://foo.bar/pr
 Below an example for lego submitting a profile "profile2":
 
 ```bash
-docker run -i -v $PWD/lego:/.lego/ --rm --name lego goacme/lego --tls-skip-verify -s https://<acme-srv> -a --email "lego@example.com" -d <fqdn> --http run --profile profile2
+docker run -i -v $PWD/lego:/.lego/ --rm --name lego goacme/lego run --tls-skip-verify -s https://<acme-srv> -a --email "lego@example.com" -d <fqdn> --http --profile profile2
 ```
 
-acme2certifier will check a submitted profile-name against the list of advertised profiles. If a client submits an order for an unknown profile the order the order will get refused with an "invalidProfile" error. acme2certifier can be configured to skip this check and accept any profile name as long as profiling gets enabled in the config.
+acme2certifier will check a submitted profile-name against the list of advertised profiles. If a client submits an order for an unknown profile, the order will be refused with an "invalidProfile" error. acme2certifier can be configured to skip this check and accept any profile name as long as profiling gets enabled in the config.
 
 ```config
 [Order]
@@ -29,24 +30,24 @@ profiles: {"profile1": "http://foo.bar/profile1", "profile2": "http://foo.bar/pr
 profiles_check_disable: True
 ```
 
-Depending on the CA-handler the profile value replaces a certain value in the CA-handler configuration. The below table provides an overview about the individual paramters:
+Depending on the CA-handler the profile value replaces a certain value in the CA-handler configuration. The table below provides an overview of the individual parameters:
 
 | CA-handler                                                                      | configuration parameter |
 | ------------------------------------------------------------------------------- | ----------------------- |
-| [ACME Handler](acme_ca.md)                                                      | profile                 |
-| [DigiCert® CertCentral](digicert.md)                                            | cert_type               |
-| [EJBCA](ejbca.md)                                                               | cert_profile_name       |
-| [Insta ActiveCMS](asa.md)                                                       | profile_name            |
-| [Microsoft Certificate Enrollment Web Services](mscertsrv.md)                   | template                |
-| [Microsoft Windows Client Certificate Enrollment Protocol (MS-WCCE)](mswcce.md) | template                |
-| [NetGuard Certificate Manager/Insta Certifier](certifier.md)                    | profile_id              |
-| [OpenXPKI](openxpki.md)                                                         | cert_profile_name       |
-| [XCA](xca.md)                                                                   | template_name           |
+| [ACME Handler](ACME-CA-Handler)                                                      | profile                 |
+| [DigiCert® CertCentral](CA-Handler-for-Digicert-CertCentral)                                            | cert_type               |
+| [EJBCA](CA-Handler-for-EJBCA)                                                               | cert_profile_name       |
+| [Insta ActiveCMS](CA-Handler-for-Insta)                                                       | profile_name            |
+| [Microsoft Certificate Enrollment Web Services](CA-Handler-for-Microsoft-Certification-Authority-Web-Enrollment-Service)                   | template                |
+| [Microsoft ICertPassage Remote Protocol (MS-ICPR)](CA-Handler-for-Microsoft-ICertPassage-Remote-Protocol-MS-ICPR)                   | template                |
+| [NetGuard Certificate Manager/Insta Certifier](CA-Handler-for-NetGuard-Certificate-Manager-and-Insta-Certifier)                    | profile_id              |
+| [OpenXPKI](CA-Handler-for-OpenXPKI)                                                         | cert_profile_name       |
+| [XCA](CA-Handler-for-XCA)                                                                   | template_name           |
 
 The profile value will be added to the `profile` column of the orders table. A CA handler can obtail the value using the `eab_profile_header_info_check()` function from `helper.py`.
 
 ```python
-from acme_srv.helper import (
+from acme2certifier.acme_srv.helper import (
     eab_profile_header_info_check,
     ...
 )  # pylint: disable=e0401

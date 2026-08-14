@@ -1,6 +1,7 @@
 <!-- markdownlint-disable  MD013 -->
 
-<!-- wiki-title Dogtag CA Handler Documentation -->
+<!-- wiki-title: Dogtag CA Handler Documentation -->
+<!-- wiki-category: CA Handlers -->
 
 # [Dogtag CA](https://www.dogtagpki.org/) Handler Documentation
 
@@ -74,7 +75,8 @@ The `dogtag_ca_handler` is configured via a configuration file (e.g., `acme_srv.
 
 | Parameter                | Description                                                                                 |
 |--------------------------|---------------------------------------------------------------------------------------------|
-| `handler_file`           | Path to the handler Python file (e.g., `examples/ca_handler/dogtag_ca_handler.py`).         |
+| `handler_module`         | Dotted module path (preferred), e.g. `acme2certifier.cahandlers.dogtag_ca_handler`.        |
+| `handler_file`           | **Deprecated.** Path to the handler Python file. Prefer `handler_module`.                   |
 | `api_host`               | Base URL of the Dogtag CA REST API (e.g., `https://dogtag.acme:8443`).                     |
 | `client_key`             | Path to the user's private key file.                                                        |
 | `client_cert`            | Path to the user's certificate file.                                                        |
@@ -92,7 +94,7 @@ The `dogtag_ca_handler` is configured via a configuration file (e.g., `acme_srv.
 ### Example Configuration
 
 ```yaml
-handler_file: examples/ca_handler/dogtag_ca_handler.py
+handler_module: acme2certifier.cahandlers.dogtag_ca_handler
 api_host: https://dogtag.acme:8443
 client_key: volume/acme/a2c.key
 client_cert: volume/acme/a2c.crt
@@ -112,7 +114,7 @@ profiles: {"caServerCert": "http://foo.bar/caservercert", "Webserver": "http://f
 
 ## Passing a profile from client to server
 
-acme2certifier supports the [Automated Certificate Management Environment (ACME) Profiles Extension draft](acme_profiling.md), allowing an acme-client to specify a `profile` parameter to be submitted to the CA server.
+acme2certifier supports the [Automated Certificate Management Environment (ACME) Profiles Extension draft](Support-for-ACME-profiling), allowing an acme-client to specify a `profile` parameter to be submitted to the CA server.
 
 The list of supported profiles must be configured in `acme_srv.cfg`
 
@@ -129,11 +131,11 @@ docker run -i -v $PWD/lego:/.lego/ --rm --name lego goacme/lego --tls-skip-verif
 
 ## EAB profiling
 
-This handler can use the [eab profiling feature](eab_profiling.md) to allow individual enrollment configuration per acme-account as well as restriction of CN and SANs to be submitted within the CSR. The feature is disabled by default and must be activatedd in `acme_srv.cfg`
+This handler can use the [eab profiling feature](Enrollment-profiling-via-external-account-binding) to allow individual enrollment configuration per acme-account as well as restriction of CN and SANs to be submitted within the CSR. The feature is disabled by default and must be activatedd in `acme_srv.cfg`
 
 ```cfg
 [EABhandler]
-eab_handler_file: examples/eab_handler/kid_profile_handler.py
+eab_handler_module: acme2certifier.eabhandlers.kid_profile_handler
 key_file: <profile_file>
 eab_profiling: True
 

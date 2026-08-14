@@ -1,14 +1,18 @@
 <!-- markdownlint-disable MD013 -->
 
 <!-- wiki-title: Hooks -->
+<!-- wiki-category: Features -->
 
 # Hooks
 
-`acme2certifier` allows for the specification of pre- and post-enrollment hooks. Hooks are disabled by default and must be activated in `acme_srv.cfg` by specifying a file containing the required `Hooks` class and methods.
+`acme2certifier` allows for the specification of pre- and post-enrollment hooks. Hooks are disabled by default and must be activated in `acme_srv.cfg` by specifying `hooks_module` (dotted package name or filesystem path to a `.py` file containing the `Hooks` class).
+
+Prefer `hooks_module`. For custom code, a path is enough (no packaging); see [Custom handlers](How-to-Create-Your-Own-CA-Handler#custom-handlers-path-or-package). The older `hooks_file` option is **deprecated** but still supported; see [Upgrading](Upgrading-acme2certifier).
 
 ```config
 [Hooks]
-hooks_file: examples/hooks/skeleton_hooks.py
+hooks_module: acme2certifier.hookhandlers.skeleton_hooks
+# or: hooks_module: /var/www/acme2certifier/volume/hooks.py
 ```
 
 ## How to Create Your Own Hooks
@@ -19,9 +23,9 @@ Creating your own hook handler is straightforward. All you need to do is create 
 - `post_hook` - Executed after certificate enrollment, regardless of the result.
 - `success_hook` - Executed in case of a successful certificate enrollment; this runs *before* the `post_hook`.
 
-The [skeleton_hooks.py](../examples/hooks/skeleton_hooks.py) file contains a template that can be used to create a customized handler.
+The [skeleton_hooks.py](../acme2certifier/share/skeletons/hooks/skeleton_hooks.py) file contains a template that can be used to create a customized handler.
 
-Further there is an [Email Hook](../examples/hooks/email_hooks.py) sending emails in case of successful or failed certificate enrollments.
+There is also a built-in [Email Hook](../acme2certifier/hookhandlers/email_hooks.py) (`acme2certifier.hookhandlers.email_hooks`) that sends emails on successful or failed certificate enrollments.
 
 The following code describes the different input parameters provided by `acme2certifier`, as well as the expected return values:
 
@@ -74,4 +78,4 @@ By default, certificate enrollment/renewal is aborted (and `acme2certifier` retu
 
 If the `post_hook` throws an exception, the error is logged, but it has no effect on the enrollment/renewal process. That is, the process completes successfully as long as no other errors occur.
 
-This behavior can be controlled through the configuration options `allow_pre_hook_failure`, `allow_post_hook_failure`, and `allow_success_hook_failure`. See [the configuration table](acme_srv.md#configuration-options-for-acme2certifier) for more details.
+This behavior can be controlled through the configuration options `allow_pre_hook_failure`, `allow_post_hook_failure`, and `allow_success_hook_failure`. See [the configuration table](Configuration-options-for-acme2certifier#configuration-options-for-acme2certifier) for more details.
