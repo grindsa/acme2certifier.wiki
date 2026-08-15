@@ -1,17 +1,18 @@
 <!-- markdownlint-disable  MD013 -->
 
-<!-- wiki-title: How to build an acme2certifier cluster on Ubuntu 24.04 -->
-<!-- wiki-category: High Availability -->
+<!-- wiki-title # How to build an acme2certifier cluster on Ubuntu 22.04 -->
 
-# How to build an acme2certifier cluster on Ubuntu 24.04
+# How to build an acme2certifier cluster on Ubuntu 22.04
 
-This tutorial describes the configuration of a two-node acme2certifier cluster running in active/active configuration. Although both nodes are active at the same time and provide proxy services via different IP addresses, database, configuration, and runtime objects will be replicated among the nodes.
+<table align="right"><tr><td valign="top"><p><strong>Navigation</strong></p><ul><li><a href="Home">Home</a></li><li><strong>Other</strong><ul><li><a href="ACME-CA-handler">ACME CA handler</a></li><li><a href="Asynchronous-Mode-async_mode-in-acme2certifier">Asynchronous Mode (`async_mode`) in acme2certifier</a></li><li><a href="CA-Handler-for-an-OpenSSL-based-CA-Stored-on-Local-File-System">CA Handler for an OpenSSL-based CA Stored on Local File System</a></li><li><a href="CA-handler-for-Digicert-CertCentral">CA handler for Digicert CertCentral</a></li><li><a href="CA-handler-for-EJBCA">CA handler for EJBCA</a></li><li><a href="CA-handler-for-Entrust-ECS-Enterprise">CA handler for Entrust ECS Enterprise</a></li><li><a href="CA-handler-for-Insta">CA handler for Insta</a></li><li><a href="CA-Handler-for-Microsoft-Certification-Authority-Web-Enrollment-Service">CA Handler for Microsoft Certification Authority Web Enrollment Service</a></li><li><a href="CA-Handler-for-Microsoft-Windows-Client-Certificate-Enrollment-Protocol-MS-WCCE">CA Handler for Microsoft Windows Client Certificate Enrollment Protocol (MS-WCCE)</a></li><li><a href="CA-Handler-for-NetGuard-Certificate-Lifecycle-Manager">CA Handler for NetGuard Certificate Lifecycle Manager</a></li><li><a href="CA-handler-for-NetGuard-Certificate-Manager-and-Insta-Certifier">CA handler for NetGuard Certificate Manager and Insta Certifier</a></li><li><a href="CA-Handler-for-OpenXPKI">CA Handler for OpenXPKI</a></li><li><a href="CA-Handler-for-XCA">CA Handler for XCA</a></li><li><a href="CA-handler-using-CMPv2-protocol">CA handler using CMPv2 protocol</a></li><li><a href="CA-handler-using-EST-protocol">CA handler using EST protocol</a></li><li><a href="CA-Polling-to-Check-Pending-Enrollment-Requests">CA Polling to Check Pending Enrollment Requests</a></li><li><a href="CA-Trigger">CA Trigger</a></li><li><a href="Configuration-options-for-acme2certifier">Configuration options for acme2certifier</a></li><li><a href="Containerized-installation">Containerized installation</a></li><li><a href="Containerized-Installation-Using-Apache2-or-Nginx-as-Web-Server-with-WSGI-or-Django">Containerized Installation Using Apache2 or Nginx as Web Server with WSGI or Django</a></li><li><a href="DEB-Installation-on-Ubuntu-22.04">DEB Installation on Ubuntu 22.04</a></li><li><a href="Enrollment-of-End-User-Certificates-according-to-RFC8823">Enrollment of End-User Certificates according to RFC8823</a></li><li><a href="Enrollment-profiling-via-external-account-binding">Enrollment profiling via external account binding</a></li><li><a href="Example-commands-for-acme-clients">Example commands for acme clients</a></li><li><a href="External-Account-Binding">External Account Binding</a></li><li><a href="Hashicorp-Vault-PKI-CA-handler">Hashicorp Vault PKI CA-handler</a></li><li><a href="Hooks">Hooks</a></li><li><a href="How-to-build-an-acme2certifier-cluster-on-Alma-Linux-9">How to build an acme2certifier cluster on Alma Linux 9</a></li><li><a href="How-to-build-an-acme2certifier-cluster-on-Ubuntu-22.04">How to build an acme2certifier cluster on Ubuntu 22.04</a></li><li><a href="How-to-contribute-to-this-project">How to contribute to this project</a></li><li><a href="How-to-Create-Your-Own-CA-Handler">How to Create Your Own CA Handler</a></li><li><a href="Installation-on-Apache2-Running-on-Ubuntu-22.04">Installation on Apache2 Running on Ubuntu 22.04</a></li><li><a href="Installation-on-NGINX-Running-on-Alma-Linux-9">Installation on NGINX Running on Alma Linux 9</a></li><li><a href="Installation-on-Nginx-Running-on-Ubuntu-22.04">Installation on Nginx Running on Ubuntu 22.04</a></li><li><a href="Pass-Information-from-ACME-Client-to-CA-Handler">Pass Information from ACME Client to CA Handler</a></li><li><a href="Prevalidated-Domain-List-Feature-for-ACME-Authorization">Prevalidated Domain List Feature for ACME Authorization</a></li><li><a href="Proxy-Support-in-acme2certifier">Proxy Support in acme2certifier</a></li><li><a href="Reporting-and-Housekeeping">Reporting and Housekeeping</a></li><li><a href="RPM-Installation-on-AlmaLinux-9">RPM Installation on AlmaLinux 9</a></li><li><a href="SOAP-CA-Handler-Prototype">SOAP CA Handler Prototype</a></li><li><a href="Support-for-ACME-profiling">Support for ACME profiling</a></li><li><a href="Support-for-External-Databases">Support for External Databases</a></li><li><a href="Support-for-TNAuthList-Identifier-and-tkauth-01-Challenges">Support for TNAuthList Identifier and tkauth-01 Challenges</a></li><li><a href="Upgrading-acme2certifier">Upgrading acme2certifier</a></li><li><a href="Using-cert-manager-to-enroll-certificate-in-Kubernetes-environments">Using cert manager to enroll certificate in Kubernetes environments</a></li></ul></li></ul></td></tr></table>
+
+This tutorial describes the configuration of a two-node acme2certifier cluster running in active/active configuration. Although both nodes are active at the same time and provide proxy services via different IP addresses, database, configuration and and runtime objects will be replicated among the nodes.
 
 This setup requires the switch to a different database engine as SQLite, which is the default a2c backend, is not designed to handle concurrent write access, which can happen in an active/active setup. Thus, [MariaDB](https://mariadb.org/) will be used. Configuration files and runtime objects will be replicated using [Lsyncd](https://github.com/lsyncd/lsyncd). The following diagram depicts the application stack to be used.
 
 ![architecture](a2c-ubuntu-loadbalancing.png "architecture")
 
-The guide is written for **Ubuntu 24.04**, however adapting to other Linux distributions should not be difficult. There is also a guide for [Alma Linux 9](How-to-build-an-acme2certifier-cluster-on-Alma-Linux-9) available
+The guide is written for **Ubuntu 22.04**, however adapting to other Linux distributions should not be difficult. There is also a guide for [Alma Linux 9](How-to-build-an-acme2certifier-cluster-on-Alma-Linux-9) available
 
 ## Preparation
 
@@ -474,14 +475,14 @@ sudo apt-get install -y ./acme2certifier_<version>-1_all.deb
 - Copy and activate apache2 configuration file
 
 ```bash
-sudo cp /var/www/acme2certifier/share/apache2/apache_django.conf /etc/apache2/sites-available/acme2certifier.conf
+sudo cp /var/www/acme2certifier/examples/apache2/apache_django.conf /etc/apache2/sites-available/acme2certifier.conf
 sudo a2ensite acme2certifier
 ```
 
 - Copy and activate apache2 ssl configuration file (optional)
 
 ```bash
-sudo cp /var/www/acme2certifier/share/apache2/apache_django_ssl.conf /etc/apache2/sites-available/acme2certifier_ssl.conf
+sudo cp /var/www/acme2certifier/examples/apache2/apache_django_ssl.conf /etc/apache2/sites-available/acme2certifier_ssl.conf
 sudo a2ensite acme2certifier_ssl
 ```
 
@@ -492,13 +493,11 @@ sudo a2dissite 000-default.conf
 sudo a2dissite default-ssl
 ```
 
-- configure the Django DB handler (optional MySQL settings template)
+- copy the django handler and the django directory structure
 
 ```bash
-# in acme_srv.cfg under [DBhandler]:
-#   handler: django
-sudo cp /var/www/acme2certifier/examples/django/settings.py \
-  /var/www/acme2certifier/acme2certifier/django_project/settings.py
+sudo cp /var/www/acme2certifier/examples/db_handler/django_handler.py /var/www/acme2certifier/acme_srv/db_handler.py
+sudo cp -R /var/www/acme2certifier/examples/django/* /var/www/acme2certifier/
 ```
 
 - move the acme2certifier configuration file `acme_srv.cfg` into the mirrored directory and create a symbolic link
@@ -534,11 +533,11 @@ FLUSH PRIVILEGES;
 - generate a new django secret-key and note it down
 
 ```bash
-python3 -m acme2certifier.tools.a2c_django_secret_keygen
+python3 /var/www/acme2certifier/tools/django_secret_keygen.py
 +%*lei)yj9b841=2d5(u)a&7*uwi@l99$(*&ong@g*p1%q)g$e
 ```
 
-- modify `/var/www/acme2certifier/acme2certifier/django_project/settings.py` and
+- modify `/var/www/acme2certifier/acme2certifier/settings.py` and
   - insert the secret-key created in the previous step
   - update the 'ALLOWED_HOSTS'- section with both ip-address and fqdn of the node
   - configure a connection to mariadb as shown below
@@ -569,7 +568,7 @@ DATABASES = {
 
 ```cfg
 [CAhandler]
-handler_module: acme2certifier.cahandlers.openssl_ca_handler
+handler_file: /var/www/acme2certifier/examples/ca_handler/openssl_ca_handler.py
 ca_cert_chain_list: ["/var/www/acme2certifier/volume/root-ca-cert.pem"]
 issuing_ca_key: /var/www/acme2certifier/volume/ca/sub-ca-key.pk8
 issuing_ca_key_passphrase_variable: OPENSSL_PASSPHRASE
@@ -586,14 +585,15 @@ cn_enforce: True
 
 ```bash
 cd /var/www/acme2certifier
-sudo a2c-manage migrate
-sudo a2c-manage loaddata status
+sudo python3 manage.py makemigrations
+sudo python3 manage.py migrate
+sudo python3 manage.py loaddata acme_srv/fixture/status.yaml
 ```
 
 - run the django_update script
 
 ```bash
-sudo python3 -m acme2certifier.tools.a2c_django_update
+sudo python3 /var/www/acme2certifier/tools/django_update.py
 ```
 
 - restart the apache2 service
@@ -602,7 +602,7 @@ sudo python3 -m acme2certifier.tools.a2c_django_update
 sudo systemctl restart apache2.service
 ```
 
-- Test the server by accessing the directory resource
+- Test the server by accessing the directory ressource
 
 ```bash
 curl http://ub2204-c1.bar.local/directory
@@ -617,11 +617,11 @@ curl http://ub2204-c1.bar.local/directory
 - generate a new django secret and note it down
 
 ```bash
-python3 -m acme2certifier.tools.a2c_django_secret_keygen
+python3 /var/www/acme2certifier/tools/django_secret_keygen.py
 5@@wlvvi!hb(6qc%*77j55@jt8ib4^f1o&+pz-^z*#v3e7u3o!
 ```
 
-- modify `/var/www/acme2certifier/acme2certifier/django_project/settings.py` and
+- modify `/var/www/acme2certifier/acme2certifier/settings.py` and
   - insert a secret key created in the previous step
   - update the 'ALLOWED_HOSTS'- section with both IP-Adress and fqdn of the node
   - configure a connection to mariadb as shown below
@@ -654,7 +654,7 @@ DATABASES = {
 sudo systemctl restart apache2.service
 ```
 
-- Test the server by accessing the directory resource
+- Test the server by accessing the directory ressource
 
 ```bash
 curl http://ub2204-c2.bar.local/directory
@@ -671,11 +671,11 @@ curl http://ub2204-c2.bar.local/directory
 - Example for enrollment from ub2204-c1
 
 ```bash
- docker run -i -p 80:80 -v $PWD/lego:/.lego/ --rm --name lego --network acme goacme/lego run --tls-skip-verify -s https://ub2204-c1.bar.local -a --email "lego@example.com" -d lego01.bar.local --http
+ docker run -i -p 80:80 -v $PWD/lego:/.lego/ --rm --name lego --network acme goacme/lego --tls-skip-verify -s https://ub2204-c1.bar.local -a --email "lego@example.com" -d lego01.bar.local --http run
 ```
 
 - Example for enrollment from ub2204-c2
 
 ```bash
- docker run -i -p 80:80 -v $PWD/lego:/.lego/ --rm --name lego --network acme goacme/lego run --tls-skip-verify -s https://ub2204-c2.bar.local -a --email "lego@example.com" -d lego01.bar.local --http
+ docker run -i -p 80:80 -v $PWD/lego:/.lego/ --rm --name lego --network acme goacme/lego --tls-skip-verify -s https://ub2204-c2.bar.local -a --email "lego@example.com" -d lego01.bar.local --http run
 ```

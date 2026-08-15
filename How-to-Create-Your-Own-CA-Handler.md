@@ -1,56 +1,25 @@
 <!-- markdownlint-disable MD013 -->
 
-<!-- wiki-title: How to Create Your Own CA Handler -->
-<!-- wiki-category: CA Handlers -->
+<!-- wiki-title How to Create Your Own CA Handler -->
 
 # How to Create Your Own CA Handler
 
-Built-in CA handlers ship as package modules. Prefer configuring them with `handler_module` (for example `acme2certifier.cahandlers.openssl_ca_handler`). For a custom out-of-tree handler, set `handler_module` to the **filesystem path** of the `.py` file The older `handler_file` option is **deprecated** but still supported; see [Upgrading](Upgrading-acme2certifier).
+<table align="right"><tr><td valign="top"><p><strong>Navigation</strong></p><ul><li><a href="Home">Home</a></li><li><strong>Other</strong><ul><li><a href="ACME-CA-handler">ACME CA handler</a></li><li><a href="Asynchronous-Mode-async_mode-in-acme2certifier">Asynchronous Mode (`async_mode`) in acme2certifier</a></li><li><a href="CA-Handler-for-an-OpenSSL-based-CA-Stored-on-Local-File-System">CA Handler for an OpenSSL-based CA Stored on Local File System</a></li><li><a href="CA-handler-for-Digicert-CertCentral">CA handler for Digicert CertCentral</a></li><li><a href="CA-handler-for-EJBCA">CA handler for EJBCA</a></li><li><a href="CA-handler-for-Entrust-ECS-Enterprise">CA handler for Entrust ECS Enterprise</a></li><li><a href="CA-handler-for-Insta">CA handler for Insta</a></li><li><a href="CA-Handler-for-Microsoft-Certification-Authority-Web-Enrollment-Service">CA Handler for Microsoft Certification Authority Web Enrollment Service</a></li><li><a href="CA-Handler-for-Microsoft-Windows-Client-Certificate-Enrollment-Protocol-MS-WCCE">CA Handler for Microsoft Windows Client Certificate Enrollment Protocol (MS-WCCE)</a></li><li><a href="CA-Handler-for-NetGuard-Certificate-Lifecycle-Manager">CA Handler for NetGuard Certificate Lifecycle Manager</a></li><li><a href="CA-handler-for-NetGuard-Certificate-Manager-and-Insta-Certifier">CA handler for NetGuard Certificate Manager and Insta Certifier</a></li><li><a href="CA-Handler-for-OpenXPKI">CA Handler for OpenXPKI</a></li><li><a href="CA-Handler-for-XCA">CA Handler for XCA</a></li><li><a href="CA-handler-using-CMPv2-protocol">CA handler using CMPv2 protocol</a></li><li><a href="CA-handler-using-EST-protocol">CA handler using EST protocol</a></li><li><a href="CA-Polling-to-Check-Pending-Enrollment-Requests">CA Polling to Check Pending Enrollment Requests</a></li><li><a href="CA-Trigger">CA Trigger</a></li><li><a href="Configuration-options-for-acme2certifier">Configuration options for acme2certifier</a></li><li><a href="Containerized-installation">Containerized installation</a></li><li><a href="Containerized-Installation-Using-Apache2-or-Nginx-as-Web-Server-with-WSGI-or-Django">Containerized Installation Using Apache2 or Nginx as Web Server with WSGI or Django</a></li><li><a href="DEB-Installation-on-Ubuntu-22.04">DEB Installation on Ubuntu 22.04</a></li><li><a href="Enrollment-of-End-User-Certificates-according-to-RFC8823">Enrollment of End-User Certificates according to RFC8823</a></li><li><a href="Enrollment-profiling-via-external-account-binding">Enrollment profiling via external account binding</a></li><li><a href="Example-commands-for-acme-clients">Example commands for acme clients</a></li><li><a href="External-Account-Binding">External Account Binding</a></li><li><a href="Hashicorp-Vault-PKI-CA-handler">Hashicorp Vault PKI CA-handler</a></li><li><a href="Hooks">Hooks</a></li><li><a href="How-to-build-an-acme2certifier-cluster-on-Alma-Linux-9">How to build an acme2certifier cluster on Alma Linux 9</a></li><li><a href="How-to-build-an-acme2certifier-cluster-on-Ubuntu-22.04">How to build an acme2certifier cluster on Ubuntu 22.04</a></li><li><a href="How-to-contribute-to-this-project">How to contribute to this project</a></li><li><a href="How-to-Create-Your-Own-CA-Handler">How to Create Your Own CA Handler</a></li><li><a href="Installation-on-Apache2-Running-on-Ubuntu-22.04">Installation on Apache2 Running on Ubuntu 22.04</a></li><li><a href="Installation-on-NGINX-Running-on-Alma-Linux-9">Installation on NGINX Running on Alma Linux 9</a></li><li><a href="Installation-on-Nginx-Running-on-Ubuntu-22.04">Installation on Nginx Running on Ubuntu 22.04</a></li><li><a href="Pass-Information-from-ACME-Client-to-CA-Handler">Pass Information from ACME Client to CA Handler</a></li><li><a href="Prevalidated-Domain-List-Feature-for-ACME-Authorization">Prevalidated Domain List Feature for ACME Authorization</a></li><li><a href="Proxy-Support-in-acme2certifier">Proxy Support in acme2certifier</a></li><li><a href="Reporting-and-Housekeeping">Reporting and Housekeeping</a></li><li><a href="RPM-Installation-on-AlmaLinux-9">RPM Installation on AlmaLinux 9</a></li><li><a href="SOAP-CA-Handler-Prototype">SOAP CA Handler Prototype</a></li><li><a href="Support-for-ACME-profiling">Support for ACME profiling</a></li><li><a href="Support-for-External-Databases">Support for External Databases</a></li><li><a href="Support-for-TNAuthList-Identifier-and-tkauth-01-Challenges">Support for TNAuthList Identifier and tkauth-01 Challenges</a></li><li><a href="Upgrading-acme2certifier">Upgrading acme2certifier</a></li><li><a href="Using-cert-manager-to-enroll-certificate-in-Kubernetes-environments">Using cert manager to enroll certificate in Kubernetes environments</a></li></ul></li></ul></td></tr></table>
 
-Creating your own CA handler should be straightforward. All you need to do is create a Python module with a `CAhandler` class that contains the following methods required by `acme2certifier`:
+Creating your own CA handler should be straightforward. All you need to do is create a `ca_handler.py` file with a `CAhandler` class that contains the following methods required by `acme2certifier`:
 
 - **`enroll`**: Enrolls a new certificate from the CA server.
 - **[`poll`](CA-Polling-to-Check-Pending-Enrollment-Requests)**: Polls a pending certificate request from the CA server.
 - **`revoke`**: Revokes an existing certificate on the CA server.
 - **[`trigger`](CA-Trigger)**: Processes triggers sent by the CA server.
 
-The [`skeleton_ca_handler.py`](../acme2certifier/share/skeletons/ca_handler/skeleton_ca_handler.py) file provides a template that you can use to create customized CA handlers.
-
-## Custom handlers: path or package
-
-`handler_module` accepts either:
-
-| Value | How it loads |
-| --- | --- |
-| Dotted import path | `importlib.import_module` (built-ins and installed packages) |
-| Filesystem path (absolute, relative with `/`, or ending in `.py`) | Load from that file (recommended for customer handlers) |
-
-**Out-of-tree / Docker volume (recommended for custom code):**
-
-```ini
-[CAhandler]
-handler_module: /var/www/acme2certifier/volume/ca_handler.py
-```
-
-Place the file on the volume (or any readable path), fix imports to `from acme2certifier.acme_srv.helper import …`, and point `handler_module` at it. No package layout, no `PYTHONPATH` export.
-
-**Built-in or installable package:**
-
-```ini
-[CAhandler]
-handler_module: acme2certifier.cahandlers.openssl_ca_handler
-# or: myorg.handlers.custom_ca_handler
-```
-
-Until **1.0**, `handler_file: /path/to/handler.py` still works but emits a deprecation warning — migrate to `handler_module` with the same path.
+The [`skeleton_ca_handler.py`](../examples/ca_handler/skeleton_ca_handler.py) file provides a template that you can use to create customized CA handlers.
 
 The following skeleton outlines the input parameters received by `acme2certifier`, as well as the expected return values:
 
 ```python
 class CAhandler:
     """CA handler"""
-
-    supports_trigger = False
 
     def __init__(self, debug=None, logger=None):
         """
@@ -130,11 +99,6 @@ class CAhandler:
         #     cert_bundle - Certificate chain in PEM format
         #     cert_raw - Certificate in ASN.1 (binary) format, base64 encoded
 
-        # Handlers that implement a real trigger must also set:
-        #     supports_trigger = True
-        # on the CAhandler class. Otherwise /trigger stays disabled even when
-        # [Trigger] enabled = True in acme_srv.cfg.
-
         self.logger.debug("CAhandler.trigger()")
         ...
         self.logger.debug("CAhandler.trigger() ended with error: {0}".format(error))
@@ -145,4 +109,4 @@ class CAhandler:
 
 You can add additional methods as needed. Additionally, you can configure `acme_srv.cfg` to customize the behavior of the CA handler.
 
-For further details, check [`acme2certifier.cahandlers.certifier_ca_handler`](../acme2certifier/cahandlers/certifier_ca_handler.py), especially the `_config_load()` method.
+For further details, check [`certifier_ca_handler.py`](../examples/ca_handler/certifier_ca_handler.py), especially the `_config_load()` method.

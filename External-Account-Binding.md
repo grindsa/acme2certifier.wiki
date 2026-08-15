@@ -1,19 +1,20 @@
 <!-- markdownlint-disable MD013 -->
 
 <!-- wiki-title: External Account Binding -->
-<!-- wiki-category: Features -->
 
 # External Account Binding
+
+<table align="right"><tr><td valign="top"><p><strong>Navigation</strong></p><ul><li><a href="Home">Home</a></li><li><strong>Other</strong><ul><li><a href="ACME-CA-handler">ACME CA handler</a></li><li><a href="Asynchronous-Mode-async_mode-in-acme2certifier">Asynchronous Mode (`async_mode`) in acme2certifier</a></li><li><a href="CA-Handler-for-an-OpenSSL-based-CA-Stored-on-Local-File-System">CA Handler for an OpenSSL-based CA Stored on Local File System</a></li><li><a href="CA-handler-for-Digicert-CertCentral">CA handler for Digicert CertCentral</a></li><li><a href="CA-handler-for-EJBCA">CA handler for EJBCA</a></li><li><a href="CA-handler-for-Entrust-ECS-Enterprise">CA handler for Entrust ECS Enterprise</a></li><li><a href="CA-handler-for-Insta">CA handler for Insta</a></li><li><a href="CA-Handler-for-Microsoft-Certification-Authority-Web-Enrollment-Service">CA Handler for Microsoft Certification Authority Web Enrollment Service</a></li><li><a href="CA-Handler-for-Microsoft-Windows-Client-Certificate-Enrollment-Protocol-MS-WCCE">CA Handler for Microsoft Windows Client Certificate Enrollment Protocol (MS-WCCE)</a></li><li><a href="CA-Handler-for-NetGuard-Certificate-Lifecycle-Manager">CA Handler for NetGuard Certificate Lifecycle Manager</a></li><li><a href="CA-handler-for-NetGuard-Certificate-Manager-and-Insta-Certifier">CA handler for NetGuard Certificate Manager and Insta Certifier</a></li><li><a href="CA-Handler-for-OpenXPKI">CA Handler for OpenXPKI</a></li><li><a href="CA-Handler-for-XCA">CA Handler for XCA</a></li><li><a href="CA-handler-using-CMPv2-protocol">CA handler using CMPv2 protocol</a></li><li><a href="CA-handler-using-EST-protocol">CA handler using EST protocol</a></li><li><a href="CA-Polling-to-Check-Pending-Enrollment-Requests">CA Polling to Check Pending Enrollment Requests</a></li><li><a href="CA-Trigger">CA Trigger</a></li><li><a href="Configuration-options-for-acme2certifier">Configuration options for acme2certifier</a></li><li><a href="Containerized-installation">Containerized installation</a></li><li><a href="Containerized-Installation-Using-Apache2-or-Nginx-as-Web-Server-with-WSGI-or-Django">Containerized Installation Using Apache2 or Nginx as Web Server with WSGI or Django</a></li><li><a href="DEB-Installation-on-Ubuntu-22.04">DEB Installation on Ubuntu 22.04</a></li><li><a href="Enrollment-of-End-User-Certificates-according-to-RFC8823">Enrollment of End-User Certificates according to RFC8823</a></li><li><a href="Enrollment-profiling-via-external-account-binding">Enrollment profiling via external account binding</a></li><li><a href="Example-commands-for-acme-clients">Example commands for acme clients</a></li><li><a href="External-Account-Binding">External Account Binding</a></li><li><a href="Hashicorp-Vault-PKI-CA-handler">Hashicorp Vault PKI CA-handler</a></li><li><a href="Hooks">Hooks</a></li><li><a href="How-to-build-an-acme2certifier-cluster-on-Alma-Linux-9">How to build an acme2certifier cluster on Alma Linux 9</a></li><li><a href="How-to-build-an-acme2certifier-cluster-on-Ubuntu-22.04">How to build an acme2certifier cluster on Ubuntu 22.04</a></li><li><a href="How-to-contribute-to-this-project">How to contribute to this project</a></li><li><a href="How-to-Create-Your-Own-CA-Handler">How to Create Your Own CA Handler</a></li><li><a href="Installation-on-Apache2-Running-on-Ubuntu-22.04">Installation on Apache2 Running on Ubuntu 22.04</a></li><li><a href="Installation-on-NGINX-Running-on-Alma-Linux-9">Installation on NGINX Running on Alma Linux 9</a></li><li><a href="Installation-on-Nginx-Running-on-Ubuntu-22.04">Installation on Nginx Running on Ubuntu 22.04</a></li><li><a href="Pass-Information-from-ACME-Client-to-CA-Handler">Pass Information from ACME Client to CA Handler</a></li><li><a href="Prevalidated-Domain-List-Feature-for-ACME-Authorization">Prevalidated Domain List Feature for ACME Authorization</a></li><li><a href="Proxy-Support-in-acme2certifier">Proxy Support in acme2certifier</a></li><li><a href="Reporting-and-Housekeeping">Reporting and Housekeeping</a></li><li><a href="RPM-Installation-on-AlmaLinux-9">RPM Installation on AlmaLinux 9</a></li><li><a href="SOAP-CA-Handler-Prototype">SOAP CA Handler Prototype</a></li><li><a href="Support-for-ACME-profiling">Support for ACME profiling</a></li><li><a href="Support-for-External-Databases">Support for External Databases</a></li><li><a href="Support-for-TNAuthList-Identifier-and-tkauth-01-Challenges">Support for TNAuthList Identifier and tkauth-01 Challenges</a></li><li><a href="Upgrading-acme2certifier">Upgrading acme2certifier</a></li><li><a href="Using-cert-manager-to-enroll-certificate-in-Kubernetes-environments">Using cert manager to enroll certificate in Kubernetes environments</a></li></ul></li></ul></td></tr></table>
 
 External Account Binding (EAB) allows an ACME account to use authorizations granted to an external, non-ACME account. This enables `acme2certifier` to handle issuance scenarios that cannot yet be fully automated, such as issuing Extended Validation (EV) certificates.
 
 To enable EAB, the Certificate Authority (CA) operator must provide both the ACME client and `acme2certifier` with a Key Identifier (`kid`) and a MAC key (`mac_key`). These credentials authenticate `NewAccount` requests.
 
-`kid` and `mac_key` are loaded into `acme2certifier` via a plugin-based mechanism. Built-in EAB handlers live under `acme2certifier.eabhandlers` and are configured with `eab_handler_module` (preferred). For a custom out-of-tree handler, set `eab_handler_module` to the filesystem path of the `.py` file (same rules as [CA handlers](How-to-Create-Your-Own-CA-Handler#custom-handlers-path-or-package)). The older `eab_handler_file` option is **deprecated** but still supported; see [Upgrading](Upgrading-acme2certifier). Skeleton templates remain under `acme2certifier/share/skeletons/eab_handler/`.
+`kid` and `mac_key` are loaded into `acme2certifier` via a plugin-based mechanism. By default, two plugins are available in the `example/eab_handler` directory.
 
 Key identifiers are included in reports generated by the [Housekeeping](Reporting-and-Housekeeping) class.
 
-By default `acme2certifier` validates, during each ACME transaction, whether the EAB credentials used to create the ACME account remain valid. If this check fails, `acme2certifier` stops processing the transaction. This check can be disabled by the configuration option `eabkid_check_disable` in `acme_srv.cfg`.
+By deafault `acme2certifier` validates, during each ACME transaction, whether the EAB credentials used to create the ACME account remain valid. If this check fails, `acme2certifier` stops processing the transaction. This check can be disabled by the configuration option `eabkid_check_disable` in `a<me_srv.cfg`.
 
 ```ini
 [EABhandler]
@@ -21,41 +22,14 @@ By default `acme2certifier` validates, during each ACME transaction, whether the
 eabkid_check_disable: True
 ```
 
-## eab_strict_mode
-
-The `eab_strict_mode` parameter is configured in the `[EABhandler]` section of `acme_srv.cfg`.
-
-```ini
-[EABhandler]
-eab_strict_mode: True|False
-```
-
-Default value: `True`
-
-Behavior when `eab_strict_mode = True` (strict mode):
-
-- Account creation requires `externalAccountBinding` in the `newAccount` request.
-- Accounts without stored EAB credentials (`eab_kid`) are treated as unauthorized during message validation.
-- Directory metadata advertises EAB as required via `meta.externalAccountRequired = true` when EAB is enabled.
-
-Behavior when `eab_strict_mode = False` (mixed mode):
-
-- `newAccount` may be accepted without `externalAccountBinding`.
-- Message validation allows accounts without `eab_kid` (unless other checks fail).
-- Directory metadata still shows EAB capability, but indicates it is not mandatory via `meta.externalAccountRequired = false`.
-
-> Security note: `eab_strict_mode = False` is an intentional mixed-enrollment mode.
-> Use it only when open or hybrid onboarding is desired. If EAB must be mandatory
-> for all account registrations, set `eab_strict_mode = True`.
-
 ## File Handler
 
 The `eab_file_handler.py` script allows `kid` and `mac_key` to be loaded from a CSV file. To activate this handler, configure the `EABhandler` section in `acme_srv.cfg` as follows:
 
 ```ini
 [EABhandler]
-eab_handler_module: acme2certifier.eabhandlers.file_handler
-key_file: acme2certifier/share/skeletons/eab_handler/key_file.csv
+eab_handler_file: examples/eab_handler/file_handler.py
+key_file: examples/eab_handler/key_file.csv
 ```
 
 The `key_file` must be in CSV format, with `kid` in the first column and `mac_key` (Base64 encoded) in the second column:
@@ -74,8 +48,8 @@ The `eab_json_handler.py` script allows `kid` and `mac_key` (Base64 encoded) to 
 
 ```ini
 [EABhandler]
-eab_handler_module: acme2certifier.eabhandlers.json_handler
-key_file: acme2certifier/share/skeletons/eab_handler/key_file.json
+eab_handler_file: examples/eab_handler/json_handler.py
+key_file: examples/eab_handler/key_file.json
 ```
 
 The `key_file` should contain key-value pairs in JSON format:
@@ -89,116 +63,14 @@ The `key_file` should contain key-value pairs in JSON format:
 }
 ```
 
-## SQL Handler
-
-The `sql_handler.py` script allows `kid` and `mac_key` (Base64 encoded) to be loaded from a database. SQL Handler supports PostgreSQL and SQL Server database systems.
-
-Using a database for storing EAB credentials is useful in use cases where many `acme2certifier` instances use the same credentials, for example in data centers using load balancing. Instead of maintaining multiple JSON files, credentials can be maintained using a single database instance.
-
-Using a database is beneficial also when rotating and managing `kid/mac_key` pairs in more complex scenarios, with the addition of an `account` table that can maintain information about the account related to each key.
-
-It is recommended to use the same [external database](Support-for-External-Databases) for both `acme2certifier` and EAB.
-
-### Database Schema
-
-The database schema includes two tables, one for actual credentials used by `acme2certifier` and another for managing accounts and credentials. Any number of credentials can be related to a single account. Only the credentials table is actually used by `acme2certifier`.
-
-Schemas for the database systems differ in relation to fields that are used to maintain JSON data. SQL Server has `NVARCHAR` type for that, whereas PostgreSQL has `JSONB`. Schemas also have a status column to indicate if the credentials are active or not (value is 0 or 1).
-
-#### When Using PostgreSQL
-
-Create a database and then these two tables. See [Usage](#usage) for entering some data in the tables. Then, [configure acme_srv.cfg](#activate-handler) with the database credentials that you have.
-
-```sql
-CREATE TABLE account (
-    id SERIAL PRIMARY KEY,
-    name VARCHAR(127) NOT NULL,
-    contact VARCHAR(127)
-);
-
-CREATE TABLE credentials (
-    id SERIAL PRIMARY KEY,
-    account_id INT NOT NULL REFERENCES account (id),
-    key_id VARCHAR(63) NOT NULL,
-    profile JSONB,
-    description VARCHAR(255),
-    status SMALLINT NOT NULL
-);
-```
-
-#### When Using SQL Server
-
-Create a database and then these two tables. See [Usage](#usage) for entering some data in the tables. Then, [configure acme_srv.cfg](#activate-handler) with the database credentials that you have.
-
-```sql
-CREATE TABLE account (
-    id INT IDENTITY(1,1) PRIMARY KEY,
-    name NVARCHAR(127) NOT NULL,
-    contact NVARCHAR(127)
-);
-
-CREATE TABLE credentials (
-    id INT IDENTITY(1,1) PRIMARY KEY,
-    account_id INT NOT NULL REFERENCES account (id),
-    key_id NVARCHAR(63) NOT NULL,
-    profile NVARCHAR(MAX),
-    description NVARCHAR(255),
-    status TINYINT NOT NULL
-);
-```
-
-### Usage
-
-In the simplest scenario, the database will have one account that all the keys are related to.
-
-```sql
-INSERT INTO account (name, contact)
-  VALUES ('myaccount', 'contact@myaccount.com');
-```
-
-The `profile` column in `credentials` table should contain JSON data in the same format as it is used in JSON Handler.
-
-Example:
-
-```sql
-INSERT INTO credentials (account_id, key_id, description, profile, status)
-  VALUES (
-    (SELECT id FROM account WHERE account.name = 'myaccount'),
-    'keyid_03',
-    'mykey',
-    '{
-        "hmac": "YW5kX2ZpbmFsbHlfdGhlX2xhc3RfaG1hY19rZXlfd2hpY2hfaXNfbG9uZ2VyX3RoYW5fMjU2X2JpdHNfYW5kX3Nob3VsZF93b3Jr",
-        "authorization": {
-            "prevalidated_domainlist": ["www.example.com"]
-        }
-    }',
-    1
-  );
-```
-
-### Activate Handler
-
-To activate this handler, configure the `EABhandler` section in `acme_srv.cfg` as follows. For `db_system`, enter either `mssql` or `postgres`.
-
-```ini
-[EABhandler]
-eab_profiling: True
-eab_handler_module: acme2certifier.eabhandlers.sql_handler
-db_system: mssql, postgres
-db_host:
-db_name:
-db_user:
-db_password:
-```
-
 ## Keyfile Verification
 
-To check the consistency of the keyfile, use the EAB check utility:
+To check the consistency of the keyfile, use the `tools/eab_chk.py` utility:
 
 ```bash
-usage: a2c-eab-chk [-h] -c CONFIGFILE [-d] [-v] [-vv] [-k KEYID | -s]
+usage: eab_chk.py [-h] -c CONFIGFILE [-d] [-v] [-vv] [-k KEYID | -s]
 
-a2c-eab-chk - verify eab keyfile
+eab_chk.py - verify eab keyfile
 
 options:
   -h, --help            show this help message and exit
@@ -212,10 +84,10 @@ options:
   -s, --summary         summary
 ```
 
-Prefer `python3 -m acme2certifier.tools.a2c_eab_chk` :
+Example usage:
 
 ```bash
-python3 -m acme2certifier.tools.a2c_eab_chk -c /var/www/acme2certifier/acme_srv/acme_srv.cfg -v
+python /var/www/acme2certifier/tools/eab_chk.py -c /var/www/acme2certifier/acme_srv/acme_srv.cfg -v
 ```
 
 Example output:
@@ -234,7 +106,7 @@ Creating a custom EAB handler is straightforward. You need to create a `handler.
 
 The `allowed_domains_check` method is optional and can be used to customize the [`allowed_domainlist_check()` function](https://github.com/grindsa/acme2certifier/blob/master/acme_srv/helper.py#L1641).
 
-The [skeleton_eab_handler.py](../acme2certifier/share/skeletons/eab_handler/skeleton_eab_handler.py) provides a template for creating a custom handler.
+The [skeleton_eab_handler.py](../examples/eab_handler/skeleton_eab_handler.py) provides a template for creating a custom handler.
 
 Below is an example of the class structure:
 

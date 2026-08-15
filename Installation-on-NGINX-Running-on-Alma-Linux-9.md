@@ -1,206 +1,157 @@
 <!-- markdownlint-disable MD013 MD014 MD029 -->
 
 <!-- wiki-title: Installation on NGINX Running on Alma Linux 9 -->
-<!-- wiki-category: Installation -->
 
 # Installation on NGINX Running on Alma Linux 9
 
-Install `acme2certifier` from PyPI into a virtualenv under **`/opt/acme2certifier`** and serve it with Nginx + uWSGI. The same flow applies to RHEL 9 / Rocky / CentOS Stream with EPEL.
+<table align="right"><tr><td valign="top"><p><strong>Navigation</strong></p><ul><li><a href="Home">Home</a></li><li><strong>Other</strong><ul><li><a href="ACME-CA-handler">ACME CA handler</a></li><li><a href="Asynchronous-Mode-async_mode-in-acme2certifier">Asynchronous Mode (`async_mode`) in acme2certifier</a></li><li><a href="CA-Handler-for-an-OpenSSL-based-CA-Stored-on-Local-File-System">CA Handler for an OpenSSL-based CA Stored on Local File System</a></li><li><a href="CA-handler-for-Digicert-CertCentral">CA handler for Digicert CertCentral</a></li><li><a href="CA-handler-for-EJBCA">CA handler for EJBCA</a></li><li><a href="CA-handler-for-Entrust-ECS-Enterprise">CA handler for Entrust ECS Enterprise</a></li><li><a href="CA-handler-for-Insta">CA handler for Insta</a></li><li><a href="CA-Handler-for-Microsoft-Certification-Authority-Web-Enrollment-Service">CA Handler for Microsoft Certification Authority Web Enrollment Service</a></li><li><a href="CA-Handler-for-Microsoft-Windows-Client-Certificate-Enrollment-Protocol-MS-WCCE">CA Handler for Microsoft Windows Client Certificate Enrollment Protocol (MS-WCCE)</a></li><li><a href="CA-Handler-for-NetGuard-Certificate-Lifecycle-Manager">CA Handler for NetGuard Certificate Lifecycle Manager</a></li><li><a href="CA-handler-for-NetGuard-Certificate-Manager-and-Insta-Certifier">CA handler for NetGuard Certificate Manager and Insta Certifier</a></li><li><a href="CA-Handler-for-OpenXPKI">CA Handler for OpenXPKI</a></li><li><a href="CA-Handler-for-XCA">CA Handler for XCA</a></li><li><a href="CA-handler-using-CMPv2-protocol">CA handler using CMPv2 protocol</a></li><li><a href="CA-handler-using-EST-protocol">CA handler using EST protocol</a></li><li><a href="CA-Polling-to-Check-Pending-Enrollment-Requests">CA Polling to Check Pending Enrollment Requests</a></li><li><a href="CA-Trigger">CA Trigger</a></li><li><a href="Configuration-options-for-acme2certifier">Configuration options for acme2certifier</a></li><li><a href="Containerized-installation">Containerized installation</a></li><li><a href="Containerized-Installation-Using-Apache2-or-Nginx-as-Web-Server-with-WSGI-or-Django">Containerized Installation Using Apache2 or Nginx as Web Server with WSGI or Django</a></li><li><a href="DEB-Installation-on-Ubuntu-22.04">DEB Installation on Ubuntu 22.04</a></li><li><a href="Enrollment-of-End-User-Certificates-according-to-RFC8823">Enrollment of End-User Certificates according to RFC8823</a></li><li><a href="Enrollment-profiling-via-external-account-binding">Enrollment profiling via external account binding</a></li><li><a href="Example-commands-for-acme-clients">Example commands for acme clients</a></li><li><a href="External-Account-Binding">External Account Binding</a></li><li><a href="Hashicorp-Vault-PKI-CA-handler">Hashicorp Vault PKI CA-handler</a></li><li><a href="Hooks">Hooks</a></li><li><a href="How-to-build-an-acme2certifier-cluster-on-Alma-Linux-9">How to build an acme2certifier cluster on Alma Linux 9</a></li><li><a href="How-to-build-an-acme2certifier-cluster-on-Ubuntu-22.04">How to build an acme2certifier cluster on Ubuntu 22.04</a></li><li><a href="How-to-contribute-to-this-project">How to contribute to this project</a></li><li><a href="How-to-Create-Your-Own-CA-Handler">How to Create Your Own CA Handler</a></li><li><a href="Installation-on-Apache2-Running-on-Ubuntu-22.04">Installation on Apache2 Running on Ubuntu 22.04</a></li><li><a href="Installation-on-NGINX-Running-on-Alma-Linux-9">Installation on NGINX Running on Alma Linux 9</a></li><li><a href="Installation-on-Nginx-Running-on-Ubuntu-22.04">Installation on Nginx Running on Ubuntu 22.04</a></li><li><a href="Pass-Information-from-ACME-Client-to-CA-Handler">Pass Information from ACME Client to CA Handler</a></li><li><a href="Prevalidated-Domain-List-Feature-for-ACME-Authorization">Prevalidated Domain List Feature for ACME Authorization</a></li><li><a href="Proxy-Support-in-acme2certifier">Proxy Support in acme2certifier</a></li><li><a href="Reporting-and-Housekeeping">Reporting and Housekeeping</a></li><li><a href="RPM-Installation-on-AlmaLinux-9">RPM Installation on AlmaLinux 9</a></li><li><a href="SOAP-CA-Handler-Prototype">SOAP CA Handler Prototype</a></li><li><a href="Support-for-ACME-profiling">Support for ACME profiling</a></li><li><a href="Support-for-External-Databases">Support for External Databases</a></li><li><a href="Support-for-TNAuthList-Identifier-and-tkauth-01-Challenges">Support for TNAuthList Identifier and tkauth-01 Challenges</a></li><li><a href="Upgrading-acme2certifier">Upgrading acme2certifier</a></li><li><a href="Using-cert-manager-to-enroll-certificate-in-Kubernetes-environments">Using cert manager to enroll certificate in Kubernetes environments</a></li></ul></li></ul></td></tr></table>
 
-> **Not supported on EL8:** AlmaLinux / RHEL / Rocky 8 ship Python 3.6 as `python3`. The PyPI package requires **Python ≥ 3.7** (and a modern `setuptools` build). Use **EL9** for this install path, or the [RPM packages](RPM-Installation-on-AlmaLinux-RHEL-Rocky) where EL8 is still covered separately.
+The setup is designed so that uWSGI serves `acme2certifier`, while NGINX acts as a reverse proxy for better connection handling.
 
-uWSGI serves the application; Nginx is the reverse proxy.
+A [ready-made shell script](../examples/install_scripts/a2c-centos9-nginx.sh) performing the tasks below can be found in the `examples/install_scripts` directory.
 
-**Other install guides:** [Apache2 on Ubuntu](Installation-from-PyPI-on-Apache2-Ubuntu) · [Nginx on Ubuntu](Installation-on-Nginx-Running-on-Ubuntu-24.04)
-
-## Automated install script
-
-[`examples/install_scripts/a2c-rel-nginx.sh`](../examples/install_scripts/a2c-rel-nginx.sh)
+## 1. Download and Extract the Archive
 
 ```bash
-chmod a+rx examples/install_scripts/a2c-rel-nginx.sh
-./examples/install_scripts/a2c-rel-nginx.sh --mode wsgi --from-source
-./examples/install_scripts/a2c-rel-nginx.sh --mode wsgi
-./examples/install_scripts/a2c-rel-nginx.sh --mode django --version 0.45.dev1
+cd /tmp
+curl https://codeload.github.com/grindsa/acme2certifier/tar.gz/refs/heads/master -o a2c-master.tgz
+tar xvfz a2c-master.tgz
+cd /tmp/acme2certifier-master
 ```
 
-| Option | Meaning |
-| --- | --- |
-| `--mode wsgi\|django` | DB backend + matching uWSGI `module` (default: `wsgi`) |
-| `--version VERSION` | `pip` pin |
-| `--pre` | allow pre-releases |
-| `--from-source` | `pip install .` from the current checkout (into the venv) |
-
-App root is always `/opt/acme2certifier`. The remainder of this guide is the manual equivalent of that script.
-
-## 1. Install system packages
+## 2. Install Required Packages
 
 ```bash
-sudo dnf install -y epel-release   # or: yum install -y epel-release
-sudo dnf install -y \
-  nginx uwsgi uwsgi-plugin-python3 \
-  python3 python3-pip python3-devel gcc tar curl openssl \
-  policycoreutils-python-utils checkpolicy \
-  krb5-workstation krb5-libs krb5-devel procps-ng
+sudo yum install -y epel-release
+sudo yum update -y
+sudo yum install -y python-pip nginx python3-uwsgidecorators.x86_64 tar uwsgi-plugin-python3 policycoreutils-python-utils
 ```
 
-## 2. Create app root and venv
+## 3. Set Up the Project Directory
 
 ```bash
-sudo mkdir -p /opt/acme2certifier/volume /run/uwsgi
-sudo python3 -m venv /opt/acme2certifier/venv
-sudo /opt/acme2certifier/venv/bin/pip install -U pip
+sudo mkdir /opt/acme2certifier
 ```
 
-## 3. Install acme2certifier
+## 4. Install Required Python Modules
 
 ```bash
-sudo /opt/acme2certifier/venv/bin/pip install acme2certifier
-# Django: sudo ... pip install 'acme2certifier[django]'
-# pre-release: sudo ... pip install 'acme2certifier==0.45.dev1'
+sudo pip install -r /opt/acme2certifier/requirements.txt
 ```
 
-## 4. Deploy config and WSGI entry
+## 5. Configure `acme2certifier`
+
+1. Create a configuration file `acme_srv.cfg` in `/opt/acme2certifier/acme_srv/`, or use the example stored in the `examples` directory.
+1. Modify the [configuration file](Configuration-options-for-acme2certifier) according to your needs.
+1. Set the `handler_file` parameter in `acme_srv.cfg`, or copy the appropriate CA handler from `/opt/acme2certifier/examples/ca_handler/` to `/opt/acme2certifier/acme_srv/ca_handler.py`.
+1. Configure the connection to your CA server. [Example for Insta Certifier](CA-handler-for-NetGuard-Certificate-Manager-and-Insta-Certifier).
+
+## 6. Activate the WSGI Database Handler
 
 ```bash
-SHARE=$(/opt/acme2certifier/venv/bin/python -c \
-  "import acme2certifier.share as s, pathlib; print(pathlib.Path(s.__file__).parent)")
-A2C=$(/opt/acme2certifier/venv/bin/python -c \
-  "import acme2certifier, pathlib; print(pathlib.Path(acme2certifier.__file__).parent)")
-
-sudo cp "$SHARE/acme_srv.cfg" /opt/acme2certifier/acme_srv.cfg
-sudo mkdir -p /opt/acme2certifier/acme_srv
-sudo ln -sfn /opt/acme2certifier/acme_srv.cfg /opt/acme2certifier/acme_srv/acme_srv.cfg
+sudo cp /opt/acme2certifier/examples/db_handler/wsgi_handler.py /opt/acme2certifier/acme_srv/db_handler.py
 ```
 
-Edit `/opt/acme2certifier/acme_srv.cfg`:
-
-```ini
-[DBhandler]
-handler: wsgi
-# handler: django
-dbfile: /opt/acme2certifier/acme_srv.db
-
-[CAhandler]
-handler_module: acme2certifier.cahandlers.openssl_ca_handler
-# plus CA-specific options — see acme_srv.md
-```
-
-**WSGI mode:**
+## 7. Copy the WSGI Application File
 
 ```bash
-sudo cp "$SHARE/acme2certifier_wsgi.py" /opt/acme2certifier/
-# uWSGI module = acme2certifier_wsgi:application
+sudo cp /opt/acme2certifier/examples/acme2certifier_wsgi.py /opt/acme2certifier/
 ```
 
-**Django mode:**
+## 8. Set Correct Permissions
 
 ```bash
-sudo ln -sfn "$A2C" /opt/acme2certifier/acme2certifier
-# uWSGI module = acme2certifier.django_project.wsgi:application
-export ACME_SRV_CONFIGFILE=/opt/acme2certifier/acme_srv.cfg
-export ACME2CERTIFIER_BASE_DIR=/opt/acme2certifier
-sudo -E /opt/acme2certifier/venv/bin/a2c-manage migrate
-sudo -E /opt/acme2certifier/venv/bin/a2c-manage loaddata status
+sudo chmod a+x /opt/acme2certifier/acme_srv
+sudo chown -R nginx /opt/acme2certifier/acme_srv
 ```
 
-## 5. uWSGI ini
-
-Create `/opt/acme2certifier/acme2certifier.ini` (socket under `/run/uwsgi`, user `nginx`):
-
-```ini
-[uwsgi]
-plugins = python3
-virtualenv = /opt/acme2certifier/venv
-chdir = /opt/acme2certifier
-module = acme2certifier_wsgi:application
-# django: module = acme2certifier.django_project.wsgi:application
-master = true
-processes = 5
-uid = nginx
-gid = nginx
-socket = /run/uwsgi/acme.sock
-chown-socket = nginx
-chmod-socket = 660
-vacuum = true
-die-on-term = true
-disable-logging = true
-enable-threads = true
-env = ACME_SRV_CONFIGFILE=/opt/acme2certifier/acme_srv.cfg
-env = ACME2CERTIFIER_BASE_DIR=/opt/acme2certifier
-```
-
-## 6. Nginx configs (`/etc/nginx/conf.d/`)
+## 9. Test `acme2certifier` by Starting the Application
 
 ```bash
-sudo cp "$SHARE/nginx/nginx_acme_srv.conf" /etc/nginx/conf.d/nginx_acme_srv.conf
-sudo cp "$SHARE/nginx/nginx_acme_srv_ssl.conf" /etc/nginx/conf.d/nginx_acme_srv_ssl.conf
-# rewrite TLS paths from the Ubuntu-oriented defaults to /opt
-sudo sed -i 's|/var/www/acme2certifier|/opt/acme2certifier|g' \
-  /etc/nginx/conf.d/nginx_acme_srv.conf \
-  /etc/nginx/conf.d/nginx_acme_srv_ssl.conf
-sudo rm -f /etc/nginx/conf.d/default.conf
+cd /opt/acme2certifier
+sudo uwsgi --http-socket :8000 --plugin python3 --wsgi-file acme2certifier_wsgi.py
 ```
 
-TLS files:
+## 10. Verify Directory Access
 
-- `/opt/acme2certifier/volume/acme2certifier_cert.pem`
-- `/opt/acme2certifier/volume/acme2certifier_key.pem`
-
-## 7. systemd unit for uWSGI
+Run the following command in a parallel session to confirm that everything is working:
 
 ```bash
-sudo tee /etc/systemd/system/acme2certifier.service >/dev/null <<'EOF'
-[Unit]
-Description=uWSGI instance to serve acme2certifier
-After=network.target
-
-[Service]
-RuntimeDirectory=uwsgi
-User=nginx
-Group=nginx
-WorkingDirectory=/opt/acme2certifier
-Environment=PATH=/opt/acme2certifier/venv/bin:/usr/bin
-Environment=ACME_SRV_CONFIGFILE=/opt/acme2certifier/acme_srv.cfg
-Environment=ACME2CERTIFIER_BASE_DIR=/opt/acme2certifier
-ExecStart=/usr/sbin/uwsgi --ini /opt/acme2certifier/acme2certifier.ini
-Restart=on-failure
-Type=notify
-NotifyAccess=all
-
-[Install]
-WantedBy=multi-user.target
-EOF
-# if uwsgi is only at /usr/bin/uwsgi, adjust ExecStart accordingly
+curl http://127.0.0.1:8000/directory
 ```
 
-## 8. SELinux (Nginx ↔ uWSGI socket)
+Expected response:
+
+```json
+{
+  "newAccount": "http://127.0.0.1:8000/acme_srv/newaccount",
+  "fa8b347d3849421ebc4b234205418805": "https://community.letsencrypt.org/t/adding-random-entries-to-the-directory/33417",
+  "keyChange": "http://127.0.0.1:8000/acme_srv/key-change",
+  "newNonce": "http://127.0.0.1:8000/acme_srv/newnonce",
+  "meta": {
+    "home": "https://github.com/grindsa/acme2certifier",
+    "author": "grindsa <grindelsack@gmail.com>"
+  },
+  "newOrder": "http://127.0.0.1:8000/acme_srv/neworders",
+  "revokeCert": "http://127.0.0.1:8000/acme_srv/revokecert"
+}
+```
+
+## 11. Set Up uWSGI
+
+1. Create a uWSGI configuration file, or use the one stored in `examples/nginx`:
 
 ```bash
-sudo cp "$SHARE/nginx/acme2certifier.te" ./acme2certifier.te
-sudo checkmodule -M -m -o acme2certifier.mod acme2certifier.te
+sudo cp examples/nginx/acme2certifier.ini /opt/acme2certifier
+```
+
+2. Enable the Python3 module in the uWSGI configuration file:
+
+```bash
+echo "plugins = python3" | sudo tee -a examples/nginx/acme2certifier.ini
+```
+
+3. Create a Systemd Unit File for uWSGI, or use the one in `examples/nginx`:
+
+```bash
+sudo cp examples/nginx/uwsgi.service /etc/systemd/system/
+sudo systemctl enable uwsgi.service
+```
+
+4. Start uWSGI as a service:
+
+```bash
+sudo systemctl start uwsgi
+```
+
+## 12. Configure NGINX as a Reverse Proxy
+
+1. Use the example stored in `examples/nginx` and modify it as needed:
+
+```bash
+sudo cp examples/nginx/nginx_acme.conf /etc/nginx/conf.d/acme.conf
+```
+
+2. Restart NGINX:
+
+```bash
+sudo systemctl restart nginx
+```
+
+## 13. Adapt SELinux Configuration
+
+Apply a customized policy to allow NGINX to communicate with uWSGI over Unix sockets:
+
+```bash
+sudo checkmodule -M -m -o acme2certifier.mod examples/nginx/acme2certifier.te
 sudo semodule_package -o acme2certifier.pp -m acme2certifier.mod
 sudo semodule -i acme2certifier.pp
 ```
 
-## 9. Permissions and start
+## 14. Test the Server
 
 ```bash
-sudo chown -R nginx:nginx /opt/acme2certifier
-sudo chmod a+x /opt/acme2certifier/acme_srv
-sudo nginx -t
-sudo systemctl daemon-reload
-sudo systemctl enable --now acme2certifier nginx
-sudo systemctl restart acme2certifier nginx
-curl -sS http://127.0.0.1/directory
+curl http://<your-server-name>/directory
 ```
 
-## Related
-
-- Install script: [`a2c-rel-nginx.sh`](../examples/install_scripts/a2c-rel-nginx.sh)
-- [Apache2 + mod_wsgi (Ubuntu / PyPI)](Installation-from-PyPI-on-Apache2-Ubuntu)
-- [Nginx + uWSGI (Ubuntu)](Installation-on-Nginx-Running-on-Ubuntu-24.04)
-- [Support for External Databases (Django)](Support-for-External-Databases)
-- [acme_srv.cfg options](Configuration-options-for-acme2certifier)
-- [Upgrading](Upgrading-acme2certifier)
-- Example CA: [Insta Certifier](CA-Handler-for-NetGuard-Certificate-Manager-and-Insta-Certifier)
+The above command may result in an error if the SELinux configuration still needs adjustment.
