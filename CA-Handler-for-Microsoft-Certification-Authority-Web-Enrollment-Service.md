@@ -1,10 +1,77 @@
 <!-- markdownlint-disable MD013 MD014 -->
 
-<!-- wiki-title CA Handler for Microsoft Certification Authority Web Enrollment Service -->
+<!-- wiki-title: CA Handler for Microsoft Certification Authority Web Enrollment Service -->
+<!-- wiki-category: CA Handlers -->
 
 # CA Handler for Microsoft Certification Authority Web Enrollment Service
 
-<table align="right"><tr><td valign="top"><p><strong>Navigation</strong></p><ul><li><a href="Home">Home</a></li><li><strong>Other</strong><ul><li><a href="ACME-CA-handler">ACME CA handler</a></li><li><a href="Asynchronous-Mode-async_mode-in-acme2certifier">Asynchronous Mode (`async_mode`) in acme2certifier</a></li><li><a href="CA-Handler-for-an-OpenSSL-based-CA-Stored-on-Local-File-System">CA Handler for an OpenSSL-based CA Stored on Local File System</a></li><li><a href="CA-handler-for-Digicert-CertCentral">CA handler for Digicert CertCentral</a></li><li><a href="CA-handler-for-EJBCA">CA handler for EJBCA</a></li><li><a href="CA-handler-for-Entrust-ECS-Enterprise">CA handler for Entrust ECS Enterprise</a></li><li><a href="CA-handler-for-Insta">CA handler for Insta</a></li><li><a href="CA-Handler-for-Microsoft-Certification-Authority-Web-Enrollment-Service">CA Handler for Microsoft Certification Authority Web Enrollment Service</a></li><li><a href="CA-Handler-for-Microsoft-Windows-Client-Certificate-Enrollment-Protocol-MS-WCCE">CA Handler for Microsoft Windows Client Certificate Enrollment Protocol (MS-WCCE)</a></li><li><a href="CA-Handler-for-NetGuard-Certificate-Lifecycle-Manager">CA Handler for NetGuard Certificate Lifecycle Manager</a></li><li><a href="CA-handler-for-NetGuard-Certificate-Manager-and-Insta-Certifier">CA handler for NetGuard Certificate Manager and Insta Certifier</a></li><li><a href="CA-Handler-for-OpenXPKI">CA Handler for OpenXPKI</a></li><li><a href="CA-Handler-for-XCA">CA Handler for XCA</a></li><li><a href="CA-handler-using-CMPv2-protocol">CA handler using CMPv2 protocol</a></li><li><a href="CA-handler-using-EST-protocol">CA handler using EST protocol</a></li><li><a href="CA-Polling-to-Check-Pending-Enrollment-Requests">CA Polling to Check Pending Enrollment Requests</a></li><li><a href="CA-Trigger">CA Trigger</a></li><li><a href="Configuration-options-for-acme2certifier">Configuration options for acme2certifier</a></li><li><a href="Containerized-installation">Containerized installation</a></li><li><a href="Containerized-Installation-Using-Apache2-or-Nginx-as-Web-Server-with-WSGI-or-Django">Containerized Installation Using Apache2 or Nginx as Web Server with WSGI or Django</a></li><li><a href="DEB-Installation-on-Ubuntu-22.04">DEB Installation on Ubuntu 22.04</a></li><li><a href="Enrollment-of-End-User-Certificates-according-to-RFC8823">Enrollment of End-User Certificates according to RFC8823</a></li><li><a href="Enrollment-profiling-via-external-account-binding">Enrollment profiling via external account binding</a></li><li><a href="Example-commands-for-acme-clients">Example commands for acme clients</a></li><li><a href="External-Account-Binding">External Account Binding</a></li><li><a href="Hashicorp-Vault-PKI-CA-handler">Hashicorp Vault PKI CA-handler</a></li><li><a href="Hooks">Hooks</a></li><li><a href="How-to-build-an-acme2certifier-cluster-on-Alma-Linux-9">How to build an acme2certifier cluster on Alma Linux 9</a></li><li><a href="How-to-build-an-acme2certifier-cluster-on-Ubuntu-22.04">How to build an acme2certifier cluster on Ubuntu 22.04</a></li><li><a href="How-to-contribute-to-this-project">How to contribute to this project</a></li><li><a href="How-to-Create-Your-Own-CA-Handler">How to Create Your Own CA Handler</a></li><li><a href="Installation-on-Apache2-Running-on-Ubuntu-22.04">Installation on Apache2 Running on Ubuntu 22.04</a></li><li><a href="Installation-on-NGINX-Running-on-Alma-Linux-9">Installation on NGINX Running on Alma Linux 9</a></li><li><a href="Installation-on-Nginx-Running-on-Ubuntu-22.04">Installation on Nginx Running on Ubuntu 22.04</a></li><li><a href="Pass-Information-from-ACME-Client-to-CA-Handler">Pass Information from ACME Client to CA Handler</a></li><li><a href="Prevalidated-Domain-List-Feature-for-ACME-Authorization">Prevalidated Domain List Feature for ACME Authorization</a></li><li><a href="Proxy-Support-in-acme2certifier">Proxy Support in acme2certifier</a></li><li><a href="Reporting-and-Housekeeping">Reporting and Housekeeping</a></li><li><a href="RPM-Installation-on-AlmaLinux-9">RPM Installation on AlmaLinux 9</a></li><li><a href="SOAP-CA-Handler-Prototype">SOAP CA Handler Prototype</a></li><li><a href="Support-for-ACME-profiling">Support for ACME profiling</a></li><li><a href="Support-for-External-Databases">Support for External Databases</a></li><li><a href="Support-for-TNAuthList-Identifier-and-tkauth-01-Challenges">Support for TNAuthList Identifier and tkauth-01 Challenges</a></li><li><a href="Upgrading-acme2certifier">Upgrading acme2certifier</a></li><li><a href="Using-cert-manager-to-enroll-certificate-in-Kubernetes-environments">Using cert manager to enroll certificate in Kubernetes environments</a></li></ul></li></ul></td></tr></table>
+**Navigation**
+
+- [Home](Home)
+- **Installation**
+  - [Containerized installation](Containerized-installation)
+  - [Containerized Installation Using Apache2 or Nginx as Web Server with WSGI or Django](Containerized-Installation-Using-Apache2-or-Nginx-as-Web-Server-with-WSGI-or-Django)
+  - [DEB Installation on Ubuntu / Debian](DEB-Installation-on-Ubuntu-Debian)
+  - [Installation from PyPI on Apache2 (Ubuntu)](Installation-from-PyPI-on-Apache2-Ubuntu)
+  - [Installation on NGINX Running on Alma Linux 9](Installation-on-NGINX-Running-on-Alma-Linux-9)
+  - [Installation on Nginx Running on Ubuntu 24.04](Installation-on-Nginx-Running-on-Ubuntu-24.04)
+  - [Manual Installation Guide for acme2certifier](Manual-Installation-Guide-for-acme2certifier)
+  - [Migrate WSGI to Django](Migrate-WSGI-to-Django)
+  - [RPM Installation on AlmaLinux / RHEL / Rocky](RPM-Installation-on-AlmaLinux-RHEL-Rocky)
+  - [Upgrading acme2certifier](Upgrading-acme2certifier)
+  - [Using cert manager to enroll certificate in Kubernetes environments](Using-cert-manager-to-enroll-certificate-in-Kubernetes-environments)
+- **High Availability**
+  - [How to build an acme2certifier cluster on Alma Linux 9](How-to-build-an-acme2certifier-cluster-on-Alma-Linux-9)
+  - [How to build an acme2certifier cluster on Ubuntu 24.04](How-to-build-an-acme2certifier-cluster-on-Ubuntu-24.04)
+- **CA Handlers**
+  - [ACME CA Handler](ACME-CA-Handler)
+  - [CA Handler for an OpenSSL-based CA Stored on Local File System](CA-Handler-for-an-OpenSSL-based-CA-Stored-on-Local-File-System)
+  - [CA Handler for Digicert CertCentral](CA-Handler-for-Digicert-CertCentral)
+  - [CA Handler for EJBCA](CA-Handler-for-EJBCA)
+  - [CA Handler for Entrust ECS Enterprise](CA-Handler-for-Entrust-ECS-Enterprise)
+  - [CA Handler for Insta](CA-Handler-for-Insta)
+  - [CA Handler for Microsoft Certification Authority Web Enrollment Service](CA-Handler-for-Microsoft-Certification-Authority-Web-Enrollment-Service)
+  - [CA Handler for Microsoft ICertPassage Remote Protocol (MS-ICPR)](CA-Handler-for-Microsoft-ICertPassage-Remote-Protocol-MS-ICPR)
+  - [CA Handler for Microsoft Windows Client Certificate Enrollment Protocol (MS-WCCE)](CA-Handler-for-Microsoft-Windows-Client-Certificate-Enrollment-Protocol-MS-WCCE)
+  - [CA Handler for NetGuard Certificate Lifecycle Manager](CA-Handler-for-NetGuard-Certificate-Lifecycle-Manager)
+  - [CA Handler for NetGuard Certificate Manager and Insta Certifier](CA-Handler-for-NetGuard-Certificate-Manager-and-Insta-Certifier)
+  - [CA Handler for OpenXPKI](CA-Handler-for-OpenXPKI)
+  - [CA Handler for XCA](CA-Handler-for-XCA)
+  - [CA Handler using CMPv2 protocol](CA-Handler-using-CMPv2-protocol)
+  - [CA Handler using EST protocol](CA-Handler-using-EST-protocol)
+  - [Dogtag CA Handler Documentation](Dogtag-CA-Handler-Documentation)
+  - [FreeIPA CA Handler User Documentation](FreeIPA-CA-Handler-User-Documentation)
+  - [Hashicorp Vault PKI CA Handler](Hashicorp-Vault-PKI-CA-Handler)
+  - [How to Create Your Own CA Handler](How-to-Create-Your-Own-CA-Handler)
+  - [SOAP CA Handler Prototype](SOAP-CA-Handler-Prototype)
+- **Features**
+  - [Asynchronous Mode (`async_mode`) in acme2certifier](Asynchronous-Mode-async_mode-in-acme2certifier)
+  - [Dry Run Mode](Dry-Run-Mode)
+  - [Enrollment of End-User Certificates according to RFC8823](Enrollment-of-End-User-Certificates-according-to-RFC8823)
+  - [Enrollment profiling via external account binding](Enrollment-profiling-via-external-account-binding)
+  - [Experimental ACME dns-persist-01 Challenge Support](Experimental-ACME-dns-persist-01-Challenge-Support)
+  - [External Account Binding](External-Account-Binding)
+  - [Hooks](Hooks)
+  - [Pass Information from ACME Client to CA Handler](Pass-Information-from-ACME-Client-to-CA-Handler)
+  - [Prevalidated Domain/IP/Email List Features for ACME Authorization](Prevalidated-Domain-IP-Email-List-Features-for-ACME-Authorization)
+  - [Proxy Support in acme2certifier](Proxy-Support-in-acme2certifier)
+  - [Support for ACME profiling](Support-for-ACME-profiling)
+  - [Support for External Databases](Support-for-External-Databases)
+  - [Support for TNAuthList Identifier and tkauth-01 Challenges](Support-for-TNAuthList-Identifier-and-tkauth-01-Challenges)
+- **Configuration**
+  - [Configuration options for acme2certifier](Configuration-options-for-acme2certifier)
+  - [Example commands for acme clients](Example-commands-for-acme-clients)
+  - [Logging in acme2certifier](Logging-in-acme2certifier)
+- **Operations**
+  - [CA Polling to Check Pending Enrollment Requests](CA-Polling-to-Check-Pending-Enrollment-Requests)
+  - [CA Trigger](CA-Trigger)
+  - [Reporting and Housekeeping](Reporting-and-Housekeeping)
+- **Development**
+  - [How to contribute to this project](How-to-contribute-to-this-project)
+- **Other**
+  - [How to setup a development environment](How-to-setup-a-development-environment)
+
+---
 
 This CA handler uses Microsoft's [Certification Authority Web Enrollment Service](<https://docs.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/hh831649(v=ws.11)>) for certificate enrollment. It also utilizes a modified version of the Python library [magnuswatn](https://github.com/magnuswatn/)/[certsrv](https://github.com/magnuswatn/certsrv) to communicate with the enrollment service.
 
@@ -45,7 +112,7 @@ curl -I --user <user>:<password> -k https://<host>/certsrv/
 ```bash
 export KRB5_CONFIG=<path>/krb5.conf
 kinit <username>
-curl --negotiate -u: <user>:<password> -k https://<host>/certsrv/
+curl --negotiate -u <user>:<password> -k https://<host>/certsrv/
 ```
 
 If the service is accessible, the response should return status code **200**:
@@ -62,11 +129,25 @@ X-Powered-By: ASP.NET
 
 ### Extended Protection for Authentication (EPA) Configuration
 
-When using GSSAPI (Kerberos) authentication, you may encounter issues if the Microsoft Certificate Services Web Enrollment Service has Extended Protection for Authentication (EPA) set to "Required". The current `requests-gssapi` library does not support EPA in "Required" mode, and the [developers are working on implementing this feature](https://github.com/pythongssapi/requests-gssapi/pull/57).
+When using GSSAPI (Kerberos) authentication, Microsoft Certificate Services Web Enrollment may have Extended Protection for Authentication (EPA) set to **Required**. EPA/CBT support was added in [`requests-gssapi` 1.4.0](https://github.com/pythongssapi/requests-gssapi/releases/tag/v1.4.0) via [PR #57](https://github.com/pythongssapi/requests-gssapi/pull/57) as an opt-in `channel_bindings='tls-server-end-point'` parameter.
 
-**Solution**: Change the EPA setting from "Required" to "Accept" in the IIS configuration for the Certificate Services Web Enrollment Service.
+acme2certifier can enable that automatically via `gssapi_channel_bindings`:
 
-To modify the EPA setting:
+| Value | Behavior |
+|-------|----------|
+| `auto` (default) | Use `tls-server-end-point` when `requests-gssapi >= 1.4.0`; otherwise continue without and log a warning |
+| `on` | Require channel bindings; fail if `requests-gssapi` is too old |
+| `off` | Never send channel bindings |
+
+```ini
+[CAhandler]
+auth_method: gssapi
+gssapi_channel_bindings: auto
+```
+
+**Distro note**: As of writing, EL9 AppStream ships `python3-requests-gssapi` 1.4.0. Ubuntu 24.04/26.04 and EL8 still ship 1.2.x, so EPA **Required** needs a newer pip/RPM package or the IIS workaround below.
+
+**Fallback (EPA Accept)**: If channel bindings are unavailable, change Extended Protection from **Required** to **Accept** in IIS for the CertSrv application:
 
 1. Open **Internet Information Services (IIS) Manager** on the server hosting the Certificate Services Web Enrollment Service
 1. Navigate to the **Default Web Site** → **CertSrv** application
@@ -78,11 +159,9 @@ To modify the EPA setting:
 
 For detailed information about Extended Protection for Authentication, refer to the [Microsoft documentation on Extended Protection for Authentication Overview](https://docs.microsoft.com/en-us/iis/configuration/system.webserver/security/authentication/windowsauthentication/extendedprotection/).
 
-**Note**: This configuration change maintains security while ensuring compatibility with the current `requests-gssapi` implementation. The EPA feature in "Accept" mode still provides protection against authentication relay attacks when supported by the client.
-
 ## Installation
 
-- Allow the MD4 algorithm in `openssl.cnf`:
+- Allow the MD4 algorithm in `openssl.cnf` (not necessary for Kerberos Auth):
 
 ```bash
 sudo sed -i "s/default = default_sect/\default = default_sect
@@ -102,36 +181,103 @@ pip install certsrv[ntlm]
 
 ```ini
 [CAhandler]
-handler_file: examples/ca_handler/mscertsrv_ca_handler.py
+handler_module: acme2certifier.cahandlers.mscertsrv_ca_handler
 host: <hostname>
 user: <username>
 password: <password>
 ca_bundle: <filename>
 auth_method: <basic|ntlm|gssapi>
+gssapi_channel_bindings: <auto|on|off>
 template: <name>
+allowed_templates: ["WebServer", "WebServerModified"]
+ca_templates_check: warn
 allowed_domainlist: ["example.com", "*.example2.com"]
+krb5_principal: <principal@REALM>
+krb5_keytab: </path/to/keytab>
+krb5_cache: </path/to/ccache>
 krb5_config: <path_to_individual>/krb5.conf
+krb5_kinit_path: </path/to/kinit>
 ```
 
 ### Parameter Explanations
 
-- **host** – The hostname of the system providing the Web Enrollment Service.
+- **host** – The hostname of the system providing the Web Enrollment Service (FQDN/hostname without a URL scheme). When `url` is unset, requests use `https://<host>/certsrv/...`.
 - **host_variable** *(optional)* – Name of the environment variable containing the host address (overridden if `host` is set in `acme_srv.cfg`).
+- **url** *(optional)* – Full Web Enrollment base URL (for example `https://ca.example.com/certsrv`). When set, it overrides the default `https://<host>/certsrv` path construction. **Must use HTTPS**; `http://` is rejected.
+- **url_variable** *(optional)* – Name of the environment variable containing the enrollment URL (overridden if `url` is set in `acme_srv.cfg`).
 - **user** – Username for accessing the service.
 - **user_variable** *(optional)* – Name of the environment variable containing the username (overridden if `user` is set in `acme_srv.cfg`).
 - **password** – Password for authentication.
 - **password_variable** *(optional)* – Name of the environment variable containing the password (overridden if `password` is set in `acme_srv.cfg`).
-- **ca_bundle** – CA certificate bundle in PEM format, required for validating the server certificate.
-- **auth_method** – Authentication method (`basic`, `ntlm`, or `gssapi`).
-- **krb5_config** *(optional)* – Path to an individual `krb5.conf` file.
+- **ca_bundle** – CA certificate bundle in PEM format used to validate the AD CS HTTPS server certificate. Prefer this over disabling verification when the enrollment endpoint uses a private/enterprise CA.
+- **verify** *(optional, default `True`)* – Whether to verify the AD CS TLS server certificate. Set to `False` only as a break-glass measure (for example lab setups with untrusted certs). **Security warning:** `verify: False` disables TLS certificate validation for enrollment traffic (CSR, credentials, returned certificates) and enables man-in-the-middle attacks on the path to AD CS. Prefer `ca_bundle` / system trust instead. The handler logs a warning at config load when verification is disabled; enrollment is not blocked.
+- **auth_method** – Authentication method (`basic`, `ntlm`, or `gssapi`). Default is `basic` for backwards compatibility. `basic` and `ntlm` are deprecated; the handler logs a warning at config load (including when the default is used) and recommends migrating to `gssapi`. Enrollment is not blocked.
+- **gssapi_channel_bindings** *(optional)* – GSSAPI channel bindings mode for EPA/CBT: `auto` (default), `on`, or `off`. Requires `requests-gssapi >= 1.4.0` when enabled.
+- **krb5_principal** *(optional, required for keytab mode)* – Kerberos principal, for example `svc-a2c-enroll@EXAMPLE.COM`.
+- **krb5_principal_variable** *(optional)* – Name of the environment variable containing the Kerberos principal (overridden if `krb5_principal` is set in `acme_srv.cfg`).
+- **krb5_keytab** *(optional, required for keytab mode)* – Path to the Kerberos keytab file used by the service account.
+- **krb5_keytab_variable** *(optional)* – Name of the environment variable containing the keytab path (overridden if `krb5_keytab` is set in `acme_srv.cfg`).
+- **krb5_cache** *(optional)* – Path to the Kerberos credential cache (ccache). In keytab mode, a temporary ccache is created if this value is omitted. If you set a shared path used by multiple worker processes or threads, concurrent `kinit`/ticket refresh can race on the same file; prefer a per-process temporary cache, or a dedicated cache with a single writer and clear operational ownership.
+- **krb5_cache_variable** *(optional)* – Name of the environment variable containing the ccache path (overridden if `krb5_cache` is set in `acme_srv.cfg`).
+- **krb5_config** *(optional)* – Path to an individual `krb5.conf` file. Applied to `kinit` subprocesses (keytab fallback and GSSAPI password mode) and scoped as `KRB5_CONFIG` during enrollment so SPNEGO can obtain service tickets (TGS) using the same realm/KDC map. Relative paths are resolved against the process working directory.
+- **krb5_config_variable** *(optional)* – Name of the environment variable containing the `krb5.conf` path (overridden if `krb5_config` is set in `acme_srv.cfg`).
+- **krb5_kinit_path** *(optional)* – Full path to the `kinit` binary used by the keytab fallback and GSSAPI password paths. Defaults to `kinit` resolved from `PATH`. If set, the value must be an **absolute** path whose basename is exactly `kinit` (for example `/usr/bin/kinit`). Symlink targets such as Debian/Ubuntu `kinit.mit` / `kinit.heimdal` are accepted after resolution. Other values are rejected and the kinit fallback fails.
+- **krb5_kinit_path_variable** *(optional)* – Name of the environment variable containing the `kinit` binary path (overridden if `krb5_kinit_path` is set in `acme_srv.cfg`).
 - **template** – Certificate template used for enrollment.
+- **allowed_templates** *(optional)* – JSON list of ADCS templates permitted for enrollment (including templates selected via ACME profiles, `header_info`, or EAB). An empty or unset list allows any template and logs a warning (backwards compatible). When non-empty, enrollment is rejected if the selected template is not listed. EAB per-account template restrictions still apply on top of this global ceiling.
+- **ca_templates_check** *(optional, default `warn`)* – Compare the selected template against templates reported by ADCS Web Enrollment (`certrqxt.asp`): `warn` (log and continue), `on` (reject if missing from the CA list), or `off` (skip). The Web Enrollment dropdown is not a complete ADCS inventory; fetch failures or an empty CA list log a warning and enrollment continues. Results are cached process-wide (thread-safe).
 - **allowed_domainlist** *(optional)* – List of allowed domain names for enrollment (JSON format).
-- **enrollment_config_log** *(optional)* – Log enrollment parameters (default: `False`).
+- **enrollment_config_log** *(optional)* – Log enrollment parameters (default: `False`). This handler omits `password`, Kerberos credential locations (`krb5_keytab`, `krb5_cache`, `krb5_config`, `krb5_kinit_path`), and runtime GSSAPI credentials from that dump.
 - **enrollment_config_log_skip_list** *(optional)* – List of enrollment parameters to exclude from logs (JSON format).
+
+Enrollment failures against AD CS return a short handler error (`Could not get certificate from CA server`). Full exception text (HTTP status, Kerberos/GSSAPI details, etc.) is written to the server log only.
+
+### GSSAPI Keytab Mode
+
+When `auth_method` is set to `gssapi`, the handler supports keytab-based Kerberos authentication.
+If `krb5_principal` and `krb5_keytab` are configured, the handler prepares Kerberos credentials using Python GSSAPI and falls back to `kinit` if needed.
+Prepared credentials are loaded from the ccache and passed explicitly into the certsrv client; the handler does **not** mutate process-wide `KRB5CCNAME` (safe for threaded WSGI).
+When `krb5_config` is set, `KRB5_CONFIG` is temporarily scoped around enrollment so MIT Kerberos can resolve the KDC for SPNEGO/TGS (ccache alone is not enough). Concurrent enrollments with different `krb5_config` values in one process are unsupported.
+
+Example:
+
+```ini
+[CAhandler]
+handler_module: acme2certifier.cahandlers.mscertsrv_ca_handler
+host: <hostname>
+auth_method: gssapi
+template: <name>
+krb5_principal: svc-a2c-enroll@EXAMPLE.COM
+krb5_keytab: /etc/acme2certifier/svc-a2c-enroll.keytab
+krb5_cache: /var/www/acme2certifier/volume/krb5cc_a2c
+
+krb5_config: /etc/krb5.conf
+krb5_kinit_path: /usr/bin/kinit
+```
+
+### GSSAPI Password Mode
+
+When `auth_method` is `gssapi` and `user` / `password` are configured (without keytab), the handler acquires a TGT via `kinit` in a **subprocess** with `KRB5_CONFIG` / `KRB5CCNAME` set only for that process, then loads GSSAPI credentials from the ccache and passes them explicitly to the certsrv client. Enrollment additionally scopes `KRB5_CONFIG` for SPNEGO/TGS when `krb5_config` is configured.
+Bare usernames (for example `a2c`) work when `krb5_config` defines `default_realm` and KDC settings.
+If password `kinit` is unavailable (binary missing or not on `PATH`), the handler falls back to in-process `acquire_cred_with_password`. That path also uses the scoped `KRB5_CONFIG` during enrollment when `krb5_config` is set.
+
+Example:
+
+```ini
+[CAhandler]
+handler_module: acme2certifier.cahandlers.mscertsrv_ca_handler
+host: <hostname>
+user: a2c
+password: <secret>
+auth_method: gssapi
+template: <name>
+krb5_config: /etc/acme2certifier/krb5.conf
+krb5_kinit_path: /usr/bin/kinit
+```
 
 ## Passing a Template from Client to Server
 
-acme2certifier supports the the [Automated Certificate Management Environment (ACME) Profiles Extension draft](Support-for-ACME-profiling) allowing an acme-client to specify a `template` parameter to be submitted to the CA server.
+acme2certifier supports the [Automated Certificate Management Environment (ACME) Profiles Extension draft](Support-for-ACME-profiling), allowing an acme-client to specify a `template` parameter to be submitted to the CA server.
 
 The list of supported profiles must be configured in `acme_srv.cfg`
 
@@ -143,7 +289,7 @@ profiles: {"template1": "http://foo.bar/template1", "template2": "http://foo.bar
 Once enabled, a client can specify the template to be used as part of an order request. Below an example for lego:
 
 ```bash
-docker run -i -v $PWD/lego:/.lego/ --rm --name lego goacme/lego --tls-skip-verify -s https://<acme-srv> -a --email "lego@example.com" -d <fqdn> --http run --profile template2
+docker run -i -v $PWD/lego:/.lego/ --rm --name lego goacme/lego run --tls-skip-verify -s https://<acme-srv> -a --email "lego@example.com" -d <fqdn> --http --profile template2
 ```
 
 The handler supports the [header_info_list feature](Pass-Information-from-ACME-Client-to-CA-Handler), allowing an ACME client to specify a template name during enrollment. To enable this feature, update `acme_srv.cfg`:
@@ -164,7 +310,7 @@ docker exec -i acme-sh acme.sh --server http://<acme-srv> --issue -d <fqdn> --st
 - **lego**:
 
 ```bash
-docker run -i -v $PWD/lego:/.lego/ --rm --name lego goacme/lego --tls-skip-verify -s https://<acme-srv> -a --email "lego@example.com" --user-agent template=foo -d <fqdn> --http run
+docker run -i -v $PWD/lego:/.lego/ --rm --name lego goacme/lego run --tls-skip-verify -s https://<acme-srv> -a --email "lego@example.com" --user-agent template=foo -d <fqdn> --http
 ```
 
 ## EAB Profiling
@@ -173,7 +319,7 @@ This handler supports [EAB profiling](Enrollment-profiling-via-external-account-
 
 ```ini
 [EABhandler]
-eab_handler_file: examples/eab_handler/kid_profile_handler.py
+eab_handler_module: acme2certifier.eabhandlers.kid_profile_handler
 key_file: <profile_file>
 eab_profiling: True
 

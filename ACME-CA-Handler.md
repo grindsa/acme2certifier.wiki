@@ -1,10 +1,77 @@
 <!-- markdownlint-disable MD013 -->
 
-<!-- wiki-title ACME CA handler -->
+<!-- wiki-title: ACME CA Handler -->
+<!-- wiki-category: CA Handlers -->
 
 # ACME CA Handler
 
-<table align="right"><tr><td valign="top"><p><strong>Navigation</strong></p><ul><li><a href="Home">Home</a></li><li><strong>Other</strong><ul><li><a href="ACME-CA-handler">ACME CA handler</a></li><li><a href="Asynchronous-Mode-async_mode-in-acme2certifier">Asynchronous Mode (`async_mode`) in acme2certifier</a></li><li><a href="CA-Handler-for-an-OpenSSL-based-CA-Stored-on-Local-File-System">CA Handler for an OpenSSL-based CA Stored on Local File System</a></li><li><a href="CA-handler-for-Digicert-CertCentral">CA handler for Digicert CertCentral</a></li><li><a href="CA-handler-for-EJBCA">CA handler for EJBCA</a></li><li><a href="CA-handler-for-Entrust-ECS-Enterprise">CA handler for Entrust ECS Enterprise</a></li><li><a href="CA-handler-for-Insta">CA handler for Insta</a></li><li><a href="CA-Handler-for-Microsoft-Certification-Authority-Web-Enrollment-Service">CA Handler for Microsoft Certification Authority Web Enrollment Service</a></li><li><a href="CA-Handler-for-Microsoft-Windows-Client-Certificate-Enrollment-Protocol-MS-WCCE">CA Handler for Microsoft Windows Client Certificate Enrollment Protocol (MS-WCCE)</a></li><li><a href="CA-Handler-for-NetGuard-Certificate-Lifecycle-Manager">CA Handler for NetGuard Certificate Lifecycle Manager</a></li><li><a href="CA-handler-for-NetGuard-Certificate-Manager-and-Insta-Certifier">CA handler for NetGuard Certificate Manager and Insta Certifier</a></li><li><a href="CA-Handler-for-OpenXPKI">CA Handler for OpenXPKI</a></li><li><a href="CA-Handler-for-XCA">CA Handler for XCA</a></li><li><a href="CA-handler-using-CMPv2-protocol">CA handler using CMPv2 protocol</a></li><li><a href="CA-handler-using-EST-protocol">CA handler using EST protocol</a></li><li><a href="CA-Polling-to-Check-Pending-Enrollment-Requests">CA Polling to Check Pending Enrollment Requests</a></li><li><a href="CA-Trigger">CA Trigger</a></li><li><a href="Configuration-options-for-acme2certifier">Configuration options for acme2certifier</a></li><li><a href="Containerized-installation">Containerized installation</a></li><li><a href="Containerized-Installation-Using-Apache2-or-Nginx-as-Web-Server-with-WSGI-or-Django">Containerized Installation Using Apache2 or Nginx as Web Server with WSGI or Django</a></li><li><a href="DEB-Installation-on-Ubuntu-22.04">DEB Installation on Ubuntu 22.04</a></li><li><a href="Enrollment-of-End-User-Certificates-according-to-RFC8823">Enrollment of End-User Certificates according to RFC8823</a></li><li><a href="Enrollment-profiling-via-external-account-binding">Enrollment profiling via external account binding</a></li><li><a href="Example-commands-for-acme-clients">Example commands for acme clients</a></li><li><a href="External-Account-Binding">External Account Binding</a></li><li><a href="Hashicorp-Vault-PKI-CA-handler">Hashicorp Vault PKI CA-handler</a></li><li><a href="Hooks">Hooks</a></li><li><a href="How-to-build-an-acme2certifier-cluster-on-Alma-Linux-9">How to build an acme2certifier cluster on Alma Linux 9</a></li><li><a href="How-to-build-an-acme2certifier-cluster-on-Ubuntu-22.04">How to build an acme2certifier cluster on Ubuntu 22.04</a></li><li><a href="How-to-contribute-to-this-project">How to contribute to this project</a></li><li><a href="How-to-Create-Your-Own-CA-Handler">How to Create Your Own CA Handler</a></li><li><a href="Installation-on-Apache2-Running-on-Ubuntu-22.04">Installation on Apache2 Running on Ubuntu 22.04</a></li><li><a href="Installation-on-NGINX-Running-on-Alma-Linux-9">Installation on NGINX Running on Alma Linux 9</a></li><li><a href="Installation-on-Nginx-Running-on-Ubuntu-22.04">Installation on Nginx Running on Ubuntu 22.04</a></li><li><a href="Pass-Information-from-ACME-Client-to-CA-Handler">Pass Information from ACME Client to CA Handler</a></li><li><a href="Prevalidated-Domain-List-Feature-for-ACME-Authorization">Prevalidated Domain List Feature for ACME Authorization</a></li><li><a href="Proxy-Support-in-acme2certifier">Proxy Support in acme2certifier</a></li><li><a href="Reporting-and-Housekeeping">Reporting and Housekeeping</a></li><li><a href="RPM-Installation-on-AlmaLinux-9">RPM Installation on AlmaLinux 9</a></li><li><a href="SOAP-CA-Handler-Prototype">SOAP CA Handler Prototype</a></li><li><a href="Support-for-ACME-profiling">Support for ACME profiling</a></li><li><a href="Support-for-External-Databases">Support for External Databases</a></li><li><a href="Support-for-TNAuthList-Identifier-and-tkauth-01-Challenges">Support for TNAuthList Identifier and tkauth-01 Challenges</a></li><li><a href="Upgrading-acme2certifier">Upgrading acme2certifier</a></li><li><a href="Using-cert-manager-to-enroll-certificate-in-Kubernetes-environments">Using cert manager to enroll certificate in Kubernetes environments</a></li></ul></li></ul></td></tr></table>
+**Navigation**
+
+- [Home](Home)
+- **Installation**
+  - [Containerized installation](Containerized-installation)
+  - [Containerized Installation Using Apache2 or Nginx as Web Server with WSGI or Django](Containerized-Installation-Using-Apache2-or-Nginx-as-Web-Server-with-WSGI-or-Django)
+  - [DEB Installation on Ubuntu / Debian](DEB-Installation-on-Ubuntu-Debian)
+  - [Installation from PyPI on Apache2 (Ubuntu)](Installation-from-PyPI-on-Apache2-Ubuntu)
+  - [Installation on NGINX Running on Alma Linux 9](Installation-on-NGINX-Running-on-Alma-Linux-9)
+  - [Installation on Nginx Running on Ubuntu 24.04](Installation-on-Nginx-Running-on-Ubuntu-24.04)
+  - [Manual Installation Guide for acme2certifier](Manual-Installation-Guide-for-acme2certifier)
+  - [Migrate WSGI to Django](Migrate-WSGI-to-Django)
+  - [RPM Installation on AlmaLinux / RHEL / Rocky](RPM-Installation-on-AlmaLinux-RHEL-Rocky)
+  - [Upgrading acme2certifier](Upgrading-acme2certifier)
+  - [Using cert manager to enroll certificate in Kubernetes environments](Using-cert-manager-to-enroll-certificate-in-Kubernetes-environments)
+- **High Availability**
+  - [How to build an acme2certifier cluster on Alma Linux 9](How-to-build-an-acme2certifier-cluster-on-Alma-Linux-9)
+  - [How to build an acme2certifier cluster on Ubuntu 24.04](How-to-build-an-acme2certifier-cluster-on-Ubuntu-24.04)
+- **CA Handlers**
+  - [ACME CA Handler](ACME-CA-Handler)
+  - [CA Handler for an OpenSSL-based CA Stored on Local File System](CA-Handler-for-an-OpenSSL-based-CA-Stored-on-Local-File-System)
+  - [CA Handler for Digicert CertCentral](CA-Handler-for-Digicert-CertCentral)
+  - [CA Handler for EJBCA](CA-Handler-for-EJBCA)
+  - [CA Handler for Entrust ECS Enterprise](CA-Handler-for-Entrust-ECS-Enterprise)
+  - [CA Handler for Insta](CA-Handler-for-Insta)
+  - [CA Handler for Microsoft Certification Authority Web Enrollment Service](CA-Handler-for-Microsoft-Certification-Authority-Web-Enrollment-Service)
+  - [CA Handler for Microsoft ICertPassage Remote Protocol (MS-ICPR)](CA-Handler-for-Microsoft-ICertPassage-Remote-Protocol-MS-ICPR)
+  - [CA Handler for Microsoft Windows Client Certificate Enrollment Protocol (MS-WCCE)](CA-Handler-for-Microsoft-Windows-Client-Certificate-Enrollment-Protocol-MS-WCCE)
+  - [CA Handler for NetGuard Certificate Lifecycle Manager](CA-Handler-for-NetGuard-Certificate-Lifecycle-Manager)
+  - [CA Handler for NetGuard Certificate Manager and Insta Certifier](CA-Handler-for-NetGuard-Certificate-Manager-and-Insta-Certifier)
+  - [CA Handler for OpenXPKI](CA-Handler-for-OpenXPKI)
+  - [CA Handler for XCA](CA-Handler-for-XCA)
+  - [CA Handler using CMPv2 protocol](CA-Handler-using-CMPv2-protocol)
+  - [CA Handler using EST protocol](CA-Handler-using-EST-protocol)
+  - [Dogtag CA Handler Documentation](Dogtag-CA-Handler-Documentation)
+  - [FreeIPA CA Handler User Documentation](FreeIPA-CA-Handler-User-Documentation)
+  - [Hashicorp Vault PKI CA Handler](Hashicorp-Vault-PKI-CA-Handler)
+  - [How to Create Your Own CA Handler](How-to-Create-Your-Own-CA-Handler)
+  - [SOAP CA Handler Prototype](SOAP-CA-Handler-Prototype)
+- **Features**
+  - [Asynchronous Mode (`async_mode`) in acme2certifier](Asynchronous-Mode-async_mode-in-acme2certifier)
+  - [Dry Run Mode](Dry-Run-Mode)
+  - [Enrollment of End-User Certificates according to RFC8823](Enrollment-of-End-User-Certificates-according-to-RFC8823)
+  - [Enrollment profiling via external account binding](Enrollment-profiling-via-external-account-binding)
+  - [Experimental ACME dns-persist-01 Challenge Support](Experimental-ACME-dns-persist-01-Challenge-Support)
+  - [External Account Binding](External-Account-Binding)
+  - [Hooks](Hooks)
+  - [Pass Information from ACME Client to CA Handler](Pass-Information-from-ACME-Client-to-CA-Handler)
+  - [Prevalidated Domain/IP/Email List Features for ACME Authorization](Prevalidated-Domain-IP-Email-List-Features-for-ACME-Authorization)
+  - [Proxy Support in acme2certifier](Proxy-Support-in-acme2certifier)
+  - [Support for ACME profiling](Support-for-ACME-profiling)
+  - [Support for External Databases](Support-for-External-Databases)
+  - [Support for TNAuthList Identifier and tkauth-01 Challenges](Support-for-TNAuthList-Identifier-and-tkauth-01-Challenges)
+- **Configuration**
+  - [Configuration options for acme2certifier](Configuration-options-for-acme2certifier)
+  - [Example commands for acme clients](Example-commands-for-acme-clients)
+  - [Logging in acme2certifier](Logging-in-acme2certifier)
+- **Operations**
+  - [CA Polling to Check Pending Enrollment Requests](CA-Polling-to-Check-Pending-Enrollment-Requests)
+  - [CA Trigger](CA-Trigger)
+  - [Reporting and Housekeeping](Reporting-and-Housekeeping)
+- **Development**
+  - [How to contribute to this project](How-to-contribute-to-this-project)
+- **Other**
+  - [How to setup a development environment](How-to-setup-a-development-environment)
+
+---
 
 Using `acme2certifier` to proxy requests towards ACME endpoints sounds like a silly idea?
 
@@ -21,11 +88,13 @@ Your `acme2certifier` server must be able to reach the CA and needs to have acce
 I’ve decided to implement a script-based mechanism for DNS challenge provisioning, providing flexibility in how DNS challenges are handled. This implementation will be compatible with [acme.sh dns plugins](https://github.com/acmesh-official/acme.sh/wiki/dnsapi) allowing a reuse of the acme-dns plugin library.
 Therefore, you’ll need to download acme.sh (it won’t be executed directly) as well as the DNS API plugin for your DNS provider.
 
+**Security note:** DNS challenge provisioning runs the configured scripts via a shell (`source` is required for acme.sh plugins). Dynamic values are escaped with `shlex.quote()`, and script paths must exist at startup. Treat `acme_sh_script`, `dns_update_script`, `acme_sh_shell`, and `dns_update_script_variables` as trusted operator configuration: write access to `acme_srv.cfg` or those script files is equivalent to code execution as the service user.
+
 The configuration will be managed through the acme_srv.cfg file. The below example configuration refers to the [CloudFlare DNS plugin](https://github.com/acmesh-official/acme.sh/wiki/dnsapi#dns_cf)
 
 ```cfg
 [CAhandler]
-handler_file: /opt/acme2certifier/examples/ca_handler/acme_ca_handler.py
+handler_module: acme2certifier.cahandlers.acme_ca_handler
 acme_sh_script: /opt/acme2certifier/volume/acme.sh
 acme_sh_shell: /bin/bash
 # setting the dns_update_script parameter will force a2c to use dns-challenges for validation only
@@ -34,7 +103,7 @@ dns_update_script_variables: {"CF_Token": "your_cf_token", "CF_Zone_ID": "your_c
 dns_validation_timeout: 10
 ```
 
-In case you are planning to use HTTP Challenge validaton:
+In case you are planning to use HTTP Challenge validation:
 
 - Your `acme2certifier` server must be able to reach the CA.
 - Your `acme2certifier` server needs to be accessible from the internet.
@@ -55,8 +124,9 @@ As of today, the `acme_ca_handler` supports the following operations:
 ## Supported CAs
 
 - [Let's Encrypt](https://letsencrypt.org/)
-- [BuyPass](https://www.buypass.com/)
 - [ZeroSSL](https://zerossl.com/)
+- [Harica](https://harica.gr/en/)
+- Any other CertificateAuthority providing an ACME interface
 
 ## Prerequisites
 
@@ -68,7 +138,8 @@ The handler must be configured via `acme_srv`.
 
 | Option                          | Description                                                                                                                                                    | Mandatory | Default      |
 | :------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------: | :----------- |
-| handler_file                    | Path to CA handler file                                                                                                                                        |    Yes    | None         |
+| handler_module                  | Dotted module path of the CA handler (preferred), e.g. `acme2certifier.cahandlers.acme_ca_handler`                                                          |    Yes    | None         |
+| handler_file                    | **Deprecated.** Path to CA handler file. Prefer `handler_module`.                                                                                          |    No     | None         |
 | account_path                    | Path to account resource on CA server                                                                                                                          |    No     | `/acme/acct` |
 | acme_url                        | URL of the ACME endpoint                                                                                                                                       |    Yes    | None         |
 | acme_account                    | ACME account name. If not specified, `acme2certifier` will try to look up the account name based on the key file                                               |    No     | None         |
@@ -77,7 +148,7 @@ The handler must be configured via `acme_srv`.
 | acme_account_email              | Email address used to register a new account                                                                                                                   |    No     | None         |
 | acme_sh_script                  | path to the acme_sh.sh script to be used for DNS challenge provisioning                                                                                        |    No     | None         |
 | acme_sh_shell                   | shell to be used to execute acme_sh                                                                                                                            |    No     | /bin/bash    |
-| profiles_sync                   | Enable periodic synchronization of profiles information from ACME server to be shown as meta-information in Directory ressource                                |    No     | False        |
+| profiles_sync                   | Enable periodic synchronization of profiles information from ACME server to be shown as meta-information in Directory resource                                 |    No     | False        |
 | profiles_sync_interval          | Interval in seconds for profile synchronization when enabled.                                                                                                  |    No     | 604800       |
 | allowed_domainlist              | List of domain names allowed for enrollment in JSON format, e.g., `["bar.local", "bar.foo.local"]`                                                             |    No     | `[]`         |
 | directory_path                  | Path to directory resource on CA server                                                                                                                        |    No     | `/directory` |
@@ -94,7 +165,7 @@ Modify the server configuration (`acme_srv/acme_srv.cfg`) and add at least the f
 ```cfg
 [CAhandler]
 # CA specific options
-handler_file: examples/ca_handler/acme_ca_handler.py
+handler_module: acme2certifier.cahandlers.acme_ca_handler
 acme_url: https://some.acme/endpoint
 acme_keyfile: /path/to/privkey.json
 ```
@@ -115,22 +186,6 @@ For production:
 ```cfg
 acme_url: https://acme-v02.api.letsencrypt.org
 acme_keyfile: /var/www/acme2certifier/volume/acme/le_private_key.json
-```
-
-### BuyPass
-
-```cfg
-acme_keyfile: acme_srv/acme/buypass_test_private_key.json
-acme_url: https://api.test4.buypass.no/acme
-acme_account_email: email@example.com
-```
-
-For production:
-
-```cfg
-acme_keyfile: acme_srv/acme/buypass_prod_private_key.json
-acme_url: https://api.buypass.com/acme
-acme_account_email: email@example.com
 ```
 
 ### ZeroSSL
@@ -181,16 +236,16 @@ docker exec -i acme-sh acme.sh --server http://<acme-srv> --issue -d <fqdn> --st
 Example for `lego`:
 
 ```bash
-docker run -i -v $PWD/lego:/.lego/ --rm --name lego goacme/lego --tls-skip-verify -s https://<acme-srv> -a --email "lego@example.com" --user-agent acme_url=<acme-server url> -d <fqdn> --http run
+docker run -i -v $PWD/lego:/.lego/ --rm --name lego goacme/lego run --tls-skip-verify -s https://<acme-srv> -a --email "lego@example.com" --user-agent acme_url=<acme-server url> -d <fqdn> --http
 ```
 
-# EAB Profiling
+## EAB Profiling
 
 To enable EAB profiling:
 
 ```cfg
 [EABhandler]
-eab_handler_file: examples/eab_handler/kid_profile_handler.py
+eab_handler_module: acme2certifier.eabhandlers.kid_profile_handler
 acme_key_path: <path>
 eab_profiling: True
 

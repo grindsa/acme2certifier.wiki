@@ -1,82 +1,551 @@
 <!-- markdownlint-disable MD013 MD029 -->
 
-<!-- wiki-title Upgrading acme2certifier -->
+<!-- wiki-title: Upgrading acme2certifier -->
+<!-- wiki-category: Installation -->
 
 # Upgrading acme2certifier
 
-<table align="right"><tr><td valign="top"><p><strong>Navigation</strong></p><ul><li><a href="Home">Home</a></li><li><strong>Other</strong><ul><li><a href="ACME-CA-handler">ACME CA handler</a></li><li><a href="Asynchronous-Mode-async_mode-in-acme2certifier">Asynchronous Mode (`async_mode`) in acme2certifier</a></li><li><a href="CA-Handler-for-an-OpenSSL-based-CA-Stored-on-Local-File-System">CA Handler for an OpenSSL-based CA Stored on Local File System</a></li><li><a href="CA-handler-for-Digicert-CertCentral">CA handler for Digicert CertCentral</a></li><li><a href="CA-handler-for-EJBCA">CA handler for EJBCA</a></li><li><a href="CA-handler-for-Entrust-ECS-Enterprise">CA handler for Entrust ECS Enterprise</a></li><li><a href="CA-handler-for-Insta">CA handler for Insta</a></li><li><a href="CA-Handler-for-Microsoft-Certification-Authority-Web-Enrollment-Service">CA Handler for Microsoft Certification Authority Web Enrollment Service</a></li><li><a href="CA-Handler-for-Microsoft-Windows-Client-Certificate-Enrollment-Protocol-MS-WCCE">CA Handler for Microsoft Windows Client Certificate Enrollment Protocol (MS-WCCE)</a></li><li><a href="CA-Handler-for-NetGuard-Certificate-Lifecycle-Manager">CA Handler for NetGuard Certificate Lifecycle Manager</a></li><li><a href="CA-handler-for-NetGuard-Certificate-Manager-and-Insta-Certifier">CA handler for NetGuard Certificate Manager and Insta Certifier</a></li><li><a href="CA-Handler-for-OpenXPKI">CA Handler for OpenXPKI</a></li><li><a href="CA-Handler-for-XCA">CA Handler for XCA</a></li><li><a href="CA-handler-using-CMPv2-protocol">CA handler using CMPv2 protocol</a></li><li><a href="CA-handler-using-EST-protocol">CA handler using EST protocol</a></li><li><a href="CA-Polling-to-Check-Pending-Enrollment-Requests">CA Polling to Check Pending Enrollment Requests</a></li><li><a href="CA-Trigger">CA Trigger</a></li><li><a href="Configuration-options-for-acme2certifier">Configuration options for acme2certifier</a></li><li><a href="Containerized-installation">Containerized installation</a></li><li><a href="Containerized-Installation-Using-Apache2-or-Nginx-as-Web-Server-with-WSGI-or-Django">Containerized Installation Using Apache2 or Nginx as Web Server with WSGI or Django</a></li><li><a href="DEB-Installation-on-Ubuntu-22.04">DEB Installation on Ubuntu 22.04</a></li><li><a href="Enrollment-of-End-User-Certificates-according-to-RFC8823">Enrollment of End-User Certificates according to RFC8823</a></li><li><a href="Enrollment-profiling-via-external-account-binding">Enrollment profiling via external account binding</a></li><li><a href="Example-commands-for-acme-clients">Example commands for acme clients</a></li><li><a href="External-Account-Binding">External Account Binding</a></li><li><a href="Hashicorp-Vault-PKI-CA-handler">Hashicorp Vault PKI CA-handler</a></li><li><a href="Hooks">Hooks</a></li><li><a href="How-to-build-an-acme2certifier-cluster-on-Alma-Linux-9">How to build an acme2certifier cluster on Alma Linux 9</a></li><li><a href="How-to-build-an-acme2certifier-cluster-on-Ubuntu-22.04">How to build an acme2certifier cluster on Ubuntu 22.04</a></li><li><a href="How-to-contribute-to-this-project">How to contribute to this project</a></li><li><a href="How-to-Create-Your-Own-CA-Handler">How to Create Your Own CA Handler</a></li><li><a href="Installation-on-Apache2-Running-on-Ubuntu-22.04">Installation on Apache2 Running on Ubuntu 22.04</a></li><li><a href="Installation-on-NGINX-Running-on-Alma-Linux-9">Installation on NGINX Running on Alma Linux 9</a></li><li><a href="Installation-on-Nginx-Running-on-Ubuntu-22.04">Installation on Nginx Running on Ubuntu 22.04</a></li><li><a href="Pass-Information-from-ACME-Client-to-CA-Handler">Pass Information from ACME Client to CA Handler</a></li><li><a href="Prevalidated-Domain-List-Feature-for-ACME-Authorization">Prevalidated Domain List Feature for ACME Authorization</a></li><li><a href="Proxy-Support-in-acme2certifier">Proxy Support in acme2certifier</a></li><li><a href="Reporting-and-Housekeeping">Reporting and Housekeeping</a></li><li><a href="RPM-Installation-on-AlmaLinux-9">RPM Installation on AlmaLinux 9</a></li><li><a href="SOAP-CA-Handler-Prototype">SOAP CA Handler Prototype</a></li><li><a href="Support-for-ACME-profiling">Support for ACME profiling</a></li><li><a href="Support-for-External-Databases">Support for External Databases</a></li><li><a href="Support-for-TNAuthList-Identifier-and-tkauth-01-Challenges">Support for TNAuthList Identifier and tkauth-01 Challenges</a></li><li><a href="Upgrading-acme2certifier">Upgrading acme2certifier</a></li><li><a href="Using-cert-manager-to-enroll-certificate-in-Kubernetes-environments">Using cert manager to enroll certificate in Kubernetes environments</a></li></ul></li></ul></td></tr></table>
+**Navigation**
 
-## Upgrade to Version 0.17
+- [Home](Home)
+- **Installation**
+  - [Containerized installation](Containerized-installation)
+  - [Containerized Installation Using Apache2 or Nginx as Web Server with WSGI or Django](Containerized-Installation-Using-Apache2-or-Nginx-as-Web-Server-with-WSGI-or-Django)
+  - [DEB Installation on Ubuntu / Debian](DEB-Installation-on-Ubuntu-Debian)
+  - [Installation from PyPI on Apache2 (Ubuntu)](Installation-from-PyPI-on-Apache2-Ubuntu)
+  - [Installation on NGINX Running on Alma Linux 9](Installation-on-NGINX-Running-on-Alma-Linux-9)
+  - [Installation on Nginx Running on Ubuntu 24.04](Installation-on-Nginx-Running-on-Ubuntu-24.04)
+  - [Manual Installation Guide for acme2certifier](Manual-Installation-Guide-for-acme2certifier)
+  - [Migrate WSGI to Django](Migrate-WSGI-to-Django)
+  - [RPM Installation on AlmaLinux / RHEL / Rocky](RPM-Installation-on-AlmaLinux-RHEL-Rocky)
+  - [Upgrading acme2certifier](Upgrading-acme2certifier)
+  - [Using cert manager to enroll certificate in Kubernetes environments](Using-cert-manager-to-enroll-certificate-in-Kubernetes-environments)
+- **High Availability**
+  - [How to build an acme2certifier cluster on Alma Linux 9](How-to-build-an-acme2certifier-cluster-on-Alma-Linux-9)
+  - [How to build an acme2certifier cluster on Ubuntu 24.04](How-to-build-an-acme2certifier-cluster-on-Ubuntu-24.04)
+- **CA Handlers**
+  - [ACME CA Handler](ACME-CA-Handler)
+  - [CA Handler for an OpenSSL-based CA Stored on Local File System](CA-Handler-for-an-OpenSSL-based-CA-Stored-on-Local-File-System)
+  - [CA Handler for Digicert CertCentral](CA-Handler-for-Digicert-CertCentral)
+  - [CA Handler for EJBCA](CA-Handler-for-EJBCA)
+  - [CA Handler for Entrust ECS Enterprise](CA-Handler-for-Entrust-ECS-Enterprise)
+  - [CA Handler for Insta](CA-Handler-for-Insta)
+  - [CA Handler for Microsoft Certification Authority Web Enrollment Service](CA-Handler-for-Microsoft-Certification-Authority-Web-Enrollment-Service)
+  - [CA Handler for Microsoft ICertPassage Remote Protocol (MS-ICPR)](CA-Handler-for-Microsoft-ICertPassage-Remote-Protocol-MS-ICPR)
+  - [CA Handler for Microsoft Windows Client Certificate Enrollment Protocol (MS-WCCE)](CA-Handler-for-Microsoft-Windows-Client-Certificate-Enrollment-Protocol-MS-WCCE)
+  - [CA Handler for NetGuard Certificate Lifecycle Manager](CA-Handler-for-NetGuard-Certificate-Lifecycle-Manager)
+  - [CA Handler for NetGuard Certificate Manager and Insta Certifier](CA-Handler-for-NetGuard-Certificate-Manager-and-Insta-Certifier)
+  - [CA Handler for OpenXPKI](CA-Handler-for-OpenXPKI)
+  - [CA Handler for XCA](CA-Handler-for-XCA)
+  - [CA Handler using CMPv2 protocol](CA-Handler-using-CMPv2-protocol)
+  - [CA Handler using EST protocol](CA-Handler-using-EST-protocol)
+  - [Dogtag CA Handler Documentation](Dogtag-CA-Handler-Documentation)
+  - [FreeIPA CA Handler User Documentation](FreeIPA-CA-Handler-User-Documentation)
+  - [Hashicorp Vault PKI CA Handler](Hashicorp-Vault-PKI-CA-Handler)
+  - [How to Create Your Own CA Handler](How-to-Create-Your-Own-CA-Handler)
+  - [SOAP CA Handler Prototype](SOAP-CA-Handler-Prototype)
+- **Features**
+  - [Asynchronous Mode (`async_mode`) in acme2certifier](Asynchronous-Mode-async_mode-in-acme2certifier)
+  - [Dry Run Mode](Dry-Run-Mode)
+  - [Enrollment of End-User Certificates according to RFC8823](Enrollment-of-End-User-Certificates-according-to-RFC8823)
+  - [Enrollment profiling via external account binding](Enrollment-profiling-via-external-account-binding)
+  - [Experimental ACME dns-persist-01 Challenge Support](Experimental-ACME-dns-persist-01-Challenge-Support)
+  - [External Account Binding](External-Account-Binding)
+  - [Hooks](Hooks)
+  - [Pass Information from ACME Client to CA Handler](Pass-Information-from-ACME-Client-to-CA-Handler)
+  - [Prevalidated Domain/IP/Email List Features for ACME Authorization](Prevalidated-Domain-IP-Email-List-Features-for-ACME-Authorization)
+  - [Proxy Support in acme2certifier](Proxy-Support-in-acme2certifier)
+  - [Support for ACME profiling](Support-for-ACME-profiling)
+  - [Support for External Databases](Support-for-External-Databases)
+  - [Support for TNAuthList Identifier and tkauth-01 Challenges](Support-for-TNAuthList-Identifier-and-tkauth-01-Challenges)
+- **Configuration**
+  - [Configuration options for acme2certifier](Configuration-options-for-acme2certifier)
+  - [Example commands for acme clients](Example-commands-for-acme-clients)
+  - [Logging in acme2certifier](Logging-in-acme2certifier)
+- **Operations**
+  - [CA Polling to Check Pending Enrollment Requests](CA-Polling-to-Check-Pending-Enrollment-Requests)
+  - [CA Trigger](CA-Trigger)
+  - [Reporting and Housekeeping](Reporting-and-Housekeeping)
+- **Development**
+  - [How to contribute to this project](How-to-contribute-to-this-project)
+- **Other**
+  - [How to setup a development environment](How-to-setup-a-development-environment)
 
-In **acme2certifier v0.17**, the `acme` module (which implements ACME server functionality) has been **renamed** to `acme_srv`.
+---
 
-This renaming was done to **avoid naming conflicts** with [acme-python](https://acme-python.readthedocs.io/en/stable/) and affects **acme2certifier deployments running as Django projects**, as the Django application must be renamed, and the **database schema** must be updated.
+Step-by-step upgrade from **acme2certifier v0.44** to the package-first layout (`acme2certifier.*`).
 
-### Automatic Upgrade for Container-Based Deployments
+Target architecture: [Package layout](architecture/package-layout.md).
+Install guides: [pip/Apache](Installation-from-PyPI-on-Apache2-Ubuntu) · [pip/Nginx Ubuntu](Installation-on-Nginx-Running-on-Ubuntu-24.04) · [pip/Nginx Alma](Installation-on-NGINX-Running-on-Alma-Linux-9) · [DEB](DEB-Installation-on-Ubuntu-Debian) · [RPM](RPM-Installation-on-AlmaLinux-RHEL-Rocky) · [Docker](Containerized-installation) · [WSGI to Django migration](Migrate-WSGI-to-Django) · [Development environment](How-to-setup-a-development-environment).
 
-If you are using the **prebuilt Django containers** running on **Apache2** or **NGINX**, the necessary modifications will be **applied automatically** when deploying the updated containers:
+## What changed
 
-[acme2certifier Django Containers](https://hub.docker.com/repository/docker/grindsa/acme2certifier/)
+| Area | v0.44 | Now |
+| --- | --- | --- |
+| ACME core | top-level `acme_srv/` | `acme2certifier.acme_srv` |
+| CA / EAB / hooks | `examples/{ca_handler,eab_handler,hooks}/` | `acme2certifier.{cahandlers,eabhandlers,hookhandlers}` |
+| Django app | `examples/django/acme_srv/` | `acme2certifier.django_app` |
+| Tools | `python tools/<name>.py` | `python3 -m acme2certifier.tools.<name>` |
+| Plugin config | `*_file` paths | `*_module` (preferred); `*_file` until **1.0** |
 
-### Manual Upgrade for Custom Django Deployments
+### All changes required together
 
-If you installed **acme2certifier** manually as a **Django project**, follow these steps:
+There are no compatibility shims. After upgrade, the running process must use:
 
-### 1. Download and Extract the v0.17 Archive
+- `*_module` keys in `acme_srv.cfg` (not legacy `*_file` alone)
+- updated imports in any custom handler / hook / EAB code
+- updated Django settings (`INSTALLED_APPS`, `ROOT_URLCONF`, `WSGI_APPLICATION`) on Django installs
 
-```bash
-cd /var/www/acme2certifier
-wget <new_version_url> -O acme2certifier-0.17.tar.gz
-tar -xzf acme2certifier-0.17.tar.gz
+Apply these **before or immediately after** upgrade. Updating only `acme_srv.cfg` while leaving old imports or Django settings in place will not work. Typical failure modes:
+
+| Symptom | Likely cause |
+| --- | --- |
+| `ModuleNotFoundError: No module named 'acme_srv'` | custom handler still imports old paths |
+| Django fails at startup / migration errors | old `INSTALLED_APPS` or URLconf |
+| `/directory` works, issuance fails | CA handler loads but breaks on first cert request |
+
+Use the [checklist](#checklist) below as a single pass — config, code imports, Django (if applicable), then restart.
+
+### Deploy root
+
+Application code lives in the pip package (`acme2certifier.*`). Only runtime data — config, SQLite DB, CA keys, volume — sit under a **deploy root**. That path is not hardcoded; it depends on how you installed:
+
+| Channel | Typical deploy root |
+| --- | --- |
+| DEB / pip | `/var/www/acme2certifier` |
+| RPM | `/opt/acme2certifier` |
+| Docker | volume mount (see [Docker](#docker-wsgi)) |
+
+OS packages use familiar FHS paths so systemd, nginx, and Apache configs stay predictable. pip and Docker installs can use any root you choose.
+
+Override defaults with environment variables:
+
+- `ACME2CERTIFIER_BASE_DIR` — deploy root for DB, volume paths, and relative cfg entries
+- `ACME_SRV_CONFIGFILE` — absolute path to `acme_srv.cfg`
+
+See also [Install roots](architecture/package-layout.md#install-roots) in the package layout doc.
+
+## Config (all install types)
+
+Edit `acme_srv.cfg`:
+
+```ini
+[CAhandler]
+handler_module: acme2certifier.cahandlers.openssl_ca_handler
+# remove: handler_file: ...
+
+[EABhandler]
+eab_handler_module: acme2certifier.eabhandlers.file_handler
+# remove: eab_handler_file: ...
+
+[Hooks]
+hooks_module: acme2certifier.hookhandlers.email_hooks
+# remove: hooks_file: ...
+
+[DBhandler]
+handler: wsgi   # or django
 ```
 
-### 2. Install `django-rename-app`
+Built-in module names: [mapping below](#module-mapping). Custom handlers: set `handler_module` (same for EAB/hooks) to a **filesystem path**:
 
-```bash
-pip install django-rename-app
+```ini
+handler_module: /var/www/acme2certifier/volume/ca_handler.py
 ```
 
-### 3. Modify `settings.py`
+See [How to create your own CA handler](How-to-Create-Your-Own-CA-Handler#custom-handlers-path-or-package). The deprecated `handler_file:` key still works until **0.48**; migrate by renaming the key and keeping the same path.
 
-Edit your **Django settings** file (usually found at `/var/www/acme2certifier/acme2certifier/settings.py`) and rename the existing `acme` app to `acme_srv`:
+### Custom handler imports
+
+Update helper imports inside custom handler files:
+
+```python
+# old
+from acme_srv.helper import ...
+# new
+from acme2certifier.acme_srv.helper import ...
+```
+
+If you keep `handler_file:` as a temporary bridge until **0.48**, the file must still use
+`from acme2certifier.acme_srv…` imports on v0.45 — old `acme_srv.*` imports will fail.
+
+## Django settings (Django installs only)
+
+App label stays `acme_srv` (tables unchanged). `INSTALLED_APPS` must use the new AppConfig path; the label is set in `AcmeSrvConfig.label`, not by the import string.
 
 ```python
 INSTALLED_APPS = [
     ...
-    'acme_srv',
-    ...
+    "acme2certifier.django_app.apps.AcmeSrvConfig",
 ]
+
+ROOT_URLCONF = "acme2certifier.django_project.urls"
+WSGI_APPLICATION = "acme2certifier.django_project.wsgi.application"
 ```
 
-### 4. Rename the App
+Then migrate / load fixtures as shown per channel below.
+
+______________________________________________________________________
+
+## Docker (WSGI)
+
+1. Backup the volume (`data/` or your compose mount → `/var/www/acme2certifier/volume`).
+
+1. Pull the matching image tag (`*-wsgi`, apache2 or nginx). Keep the same webserver variant.
+
+1. On the volume, edit `acme_srv.cfg` → set `handler_module` / `eab_handler_module` / `hooks_module` as above. Set `[DBhandler] handler: wsgi` (or omit; image default is wsgi).
+
+1. If you use `volume/ca_handler.py` as custom code: fix imports (`acme2certifier.acme_srv.helper`) and set `handler_module: /var/www/acme2certifier/volume/ca_handler.py` (path form; no packaging). Until 0.48 you may keep `handler_file` or the entrypoint symlink, but migrate before Phase 10.
+
+1. Pull the new image and replace the running container (volume mount stays; no `docker compose down` needed — avoid `down -v`, which can delete data):
+
+   ```bash
+   docker compose pull
+   docker compose up -d --force-recreate
+   curl -sS http://127.0.0.1:<host-port>/directory
+   ```
+
+1. Check container logs for `*_file` deprecation warnings; clear them before 1.0.
+
+## Docker (Django)
+
+Same as WSGI, but:
+
+1. Use a `*-django` image tag (do not switch WSGI↔Django via cfg alone). Keep the volume, including `migrations/` (entrypoint symlinks the package migrations dir to the volume).
+
+1. Edit `volume/settings.py`:
+
+   ```python
+   INSTALLED_APPS = [
+       ...
+       "acme2certifier.django_app.apps.AcmeSrvConfig",
+   ]
+   ROOT_URLCONF = "acme2certifier.django_project.urls"
+   WSGI_APPLICATION = "acme2certifier.django_project.wsgi.application"
+   ```
+
+1. Set `[DBhandler] handler: django` in `volume/acme_srv.cfg`.
+
+1. After start, ensure migrations ran (entrypoint usually does this). If needed:
+
+   ```bash
+   docker compose exec <service> a2c-manage migrate
+   docker compose exec <service> a2c-manage loaddata status
+   ```
+
+1. Verify: `curl -sS http://127.0.0.1:<host-port>/directory`
+
+### Docker: WSGI vs Django (and rollback)
+
+Image tags encode the web stack (`*-wsgi` vs `*-django`, plus apache2/nginx).
+`[DBhandler] handler:` in `acme_srv.cfg` selects the DB backend but does **not** retarget the baked-in web entry — keep both aligned for now. Background: [Image tag vs handler](Containerized-installation#image-tag-vs-dbhandler-handler).
+
+| You run | Image tag must be | Volume must include |
+| --- | --- | --- |
+| WSGI | `*-wsgi` | `acme_srv.cfg`, DB, CA material |
+| Django | `*-django` | above + `settings.py`, `migrations/` |
+
+**Wrong tag pulled (e.g. `*-django` on a WSGI volume):**
+
+1. Do **not** run `docker compose down -v` (destroys the volume).
+
+1. Revert `docker-compose.yml` (or `.env`) to the previous image tag.
+
+1. If you already edited `volume/acme_srv.cfg` or `volume/settings.py`, restore from backup — or set `[DBhandler] handler:` back to match the image you roll back to.
+
+1. Recreate the container:
+
+   ```bash
+   docker compose pull
+   docker compose up -d --force-recreate
+   curl -sS http://127.0.0.1:<host-port>/directory
+   ```
+
+1. Check logs: `docker compose logs --tail=50 <service>`.
+
+**Intentional WSGI → Django (or reverse):** treat as a migration, not a tag swap. Follow [Migrate WSGI to Django](Migrate-WSGI-to-Django) for the full export/import/check flow, then apply Docker-specific stack alignment from [Docker (Django)](#docker-django) and [Docker (WSGI)](#docker-wsgi).
+
+______________________________________________________________________
+
+## DEB (WSGI)
+
+Paths: `/var/www/acme2certifier`, config `/var/www/acme2certifier/acme_srv.cfg`.
+
+1. Backup cfg, DB (`acme_srv.db`), and any custom handlers.
+
+1. Install the new package:
+
+   ```bash
+   sudo apt-get install -y ./acme2certifier_<version>-1_all.deb
+   # or: sudo ./examples/install_scripts/a2c-deb.sh --deb ./acme2certifier_<version>-1_all.deb --mode wsgi
+   ```
+
+1. Edit `/var/www/acme2certifier/acme_srv.cfg` → `*_module` keys; `[DBhandler] handler: wsgi`.
+
+1. Refresh webserver config from share if needed (Apache example):
+
+   ```bash
+   sudo cp /var/www/acme2certifier/share/apache2/apache_wsgi.conf \
+     /etc/apache2/sites-available/acme2certifier.conf
+   sudo systemctl restart apache2
+   ```
+
+   Nginx/uWSGI: re-copy `share/nginx/*` and `acme2certifier.ini` if entrypoints changed; `module` stays the WSGI script.
+
+1. Verify:
+
+   ```bash
+   curl -sS http://127.0.0.1/directory
+   ```
+
+## DEB (Django)
+
+1. Backup cfg, DB (includes `django_migrations` history), and `settings.py` (if customized). Migration *files* ship in the package — no separate migrations directory to preserve (unlike Docker).
+
+1. Install with Django mode:
+
+   ```bash
+   sudo ./examples/install_scripts/a2c-deb.sh \
+     --deb ./acme2certifier_<version>-1_all.deb \
+     --mode django \
+     --webserver apache2   # or nginx
+   ```
+
+   Or manual: install `.deb`, deploy `share/apache2/apache_django.conf` (or nginx + uWSGI with `module = acme2certifier.django_project.wsgi:application`).
+
+1. Update Django settings (`INSTALLED_APPS` / `ROOT_URLCONF` / `WSGI_APPLICATION` as above). Packaged default settings already use the new paths; customize only if you keep an old settings file.
+
+1. Set `[DBhandler] handler: django` in `acme_srv.cfg`; set `*_module` for CA/EAB/hooks.
+
+1. Apply schema:
+
+   ```bash
+   export ACME_SRV_CONFIGFILE=/var/www/acme2certifier/acme_srv.cfg
+   sudo -E a2c-manage migrate
+   sudo -E a2c-manage loaddata status
+   ```
+
+1. Restart apache2 or `acme2certifier` (uWSGI) + nginx; verify `/directory`.
+
+______________________________________________________________________
+
+## RPM: pre-0.45 → 0.45+
+
+Paths: `/opt/acme2certifier`, config `/opt/acme2certifier/acme_srv.cfg` (`%config(noreplace)`). Greenfield install: [install_rpm.md](RPM-Installation-on-AlmaLinux-RHEL-Rocky).
+
+Pre-0.45 RPMs were a **single** package that pulled system `python3-*` (EL8 = Python **3.6**). From 0.45 the layout is **payload + flavor**:
+
+| Piece | Role |
+| --- | --- |
+| `acme2certifier-<ver>-1.0.noarch.rpm` | application under `/opt/acme2certifier` |
+| `acme2certifier-python39-<ver>-1.0.noarch.rpm` | **EL8 default** (Python 3.9) |
+| `acme2certifier-python3-<ver>-1.0.noarch.rpm` | **EL9 default** / EL8 optional legacy 3.6 |
+| SBOM companions | matching `python39-*` or `python3-*` from [grindsa/sbom](https://github.com/grindsa/sbom/tree/main/rpm-repo/RPMs) |
+| `uwsgi-plugin-python39` | EL8 default uWSGI plugin (project RPM) |
+
+Apply [Config](#config-all-install-types) (`*_module`, imports) together with the package swap below. Django settings/`INSTALLED_APPS`: see [Django settings](#django-settings-django-installs-only) above.
+
+### 1. Backup
 
 ```bash
-python manage.py rename_app acme acme_srv
+sudo systemctl stop acme2certifier nginx || true
+sudo cp -a /opt/acme2certifier/acme_srv.cfg /root/acme_srv.cfg.pre045.bak
+# SQLite (legacy path was often acme_srv/acme_srv.db)
+sudo cp -a /opt/acme2certifier/acme_srv.db /root/acme_srv.db.pre045.bak 2>/dev/null || true
+sudo cp -a /opt/acme2certifier/acme_srv/acme_srv.db /root/acme_srv.db.pre045.bak 2>/dev/null || true
+sudo cp -a /opt/acme2certifier/volume /root/acme2certifier-volume.pre045.bak 2>/dev/null || true
 ```
 
-### 5. Update Configuration and Handlers
+### 2. Migrate `acme_srv.cfg`
+
+Edit `/opt/acme2certifier/acme_srv.cfg` (or the volume copy you symlink to it) per [Config](#config-all-install-types). Example:
+
+```ini
+[CAhandler]
+handler_module: acme2certifier.cahandlers.<your_handler>
+# remove: handler_file: ...
+
+[EABhandler]
+eab_handler_module: acme2certifier.eabhandlers.<your_handler>
+# remove: eab_handler_file: ...
+
+[Hooks]
+hooks_module: acme2certifier.hookhandlers.<your_hooks>
+# remove: hooks_file: ...
+
+[DBhandler]
+handler: wsgi   # or django
+```
+
+Custom handlers: set `handler_module:` to a **filesystem path** and fix imports to `acme2certifier.acme_srv…`. See [module mapping](#module-mapping).
+
+### 3. EL8: clear conflicting `python3-*` helpers, then install `python39-*`
+
+System / SBOM `python3-*` and grindsa `python39-*` both ship unversioned tools under `/usr/bin` (e.g. `django-admin`, `jws`). Install **one stack at a time**.
 
 ```bash
-cp acme/acme_srv.cfg acme_srv/acme_srv.cfg
-cp examples/db_handler/django_handler.py acme_srv/db_handler.py
+sudo systemctl stop acme2certifier nginx || true
 
-# If there is no `handler_file` parameter in `acme_srv.cfg`, copy your CA handler
-cp examples/ca_handler/* acme_srv/
+# Remove packages that own colliding /usr/bin paths before python39 companions
+# (--nodeps keeps the acme2certifier RPM until the flavor install below).
+for bin in /usr/bin/django-admin /usr/bin/jws; do
+  [[ -e "$bin" ]] || continue
+  pkg="$(rpm -qf --qf '%{NAME}' "$bin" 2>/dev/null || true)"
+  [[ -n "$pkg" ]] || continue
+  echo "Removing $pkg (owns $bin)"
+  sudo rpm -e --nodeps "$pkg" || true
+done
+
+sudo yum -y install python39
+sudo yum -y localinstall /path/to/sbom/rhel8/python39/*.noarch.rpm \
+  /path/to/sbom/rhel8/python39/*.$(uname -m).rpm
 ```
 
-### 6. Start acme2certifier and Verify
+Companion leaf: [`RPMs/rhel8/python39/`](https://github.com/grindsa/sbom/tree/main/rpm-repo/RPMs/rhel8/python39).
+
+**EL9:** skip the python39 swap; keep system `python3` and use [`RPMs/rhel9/python3/`](https://github.com/grindsa/sbom/tree/main/rpm-repo/RPMs/rhel9/python3) only for grindsa backports you need.
+
+### 4. Install 0.45+ payload + flavor
+
+Download from [Releases](https://github.com/grindsa/acme2certifier/releases) into one directory (main + flavor + `uwsgi-plugin-python39` on EL8).
+
+**Preferred (EL8 → Python 3.9):**
 
 ```bash
-systemctl restart acme2certifier
-curl http[s]://<acme-srv>/directory
+chmod a+rx ./a2c-rpm.sh
+sudo ./a2c-rpm.sh --rpm ./acme2certifier-<version>-1.0.noarch.rpm \
+  --python 3.9 \
+  -m wsgi    # or: -m django
 ```
 
-### 7. Cleanup
-
-Once the upgrade is verified, remove the old `acme` directory:
+**Manual EL8:**
 
 ```bash
-rm -rf acme
+sudo yum -y localinstall \
+  ./acme2certifier-<version>-1.0.noarch.rpm \
+  ./acme2certifier-python39-<version>-1.0.noarch.rpm \
+  ./uwsgi-plugin-python39-*.rpm
+grep -E '^plugins' /opt/acme2certifier/acme2certifier.ini
+# expect: plugins = python39
 ```
 
-Your acme2certifier instance is now successfully upgraded to v0.17! 🚀
+**EL9:**
+
+```bash
+sudo ./a2c-rpm.sh --rpm ./acme2certifier-<version>-1.0.noarch.rpm --python 3 -m wsgi
+# or localinstall main + acme2certifier-python3-*.rpm + EPEL uwsgi-plugin-python3
+```
+
+`%config(noreplace)` keeps your edited `acme_srv.cfg` when present.
+
+### 5. WSGI SQLite path
+
+≤0.44 often stored SQLite at `/opt/acme2certifier/acme_srv/acme_srv.db`. 0.45+ defaults to `/opt/acme2certifier/acme_srv.db`. If you still have the old file only:
+
+```bash
+if [[ -f /opt/acme2certifier/acme_srv/acme_srv.db && ! -f /opt/acme2certifier/acme_srv.db ]]; then
+  sudo mv /opt/acme2certifier/acme_srv/acme_srv.db /opt/acme2certifier/acme_srv.db
+  sudo ln -sfn /opt/acme2certifier/acme_srv.db /opt/acme2certifier/acme_srv/acme_srv.db
+fi
+sudo chown nginx:nginx /opt/acme2certifier/acme_srv.db
+# ensure acme_srv.cfg [DBhandler] dbfile: points at the live path
+```
+
+### 6. Django mode extras
+
+If upgrading a Django deployment:
+
+1. Point settings at `acme2certifier.django_app` / `acme2certifier.django_project` (see [Django settings](#django-settings-django-installs-only)).
+2. Ensure uWSGI uses `module = acme2certifier.django_project.wsgi:application`.
+3. Set `[DBhandler] handler: django`.
+4. Migrate:
+
+```bash
+export ACME_SRV_CONFIGFILE=/opt/acme2certifier/acme_srv.cfg
+export PYTHONPATH=/opt/acme2certifier
+sudo -E a2c-manage migrate
+sudo -E a2c-manage loaddata status
+```
+
+### 7. Restart and verify
+
+```bash
+sudo systemctl daemon-reload
+sudo systemctl restart acme2certifier nginx
+curl -sS http://127.0.0.1/directory
+cat /etc/acme2certifier/python.conf   # EL8 default: python_interpreter=/usr/bin/python3.9
+PYTHONPATH=/opt/acme2certifier /usr/bin/python3.9 -c "import acme2certifier.acme_srv; print('ok')"
+```
+
+### 8. Staying on EL8 Python 3.6 (not recommended)
+
+Only if you cannot enable parallel 3.9: install `acme2certifier-python3` (legacy flavor) and companions from [`rhel8/python36/`](https://github.com/grindsa/sbom/tree/main/rpm-repo/RPMs/rhel8/python36), with `uwsgi-plugin-python3` and `plugins = python3`. You still must migrate cfg to `*_module` and package imports as in this document.
+
+______________________________________________________________________
+
+## pip / venv (WSGI or Django)
+
+Typical root: `/var/www/acme2certifier` + venv.
+
+1. Backup cfg, DB, venv (optional), custom handlers.
+
+1. Upgrade:
+
+   ```bash
+   sudo /var/www/acme2certifier/venv/bin/pip install -U 'acme2certifier'
+   # Django:
+   sudo /var/www/acme2certifier/venv/bin/pip install -U 'acme2certifier[django]'
+   ```
+
+1. Re-link package and refresh entrypoints from share (see [Apache Ubuntu](Installation-from-PyPI-on-Apache2-Ubuntu) / [Nginx Ubuntu](Installation-on-Nginx-Running-on-Ubuntu-24.04)):
+
+   ```bash
+   A2C=$(/var/www/acme2certifier/venv/bin/python -c \
+     "import acme2certifier, pathlib; print(pathlib.Path(acme2certifier.__file__).parent)")
+   sudo ln -sfn "$A2C" /var/www/acme2certifier/acme2certifier
+   ```
+
+1. Edit `acme_srv.cfg` → `*_module`; set `[DBhandler] handler: wsgi` or `django`.
+
+1. **Django:** update settings; then:
+
+   ```bash
+   export ACME_SRV_CONFIGFILE=/var/www/acme2certifier/acme_srv.cfg
+   sudo -E /var/www/acme2certifier/venv/bin/a2c-manage migrate
+   sudo -E /var/www/acme2certifier/venv/bin/a2c-manage loaddata status
+   ```
+
+1. Restart apache2 or nginx + uWSGI; verify `/directory`.
+
+______________________________________________________________________
+
+## Module mapping
+
+| Role | Example `*_module` |
+| --- | --- |
+| OpenSSL CA | `acme2certifier.cahandlers.openssl_ca_handler` |
+| MS-ICPR CA | `acme2certifier.cahandlers.msicpr_ca_handler` (deprecated alias: `mswcce_ca_handler`) |
+| Skeleton CA | `acme2certifier.cahandlers.skeleton_ca_handler` |
+| ACME proxy CA | `acme2certifier.cahandlers.acme_ca_handler` |
+| EAB file | `acme2certifier.eabhandlers.file_handler` |
+| EAB JSON | `acme2certifier.eabhandlers.json_handler` |
+| EAB SQL | `acme2certifier.eabhandlers.sql_handler` |
+| Email hooks | `acme2certifier.hookhandlers.email_hooks` |
+| DB WSGI | `acme2certifier.dbhandlers.wsgi_handler` (or `handler: wsgi`) |
+| DB Django | `acme2certifier.dbhandlers.django_handler` (or `handler: django`) |
+
+Full CA list and import renames: see git history of this file or `acme2certifier/cahandlers/`. Common core rename: `acme_srv.X` → `acme2certifier.acme_srv.X`.
+
+## Checklist
+
+1. Backup cfg + DB (+ volume / settings).
+1. Install new package / image / wheel.
+1. Switch `acme_srv.cfg` to `*_module`.
+1. Fix custom handler / hook / EAB imports.
+1. Django: update `INSTALLED_APPS` / URLconf / WSGI; run `a2c-manage migrate`.
+1. Restart services; hit `/directory`.
+1. Clear deprecation warnings before **1.0** (`*_file` and default `acme_srv.ca_handler` fall away).
+
+## Related
+
+- [Package layout](architecture/package-layout.md)
+- [Phase 10 — remove `*_file` fallbacks](architecture/phase10-handler-fallback-removal.md)
