@@ -12,6 +12,7 @@
   - [Containerized installation](Containerized-installation)
   - [Containerized Installation Using Apache2 or Nginx as Web Server with WSGI or Django](Containerized-Installation-Using-Apache2-or-Nginx-as-Web-Server-with-WSGI-or-Django)
   - [DEB Installation on Ubuntu / Debian](DEB-Installation-on-Ubuntu-Debian)
+  - [Django deployment environment variables](Django-deployment-environment-variables)
   - [Installation from PyPI on Apache2 (Ubuntu)](Installation-from-PyPI-on-Apache2-Ubuntu)
   - [Installation on NGINX Running on Alma Linux 9](Installation-on-NGINX-Running-on-Alma-Linux-9)
   - [Installation on Nginx Running on Ubuntu 24.04](Installation-on-Nginx-Running-on-Ubuntu-24.04)
@@ -29,6 +30,7 @@
   - [CA Handler for Digicert CertCentral](CA-Handler-for-Digicert-CertCentral)
   - [CA Handler for EJBCA](CA-Handler-for-EJBCA)
   - [CA Handler for Entrust ECS Enterprise](CA-Handler-for-Entrust-ECS-Enterprise)
+  - [CA Handler for HARICA CertManager](CA-Handler-for-HARICA-CertManager)
   - [CA Handler for Insta](CA-Handler-for-Insta)
   - [CA Handler for Microsoft Certification Authority Web Enrollment Service](CA-Handler-for-Microsoft-Certification-Authority-Web-Enrollment-Service)
   - [CA Handler for Microsoft ICertPassage Remote Protocol (MS-ICPR)](CA-Handler-for-Microsoft-ICertPassage-Remote-Protocol-MS-ICPR)
@@ -52,6 +54,7 @@
   - [Experimental ACME dns-persist-01 Challenge Support](Experimental-ACME-dns-persist-01-Challenge-Support)
   - [External Account Binding](External-Account-Binding)
   - [Hooks](Hooks)
+  - [Multi-CAhandler configuration](Multi-CAhandler-configuration)
   - [Pass Information from ACME Client to CA Handler](Pass-Information-from-ACME-Client-to-CA-Handler)
   - [Prevalidated Domain/IP/Email List Features for ACME Authorization](Prevalidated-Domain-IP-Email-List-Features-for-ACME-Authorization)
   - [Proxy Support in acme2certifier](Proxy-Support-in-acme2certifier)
@@ -59,6 +62,7 @@
   - [Support for External Databases](Support-for-External-Databases)
   - [Support for TNAuthList Identifier and tkauth-01 Challenges](Support-for-TNAuthList-Identifier-and-tkauth-01-Challenges)
 - **Configuration**
+  - [Certificate chain rewrite](Certificate-chain-rewrite)
   - [Configuration options for acme2certifier](Configuration-options-for-acme2certifier)
   - [Example commands for acme clients](Example-commands-for-acme-clients)
   - [Logging in acme2certifier](Logging-in-acme2certifier)
@@ -249,12 +253,13 @@ sudo sh -c 'cat /var/www/acme2certifier/volume/acme2certifier-cert.pem \
 
 If `handler: django`:
 
-1. Configure `acme2certifier.django_project.settings` (or env `ACME2CERTIFIER_SECRET_KEY` / `ACME2CERTIFIER_ALLOWED_HOSTS`). MySQL template: `examples/django/settings.py`.
-1. Apply schema and fixtures:
+1. Set Django env vars — see **[Django deployment environment variables](Django-deployment-environment-variables)**. On Apache, export `ACME2CERTIFIER_ALLOWED_HOSTS` **before** install (or edit `/etc/apache2/envvars` afterward); the install script persists both `ACME2CERTIFIER_SECRET_KEY` and `ACME2CERTIFIER_ALLOWED_HOSTS` into envvars.
+1. Apply schema and fixtures (manual install; the automated script does this when `--mode django`):
 
 ```bash
 export ACME_SRV_CONFIGFILE=/var/www/acme2certifier/acme_srv.cfg
 export ACME2CERTIFIER_BASE_DIR=/var/www/acme2certifier
+export ACME2CERTIFIER_ALLOWED_HOSTS="acme.example.com,127.0.0.1"
 export ACME2CERTIFIER_SECRET_KEY="$(/var/www/acme2certifier/venv/bin/a2c-django-secret-keygen)"
 sudo -E /var/www/acme2certifier/venv/bin/a2c-manage migrate
 sudo -E /var/www/acme2certifier/venv/bin/a2c-manage loaddata status
@@ -305,4 +310,5 @@ sudo systemctl restart apache2
 - [acme_srv.cfg options](Configuration-options-for-acme2certifier)
 - [Upgrading](Upgrading-acme2certifier)
 - [Support for External Databases (Django)](Support-for-External-Databases)
+- [Django deployment environment variables](Django-deployment-environment-variables)
 - [DEB installation](DEB-Installation-on-Ubuntu-Debian)

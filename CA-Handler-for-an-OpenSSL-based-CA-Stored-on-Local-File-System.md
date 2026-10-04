@@ -12,6 +12,7 @@
   - [Containerized installation](Containerized-installation)
   - [Containerized Installation Using Apache2 or Nginx as Web Server with WSGI or Django](Containerized-Installation-Using-Apache2-or-Nginx-as-Web-Server-with-WSGI-or-Django)
   - [DEB Installation on Ubuntu / Debian](DEB-Installation-on-Ubuntu-Debian)
+  - [Django deployment environment variables](Django-deployment-environment-variables)
   - [Installation from PyPI on Apache2 (Ubuntu)](Installation-from-PyPI-on-Apache2-Ubuntu)
   - [Installation on NGINX Running on Alma Linux 9](Installation-on-NGINX-Running-on-Alma-Linux-9)
   - [Installation on Nginx Running on Ubuntu 24.04](Installation-on-Nginx-Running-on-Ubuntu-24.04)
@@ -29,6 +30,7 @@
   - [CA Handler for Digicert CertCentral](CA-Handler-for-Digicert-CertCentral)
   - [CA Handler for EJBCA](CA-Handler-for-EJBCA)
   - [CA Handler for Entrust ECS Enterprise](CA-Handler-for-Entrust-ECS-Enterprise)
+  - [CA Handler for HARICA CertManager](CA-Handler-for-HARICA-CertManager)
   - [CA Handler for Insta](CA-Handler-for-Insta)
   - [CA Handler for Microsoft Certification Authority Web Enrollment Service](CA-Handler-for-Microsoft-Certification-Authority-Web-Enrollment-Service)
   - [CA Handler for Microsoft ICertPassage Remote Protocol (MS-ICPR)](CA-Handler-for-Microsoft-ICertPassage-Remote-Protocol-MS-ICPR)
@@ -52,6 +54,7 @@
   - [Experimental ACME dns-persist-01 Challenge Support](Experimental-ACME-dns-persist-01-Challenge-Support)
   - [External Account Binding](External-Account-Binding)
   - [Hooks](Hooks)
+  - [Multi-CAhandler configuration](Multi-CAhandler-configuration)
   - [Pass Information from ACME Client to CA Handler](Pass-Information-from-ACME-Client-to-CA-Handler)
   - [Prevalidated Domain/IP/Email List Features for ACME Authorization](Prevalidated-Domain-IP-Email-List-Features-for-ACME-Authorization)
   - [Proxy Support in acme2certifier](Proxy-Support-in-acme2certifier)
@@ -59,6 +62,7 @@
   - [Support for External Databases](Support-for-External-Databases)
   - [Support for TNAuthList Identifier and tkauth-01 Challenges](Support-for-TNAuthList-Identifier-and-tkauth-01-Challenges)
 - **Configuration**
+  - [Certificate chain rewrite](Certificate-chain-rewrite)
   - [Configuration options for acme2certifier](Configuration-options-for-acme2certifier)
   - [Example commands for acme clients](Example-commands-for-acme-clients)
   - [Logging in acme2certifier](Logging-in-acme2certifier)
@@ -136,6 +140,8 @@ cn_enforce: True
 - **save_cert_as_hex** *(optional)* – If `True`, the certificate serial number will be stored in hexadecimal format as the filename (default: `False`).
 - **cn_enforce** *(optional)* – If `True`, the first SAN will be used as the CN if no CN is provided in the CSR (default: `False`).
 - **cert_validity_adjust** *(optional)* – If `True`, ensures that the "valid until" field of a certificate does not exceed the expiration date of any certificate in the certificate chain (default: `False`).
+- **enrollment_config_log** *(optional)* – Log enrollment parameters (default: `False`). `issuer_dict` (includes the CA key passphrase) is omitted.
+- **enrollment_config_log_skip_list** *(optional)* – List of enrollment parameters to exclude from logs (JSON format).
 
 ### Domain Allow/Block Lists
 

@@ -12,6 +12,7 @@
   - [Containerized installation](Containerized-installation)
   - [Containerized Installation Using Apache2 or Nginx as Web Server with WSGI or Django](Containerized-Installation-Using-Apache2-or-Nginx-as-Web-Server-with-WSGI-or-Django)
   - [DEB Installation on Ubuntu / Debian](DEB-Installation-on-Ubuntu-Debian)
+  - [Django deployment environment variables](Django-deployment-environment-variables)
   - [Installation from PyPI on Apache2 (Ubuntu)](Installation-from-PyPI-on-Apache2-Ubuntu)
   - [Installation on NGINX Running on Alma Linux 9](Installation-on-NGINX-Running-on-Alma-Linux-9)
   - [Installation on Nginx Running on Ubuntu 24.04](Installation-on-Nginx-Running-on-Ubuntu-24.04)
@@ -29,6 +30,7 @@
   - [CA Handler for Digicert CertCentral](CA-Handler-for-Digicert-CertCentral)
   - [CA Handler for EJBCA](CA-Handler-for-EJBCA)
   - [CA Handler for Entrust ECS Enterprise](CA-Handler-for-Entrust-ECS-Enterprise)
+  - [CA Handler for HARICA CertManager](CA-Handler-for-HARICA-CertManager)
   - [CA Handler for Insta](CA-Handler-for-Insta)
   - [CA Handler for Microsoft Certification Authority Web Enrollment Service](CA-Handler-for-Microsoft-Certification-Authority-Web-Enrollment-Service)
   - [CA Handler for Microsoft ICertPassage Remote Protocol (MS-ICPR)](CA-Handler-for-Microsoft-ICertPassage-Remote-Protocol-MS-ICPR)
@@ -52,6 +54,7 @@
   - [Experimental ACME dns-persist-01 Challenge Support](Experimental-ACME-dns-persist-01-Challenge-Support)
   - [External Account Binding](External-Account-Binding)
   - [Hooks](Hooks)
+  - [Multi-CAhandler configuration](Multi-CAhandler-configuration)
   - [Pass Information from ACME Client to CA Handler](Pass-Information-from-ACME-Client-to-CA-Handler)
   - [Prevalidated Domain/IP/Email List Features for ACME Authorization](Prevalidated-Domain-IP-Email-List-Features-for-ACME-Authorization)
   - [Proxy Support in acme2certifier](Proxy-Support-in-acme2certifier)
@@ -59,6 +62,7 @@
   - [Support for External Databases](Support-for-External-Databases)
   - [Support for TNAuthList Identifier and tkauth-01 Challenges](Support-for-TNAuthList-Identifier-and-tkauth-01-Challenges)
 - **Configuration**
+  - [Certificate chain rewrite](Certificate-chain-rewrite)
   - [Configuration options for acme2certifier](Configuration-options-for-acme2certifier)
   - [Example commands for acme clients](Example-commands-for-acme-clients)
   - [Logging in acme2certifier](Logging-in-acme2certifier)
@@ -111,6 +115,8 @@ sudo ./examples/install_scripts/a2c-deb.sh restart nginx \
 | `--skip-pkcs12` | — | installs `requests-pkcs12` via pip |
 
 The script installs web-server packages, installs the `.deb`, deploys configs from `/var/www/acme2certifier/share/`, sets `[DBhandler] handler:` to the chosen mode, optionally generates a lab TLS cert, runs Django migrations when `--mode django`, and starts the services.
+
+For **`--mode django`**, export `ACME2CERTIFIER_ALLOWED_HOSTS` before running the script; it is persisted to `/etc/apache2/envvars` (Apache2) or `${APP_ROOT}/acme2certifier.ini` (Nginx). See [Django deployment environment variables](Django-deployment-environment-variables).
 
 Config file: `/var/www/acme2certifier/acme_srv.cfg`. Then configure your CA handler ([acme_srv.cfg](Configuration-options-for-acme2certifier), [certifier](CA-Handler-for-NetGuard-Certificate-Manager-and-Insta-Certifier)).
 

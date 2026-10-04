@@ -11,6 +11,7 @@
   - [Containerized installation](Containerized-installation)
   - [Containerized Installation Using Apache2 or Nginx as Web Server with WSGI or Django](Containerized-Installation-Using-Apache2-or-Nginx-as-Web-Server-with-WSGI-or-Django)
   - [DEB Installation on Ubuntu / Debian](DEB-Installation-on-Ubuntu-Debian)
+  - [Django deployment environment variables](Django-deployment-environment-variables)
   - [Installation from PyPI on Apache2 (Ubuntu)](Installation-from-PyPI-on-Apache2-Ubuntu)
   - [Installation on NGINX Running on Alma Linux 9](Installation-on-NGINX-Running-on-Alma-Linux-9)
   - [Installation on Nginx Running on Ubuntu 24.04](Installation-on-Nginx-Running-on-Ubuntu-24.04)
@@ -28,6 +29,7 @@
   - [CA Handler for Digicert CertCentral](CA-Handler-for-Digicert-CertCentral)
   - [CA Handler for EJBCA](CA-Handler-for-EJBCA)
   - [CA Handler for Entrust ECS Enterprise](CA-Handler-for-Entrust-ECS-Enterprise)
+  - [CA Handler for HARICA CertManager](CA-Handler-for-HARICA-CertManager)
   - [CA Handler for Insta](CA-Handler-for-Insta)
   - [CA Handler for Microsoft Certification Authority Web Enrollment Service](CA-Handler-for-Microsoft-Certification-Authority-Web-Enrollment-Service)
   - [CA Handler for Microsoft ICertPassage Remote Protocol (MS-ICPR)](CA-Handler-for-Microsoft-ICertPassage-Remote-Protocol-MS-ICPR)
@@ -51,6 +53,7 @@
   - [Experimental ACME dns-persist-01 Challenge Support](Experimental-ACME-dns-persist-01-Challenge-Support)
   - [External Account Binding](External-Account-Binding)
   - [Hooks](Hooks)
+  - [Multi-CAhandler configuration](Multi-CAhandler-configuration)
   - [Pass Information from ACME Client to CA Handler](Pass-Information-from-ACME-Client-to-CA-Handler)
   - [Prevalidated Domain/IP/Email List Features for ACME Authorization](Prevalidated-Domain-IP-Email-List-Features-for-ACME-Authorization)
   - [Proxy Support in acme2certifier](Proxy-Support-in-acme2certifier)
@@ -58,6 +61,7 @@
   - [Support for External Databases](Support-for-External-Databases)
   - [Support for TNAuthList Identifier and tkauth-01 Challenges](Support-for-TNAuthList-Identifier-and-tkauth-01-Challenges)
 - **Configuration**
+  - [Certificate chain rewrite](Certificate-chain-rewrite)
   - [Configuration options for acme2certifier](Configuration-options-for-acme2certifier)
   - [Example commands for acme clients](Example-commands-for-acme-clients)
   - [Logging in acme2certifier](Logging-in-acme2certifier)
@@ -96,22 +100,25 @@ The editable install (`-e`) puts `a2c-manage` and the other [CLI tools](Containe
 
 ```bash
 export ACME2CERTIFIER_BASE_DIR="$PWD"
-export ACME_SRV_CONFIGFILE="$PWD/acme_srv.cfg"
+export ACME_SRV_CONFIGFILE="$PWD/acme_srv.cfg"   # or acme_srv.yaml / acme_srv.yml
 export ACME2CERTIFIER_DEBUG=1
 ```
 
 | Variable                  | Role                                                           |
 | ------------------------- | -------------------------------------------------------------- |
 | `ACME2CERTIFIER_BASE_DIR` | Deploy root: Django `db.sqlite3`, relative `dbfile` / CA paths |
-| `ACME_SRV_CONFIGFILE`     | Absolute path to cfg (beats `/var/www/...` and `/opt/...`)     |
-| `ACME2CERTIFIER_DEBUG`    | Django `DEBUG` (`1` / `true`)                                  |
+| `ACME_SRV_CONFIGFILE`     | Absolute path to `acme_srv.cfg` or `acme_srv.yaml` / `.yml` (beats `/var/www/...` and `/opt/...`) |
+| `ACME2CERTIFIER_DEBUG`    | Django `DEBUG` (`1` / `true`). ACME Helper debug follows this only when `[DEFAULT] debug` is unset in `acme_srv.cfg`; an explicit cfg `debug` always wins. |
+| `ACME2CERTIFIER_DATABASE_URL` | Optional Django DB URI. Unset → `$ACME2CERTIFIER_BASE_DIR/db.sqlite3`. Optional `$ACME2CERTIFIER_BASE_DIR/.env`. |
 
 ## 3. Config and a local OpenSSL CA
 
-`acme_srv.cfg` at the repo root is gitignored.
+`acme_srv.cfg` (and `acme_srv.yaml` / `acme_srv.yml`) at the repo root is gitignored.
 
 ```bash
 cp acme2certifier/share/acme_srv.cfg acme_srv.cfg
+# or: cp examples/acme_srv.yaml acme_srv.yaml
+tools/make_test_cas.sh bootstrap   # generates test/ca openssl PEMs (not in git)
 mkdir -p acme_srv/ca/certs
 cp test/ca/sub-ca-key.pem test/ca/sub-ca-cert.pem \
    test/ca/sub-ca-crl.pem test/ca/root-ca-cert.pem \
@@ -143,7 +150,7 @@ challenge_validation_disable: True
 ```
 
 - CA options: [OpenSSL handler](CA-Handler-for-an-OpenSSL-based-CA-Stored-on-Local-File-System), [acme_srv.cfg](Configuration-options-for-acme2certifier).
-- `test/ca/` is the same lab CA used in CI (`Test1234`). Replace it with your own CA when needed.
+- OpenSSL lab CA under `test/ca/` is generated (`tools/make_test_cas.sh bootstrap` or via `pytest`); passphrase `Test1234`. Replace it with your own CA when needed.
 - `handler: django` selects `acme2certifier.dbhandlers.django_handler`. No `db_handler.py` symlink.
 - Leave `challenge_validation_disable` at `False` if you want real HTTP-01 (then bind port 80, below).
 
@@ -208,7 +215,7 @@ export DJANGO_SETTINGS_MODULE=local_settings
 
 ### Server certificate
 
-Issue a TLS server cert from the lab sub-CA in `test/ca/` (key passphrase `Test1234`). `acme_srv/ssl/` is gitignored.
+Issue a TLS server cert from the lab sub-CA in `test/ca/` (run `tools/make_test_cas.sh bootstrap` first if missing; key passphrase `Test1234`). `acme_srv/ssl/` is gitignored.
 
 ```bash
 mkdir -p acme_srv/ssl

@@ -12,6 +12,7 @@
   - [Containerized installation](Containerized-installation)
   - [Containerized Installation Using Apache2 or Nginx as Web Server with WSGI or Django](Containerized-Installation-Using-Apache2-or-Nginx-as-Web-Server-with-WSGI-or-Django)
   - [DEB Installation on Ubuntu / Debian](DEB-Installation-on-Ubuntu-Debian)
+  - [Django deployment environment variables](Django-deployment-environment-variables)
   - [Installation from PyPI on Apache2 (Ubuntu)](Installation-from-PyPI-on-Apache2-Ubuntu)
   - [Installation on NGINX Running on Alma Linux 9](Installation-on-NGINX-Running-on-Alma-Linux-9)
   - [Installation on Nginx Running on Ubuntu 24.04](Installation-on-Nginx-Running-on-Ubuntu-24.04)
@@ -29,6 +30,7 @@
   - [CA Handler for Digicert CertCentral](CA-Handler-for-Digicert-CertCentral)
   - [CA Handler for EJBCA](CA-Handler-for-EJBCA)
   - [CA Handler for Entrust ECS Enterprise](CA-Handler-for-Entrust-ECS-Enterprise)
+  - [CA Handler for HARICA CertManager](CA-Handler-for-HARICA-CertManager)
   - [CA Handler for Insta](CA-Handler-for-Insta)
   - [CA Handler for Microsoft Certification Authority Web Enrollment Service](CA-Handler-for-Microsoft-Certification-Authority-Web-Enrollment-Service)
   - [CA Handler for Microsoft ICertPassage Remote Protocol (MS-ICPR)](CA-Handler-for-Microsoft-ICertPassage-Remote-Protocol-MS-ICPR)
@@ -52,6 +54,7 @@
   - [Experimental ACME dns-persist-01 Challenge Support](Experimental-ACME-dns-persist-01-Challenge-Support)
   - [External Account Binding](External-Account-Binding)
   - [Hooks](Hooks)
+  - [Multi-CAhandler configuration](Multi-CAhandler-configuration)
   - [Pass Information from ACME Client to CA Handler](Pass-Information-from-ACME-Client-to-CA-Handler)
   - [Prevalidated Domain/IP/Email List Features for ACME Authorization](Prevalidated-Domain-IP-Email-List-Features-for-ACME-Authorization)
   - [Proxy Support in acme2certifier](Proxy-Support-in-acme2certifier)
@@ -59,6 +62,7 @@
   - [Support for External Databases](Support-for-External-Databases)
   - [Support for TNAuthList Identifier and tkauth-01 Challenges](Support-for-TNAuthList-Identifier-and-tkauth-01-Challenges)
 - **Configuration**
+  - [Certificate chain rewrite](Certificate-chain-rewrite)
   - [Configuration options for acme2certifier](Configuration-options-for-acme2certifier)
   - [Example commands for acme clients](Example-commands-for-acme-clients)
   - [Logging in acme2certifier](Logging-in-acme2certifier)
@@ -250,6 +254,8 @@ During startup, the **entry-point script** checks for missing configuration file
 - **Stub handler:** [`skeleton_ca_handler.py`](../../acme2certifier/share/skeletons/ca_handler/skeleton_ca_handler.py)
 
 For **Django images** (when the resolved DB handler is `django`), a **project-specific `settings.py`** and migrations are also created/linked under `data/`. The entrypoint does **not** write `handler: django` into `acme_srv.cfg`; the image default comes from `ACME_SRV_DB_HANDLER`.
+
+When the MariaDB or PostgreSQL server requires TLS, put the server CA on the volume as `db-ca.pem` and set `DATABASES['OPTIONS']` as described in [external database support](Support-for-External-Databases#encrypting-the-django-database-connection-tls).
 
 ______________________________________________________________________
 

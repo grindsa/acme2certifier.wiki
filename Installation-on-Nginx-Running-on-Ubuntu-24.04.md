@@ -12,6 +12,7 @@
   - [Containerized installation](Containerized-installation)
   - [Containerized Installation Using Apache2 or Nginx as Web Server with WSGI or Django](Containerized-Installation-Using-Apache2-or-Nginx-as-Web-Server-with-WSGI-or-Django)
   - [DEB Installation on Ubuntu / Debian](DEB-Installation-on-Ubuntu-Debian)
+  - [Django deployment environment variables](Django-deployment-environment-variables)
   - [Installation from PyPI on Apache2 (Ubuntu)](Installation-from-PyPI-on-Apache2-Ubuntu)
   - [Installation on NGINX Running on Alma Linux 9](Installation-on-NGINX-Running-on-Alma-Linux-9)
   - [Installation on Nginx Running on Ubuntu 24.04](Installation-on-Nginx-Running-on-Ubuntu-24.04)
@@ -29,6 +30,7 @@
   - [CA Handler for Digicert CertCentral](CA-Handler-for-Digicert-CertCentral)
   - [CA Handler for EJBCA](CA-Handler-for-EJBCA)
   - [CA Handler for Entrust ECS Enterprise](CA-Handler-for-Entrust-ECS-Enterprise)
+  - [CA Handler for HARICA CertManager](CA-Handler-for-HARICA-CertManager)
   - [CA Handler for Insta](CA-Handler-for-Insta)
   - [CA Handler for Microsoft Certification Authority Web Enrollment Service](CA-Handler-for-Microsoft-Certification-Authority-Web-Enrollment-Service)
   - [CA Handler for Microsoft ICertPassage Remote Protocol (MS-ICPR)](CA-Handler-for-Microsoft-ICertPassage-Remote-Protocol-MS-ICPR)
@@ -52,6 +54,7 @@
   - [Experimental ACME dns-persist-01 Challenge Support](Experimental-ACME-dns-persist-01-Challenge-Support)
   - [External Account Binding](External-Account-Binding)
   - [Hooks](Hooks)
+  - [Multi-CAhandler configuration](Multi-CAhandler-configuration)
   - [Pass Information from ACME Client to CA Handler](Pass-Information-from-ACME-Client-to-CA-Handler)
   - [Prevalidated Domain/IP/Email List Features for ACME Authorization](Prevalidated-Domain-IP-Email-List-Features-for-ACME-Authorization)
   - [Proxy Support in acme2certifier](Proxy-Support-in-acme2certifier)
@@ -59,6 +62,7 @@
   - [Support for External Databases](Support-for-External-Databases)
   - [Support for TNAuthList Identifier and tkauth-01 Challenges](Support-for-TNAuthList-Identifier-and-tkauth-01-Challenges)
 - **Configuration**
+  - [Certificate chain rewrite](Certificate-chain-rewrite)
   - [Configuration options for acme2certifier](Configuration-options-for-acme2certifier)
   - [Example commands for acme clients](Example-commands-for-acme-clients)
   - [Logging in acme2certifier](Logging-in-acme2certifier)
@@ -148,9 +152,12 @@ sudo cp "$SHARE/acme2certifier_wsgi.py" /var/www/acme2certifier/
 
 **Django mode:**
 
+Export hostnames before migrate (or use the install script — see [Django deployment environment variables](Django-deployment-environment-variables)):
+
 ```bash
 sudo ln -sfn "$A2C" /var/www/acme2certifier/acme2certifier
 # uWSGI module = acme2certifier.django_project.wsgi:application
+export ACME2CERTIFIER_ALLOWED_HOSTS="acme.example.com,127.0.0.1"
 sudo /var/www/acme2certifier/venv/bin/a2c-manage migrate
 sudo /var/www/acme2certifier/venv/bin/a2c-manage loaddata status
 ```
@@ -181,7 +188,12 @@ disable-logging = true
 enable-threads = true
 env = ACME_SRV_CONFIGFILE=/var/www/acme2certifier/acme_srv.cfg
 env = ACME2CERTIFIER_BASE_DIR=/var/www/acme2certifier
+# django only (or set ACME2CERTIFIER_ALLOWED_HOSTS before a2c-ubuntu-nginx.sh --mode django):
+# env = ACME2CERTIFIER_SECRET_KEY="…"
+# env = ACME2CERTIFIER_ALLOWED_HOSTS="acme.example.com,127.0.0.1"
 ```
+
+See [Django deployment environment variables](Django-deployment-environment-variables) for persistence and post-install edits.
 
 ## 6. Nginx HTTP + SSL sites
 
@@ -244,5 +256,6 @@ curl -sS http://127.0.0.1/directory
 - [Apache2 + mod_wsgi (Ubuntu / PyPI)](Installation-from-PyPI-on-Apache2-Ubuntu)
 - [Nginx on Alma / RHEL](Installation-on-NGINX-Running-on-Alma-Linux-9)
 - [Support for External Databases (Django)](Support-for-External-Databases)
+- [Django deployment environment variables](Django-deployment-environment-variables)
 - [acme_srv.cfg options](Configuration-options-for-acme2certifier)
 - [Upgrading](Upgrading-acme2certifier)
