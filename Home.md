@@ -81,3 +81,4 @@
 ## Other
 
 - [How to setup a development environment](How-to-setup-a-development-environment)
+- [OSS-Fuzz eligibility — acme2certifier](OSS-Fuzz-eligibility-acme2certifier)
