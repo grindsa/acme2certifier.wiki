@@ -66,6 +66,7 @@
   - [Configuration options for acme2certifier](Configuration-options-for-acme2certifier)
   - [Example commands for acme clients](Example-commands-for-acme-clients)
   - [Logging in acme2certifier](Logging-in-acme2certifier)
+  - [Security break-glass gate (ACME2CERTIFIER_I_KNOW_THE_RISK)](Security-break-glass-gate-ACME2CERTIFIER_I_KNOW_THE_RISK)
 - **Operations**
   - [CA Polling to Check Pending Enrollment Requests](CA-Polling-to-Check-Pending-Enrollment-Requests)
   - [CA Trigger](CA-Trigger)
@@ -193,7 +194,7 @@ allowed_domainlist: ["example.com", "*.example2.com"]
 - **dns_server** *(optional)* – IP address of the DNS server.
 - **ca_bundle** *(optional)* – Local CA certificate chain in PEM format used as a packaging fallback when the enrollment response does not include a CMS chain. Appended to the issued certificate only; it does not verify the AD CS enrollment endpoint.
 - **template** – Certificate template used for enrollment.
-- **allowed_templates** *(optional, deprecated for header allowlisting)* – JSON list of ADCS templates permitted for enrollment. Prefer `[Order] allowed_header_values` (see [header_info.md](Pass-Information-from-ACME-Client-to-CA-Handler)). When `allowed_header_values` is set, it is used instead. When only `allowed_templates` is set, a deprecation warning is logged and the list is still honored (including MS enrollment membership checks). When neither list is set, client-selected templates from `header_info` are **ignored** unless `ACME2CERTIFIER_I_KNOW_THE_RISK` is set. EAB per-account template restrictions still apply on top of this global ceiling. MS-ICPR has no Web Enrollment template discovery API; CA-side membership checks are mscertsrv-only.
+- **allowed_templates** *(optional, deprecated for header allowlisting)* – JSON list of ADCS templates permitted for enrollment. Prefer `[Order] allowed_header_values` (see [header_info.md](Pass-Information-from-ACME-Client-to-CA-Handler)). When `allowed_header_values` is set, it is used instead. When only `allowed_templates` is set, a deprecation warning is logged and the list is still honored (including MS enrollment membership checks). When neither list is set, client-selected templates from `header_info` are **ignored** unless `ACME2CERTIFIER_I_KNOW_THE_RISK` is set ([Security break-glass gate](Security-break-glass-gate-ACME2CERTIFIER_I_KNOW_THE_RISK)). EAB per-account template restrictions still apply on top of this global ceiling. MS-ICPR has no Web Enrollment template discovery API; CA-side membership checks are mscertsrv-only.
 - **timeout** *(optional)* – Enrollment timeout in seconds (default: `5`).
 - **use_kerberos** – Use Kerberos for authentication. If `False`, authentication is done via NTLM. Due to Microsoft's [October 2023 announcement](https://techcommunity.microsoft.com/t5/windows-it-pro-blog/the-evolution-of-windows-authentication/ba-p/3926848), Kerberos is recommended, but NTLM remains the default for backward compatibility. Startup logs a warning when Kerberos is disabled.
 - **allowed_domainlist** *(optional)* – List of allowed domains for enrollment (JSON format).
@@ -293,7 +294,7 @@ header_info_list: ["HTTP_USER_AGENT"]
 allowed_header_values: ["WebServer", "WebServerModified"]
 ```
 
-Configure a non-empty `allowed_header_values` list so client-selected values are accepted. Without that list (and without `ACME2CERTIFIER_I_KNOW_THE_RISK`), header-supplied templates are ignored. `[CAhandler] allowed_templates` remains a deprecated compatibility alias.
+Configure a non-empty `allowed_header_values` list so client-selected values are accepted. Without that list (and without `ACME2CERTIFIER_I_KNOW_THE_RISK` — [security_gate.md](Security-break-glass-gate-ACME2CERTIFIER_I_KNOW_THE_RISK)), header-supplied templates are ignored. `[CAhandler] allowed_templates` remains a deprecated compatibility alias.
 
 ## Example Usage
 

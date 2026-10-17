@@ -66,6 +66,7 @@
   - [Configuration options for acme2certifier](Configuration-options-for-acme2certifier)
   - [Example commands for acme clients](Example-commands-for-acme-clients)
   - [Logging in acme2certifier](Logging-in-acme2certifier)
+  - [Security break-glass gate (ACME2CERTIFIER_I_KNOW_THE_RISK)](Security-break-glass-gate-ACME2CERTIFIER_I_KNOW_THE_RISK)
 - **Operations**
   - [CA Polling to Check Pending Enrollment Requests](CA-Polling-to-Check-Pending-Enrollment-Requests)
   - [CA Trigger](CA-Trigger)
@@ -81,6 +82,8 @@
 See [acme2certifier in Docker](Containerized-Installation-Using-Apache2-or-Nginx-as-Web-Server-with-WSGI-or-Django).
 
 Images are Ubuntu **26.04**-based and install from a prebuilt `.deb`. Variants differ by web stack (`*-wsgi` vs `*-django`, apache2/nginx). Upgrading or rolling back tags: see [Upgrading — Docker WSGI vs Django](Upgrading-acme2certifier#docker-wsgi-vs-django-and-rollback).
+
+Security-disable options in `acme_srv.cfg` need `ACME2CERTIFIER_I_KNOW_THE_RISK` in the container environment — see [Security break-glass gate](Security-break-glass-gate-ACME2CERTIFIER_I_KNOW_THE_RISK).
 
 ## Image tag vs `[DBhandler] handler:`
 

@@ -66,6 +66,7 @@
   - [Configuration options for acme2certifier](Configuration-options-for-acme2certifier)
   - [Example commands for acme clients](Example-commands-for-acme-clients)
   - [Logging in acme2certifier](Logging-in-acme2certifier)
+  - [Security break-glass gate (ACME2CERTIFIER_I_KNOW_THE_RISK)](Security-break-glass-gate-ACME2CERTIFIER_I_KNOW_THE_RISK)
 - **Operations**
   - [CA Polling to Check Pending Enrollment Requests](CA-Polling-to-Check-Pending-Enrollment-Requests)
   - [CA Trigger](CA-Trigger)
@@ -163,7 +164,7 @@ Below is an example configuration to be used for [Insta Certifier](CA-Handler-fo
 
 - ACME accounts created with keyid "keyid_00" will always use profile-id "profile_1" and specific api-user credentials for enrollment from certificate authority "non_default_ca". Further, the SANs/Common Names to be used in enrollment requests are restricted to the domains "example.com", "example.org" and "example.fi".
 - ACME accounts created with keyid "keyid_01" and can specify 3 different profile_ids by using the [header_info feature](Pass-Information-from-ACME-Client-to-CA-Handler). Enrollment requests having other profile_ids will be rejected. In case no profile_id get specified the first profile_id in the list ("profile_1") will be used. SAN/CNs to be used are restricted to "example.fi" and ".local" All other enrollment parameters will be taken from acme_srv.cfg. Furthermore the challenge validation got disabled for this user which means that acme2certifier will accept any CN/SAN matching the pattern "*.example.fi" or "*.acme".
-- ACME accounts created with keyid "keyid_02" do not have any special enrollment configuration as all parameters will be taken from the \[CAhandler\] section in ´acme_srv.cfg´. Furthermore, challenge validation got disabled, ACME profile-name validation is skipped (`order.profiles_check_disable`), and both forward and reverse address checking gets activated.
+- ACME accounts created with keyid "keyid_02" do not have any special enrollment configuration as all parameters will be taken from the \[CAhandler\] section in ´acme_srv.cfg´. Furthermore, challenge validation got disabled, ACME profile-name validation is skipped (`order.profiles_check_disable`), shortname-from-FQDN is enabled for that kid (`order.allow_shortname_from_fqdn` with optional `order.shortname_denylist`, and `order.allow_shortname_without_challenge_validation` which still requires `ACME2CERTIFIER_I_KNOW_THE_RISK=1` — see [Security break-glass gate](Security-break-glass-gate-ACME2CERTIFIER_I_KNOW_THE_RISK)), and both forward and reverse address checking gets activated.
 - ACME accounts created with keyid "keyid_03" can use the [pre-validation domainlist](Prevalidated-Domain-IP-Email-List-Features-for-ACME-Authorization) feature to enroll certificates for `www.example.fi` and `*.acme` without challenge-validation
 - ACME accounts created with keyid "keyid_04" are restricted to [dns-01](https://tools.ietf.org/html/rfc8555#section-8.4) challenges only (`http_01_support` and `tls_alpn_01_support` disabled in the EAB profile), regardless of global `[Challenge]` settings
 

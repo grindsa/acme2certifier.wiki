@@ -66,6 +66,7 @@
   - [Configuration options for acme2certifier](Configuration-options-for-acme2certifier)
   - [Example commands for acme clients](Example-commands-for-acme-clients)
   - [Logging in acme2certifier](Logging-in-acme2certifier)
+  - [Security break-glass gate (ACME2CERTIFIER_I_KNOW_THE_RISK)](Security-break-glass-gate-ACME2CERTIFIER_I_KNOW_THE_RISK)
 - **Operations**
   - [CA Polling to Check Pending Enrollment Requests](CA-Polling-to-Check-Pending-Enrollment-Requests)
   - [CA Trigger](CA-Trigger)
@@ -92,7 +93,7 @@ When enabled, any ACME authorization request for a matching domain, IP, or email
 
 ### Full-universe wildcards
 
-The following entries in `[Authorization]` disable DCV for *all* identifiers of that type and are ignored unless `ACME2CERTIFIER_I_KNOW_THE_RISK=1` is set (testing only); acknowledgement is logged at `CRITICAL`:
+The following entries in `[Authorization]` disable DCV for *all* identifiers of that type and are ignored unless `ACME2CERTIFIER_I_KNOW_THE_RISK=1` is set (testing only); acknowledgement is logged at `CRITICAL`. How to set the env: [Security break-glass gate](Security-break-glass-gate-ACME2CERTIFIER_I_KNOW_THE_RISK).
 
 - `prevalidated_domainlist = ["*"]` (sole entry; spaces around `*` are ignored)
 - `prevalidated_iplist` entries with prefix length 0 (`0.0.0.0/0`, `::/0`)

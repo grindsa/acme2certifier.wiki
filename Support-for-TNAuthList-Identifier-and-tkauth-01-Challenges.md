@@ -66,6 +66,7 @@
   - [Configuration options for acme2certifier](Configuration-options-for-acme2certifier)
   - [Example commands for acme clients](Example-commands-for-acme-clients)
   - [Logging in acme2certifier](Logging-in-acme2certifier)
+  - [Security break-glass gate (ACME2CERTIFIER_I_KNOW_THE_RISK)](Security-break-glass-gate-ACME2CERTIFIER_I_KNOW_THE_RISK)
 - **Operations**
   - [CA Polling to Check Pending Enrollment Requests](CA-Polling-to-Check-Pending-Enrollment-Requests)
   - [CA Trigger](CA-Trigger)
@@ -87,11 +88,7 @@ Support for the **TNAuthList** identifier and **tkauth-01** challenges is curren
 
 ## Accepting unverified authority tokens (testing only)
 
-For interoperability testing you can make the server accept **any** authority token without verification by setting the break-glass environment variable for the acme2certifier process:
-
-```sh
-ACME2CERTIFIER_I_KNOW_THE_RISK=1
-```
+For interoperability testing you can make the server accept **any** authority token without verification by setting the break-glass environment variable for the acme2certifier process (`ACME2CERTIFIER_I_KNOW_THE_RISK=1`). Deployment-specific setup: [Security break-glass gate](Security-break-glass-gate-ACME2CERTIFIER_I_KNOW_THE_RISK).
 
 This is the same acknowledgement used by `nonce_check_disable` and `signature_check_disable`. With it set, every accepted tkauth-01 challenge is logged at `CRITICAL`. **Never set this in production** — it allows any account to obtain certificates asserting authority over telephone number ranges it does not hold.
 

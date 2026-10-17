@@ -66,6 +66,7 @@
   - [Configuration options for acme2certifier](Configuration-options-for-acme2certifier)
   - [Example commands for acme clients](Example-commands-for-acme-clients)
   - [Logging in acme2certifier](Logging-in-acme2certifier)
+  - [Security break-glass gate (ACME2CERTIFIER_I_KNOW_THE_RISK)](Security-break-glass-gate-ACME2CERTIFIER_I_KNOW_THE_RISK)
 - **Operations**
   - [CA Polling to Check Pending Enrollment Requests](CA-Polling-to-Check-Pending-Enrollment-Requests)
   - [CA Trigger](CA-Trigger)
@@ -158,6 +159,20 @@ BRANCH=master
 CONTEXT=wsgi
 WEBSERVER=apache2
 ```
+
+### Security break-glass (`ACME2CERTIFIER_I_KNOW_THE_RISK`)
+
+Gated security-disable options in `acme_srv.cfg` require this variable in the **container** environment (not only on the host shell). Prefer a compose override or the service `env_file` (`./data/django.env`), then recreate:
+
+```yaml
+# docker-compose.override.yml
+services:
+  acme-srv:
+    environment:
+      ACME2CERTIFIER_I_KNOW_THE_RISK: "1"
+```
+
+Full matrix (Docker / pip / RPM / DEB / Apache2 / nginx): [Security break-glass gate](Security-break-glass-gate-ACME2CERTIFIER_I_KNOW_THE_RISK).
 
 ______________________________________________________________________
 

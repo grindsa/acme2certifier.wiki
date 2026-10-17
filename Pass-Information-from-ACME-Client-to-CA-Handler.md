@@ -66,6 +66,7 @@
   - [Configuration options for acme2certifier](Configuration-options-for-acme2certifier)
   - [Example commands for acme clients](Example-commands-for-acme-clients)
   - [Logging in acme2certifier](Logging-in-acme2certifier)
+  - [Security break-glass gate (ACME2CERTIFIER_I_KNOW_THE_RISK)](Security-break-glass-gate-ACME2CERTIFIER_I_KNOW_THE_RISK)
 - **Operations**
   - [CA Polling to Check Pending Enrollment Requests](CA-Polling-to-Check-Pending-Enrollment-Requests)
   - [CA Trigger](CA-Trigger)
@@ -89,7 +90,7 @@ allowed_header_values: ["WebServer", "profile-a"]
 ```
 
 - **`header_info_list`** – HTTP header fields to capture and store with the certificate row.
-- **`allowed_header_values`** – JSON list of client-selected enrollment parameter values (template, profile id, …) that may be applied from those headers. When non-empty, values not in the list are ignored (handler default kept). When empty or unset, client-selected header values are ignored unless the break-glass environment variable `ACME2CERTIFIER_I_KNOW_THE_RISK` is set.
+- **`allowed_header_values`** – JSON list of client-selected enrollment parameter values (template, profile id, …) that may be applied from those headers. When non-empty, values not in the list are ignored (handler default kept). When empty or unset, client-selected header values are ignored unless the break-glass environment variable `ACME2CERTIFIER_I_KNOW_THE_RISK` is set ([Security break-glass gate](Security-break-glass-gate-ACME2CERTIFIER_I_KNOW_THE_RISK)).
 
 For Microsoft CA handlers, `[CAhandler] allowed_templates` remains supported as a deprecated compatibility alias; migrate that list to `[Order] allowed_header_values`.
 

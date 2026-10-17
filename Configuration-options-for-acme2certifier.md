@@ -66,6 +66,7 @@
   - [Configuration options for acme2certifier](Configuration-options-for-acme2certifier)
   - [Example commands for acme clients](Example-commands-for-acme-clients)
   - [Logging in acme2certifier](Logging-in-acme2certifier)
+  - [Security break-glass gate (ACME2CERTIFIER_I_KNOW_THE_RISK)](Security-break-glass-gate-ACME2CERTIFIER_I_KNOW_THE_RISK)
 - **Operations**
   - [CA Polling to Check Pending Enrollment Requests](CA-Polling-to-Check-Pending-Enrollment-Requests)
   - [CA Trigger](CA-Trigger)
@@ -79,6 +80,8 @@
 ---
 
 `acme_srv.cfg` is parsed once per worker process. ACME request handlers receive that ConfigParser; CA handlers still load their own settings (including the multi-handler `[CAhandler:<name>]` overlay). Restart acme2certifier after editing the file.
+
+Options that disable security controls are ignored unless the process sets `ACME2CERTIFIER_I_KNOW_THE_RISK` — see [Security break-glass gate](Security-break-glass-gate-ACME2CERTIFIER_I_KNOW_THE_RISK) for deployment-specific setup (Docker, pip, RPM, DEB, Apache2, nginx).
 
 ## configuration options for acme2certifier
 

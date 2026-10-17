@@ -65,6 +65,7 @@
   - [Configuration options for acme2certifier](Configuration-options-for-acme2certifier)
   - [Example commands for acme clients](Example-commands-for-acme-clients)
   - [Logging in acme2certifier](Logging-in-acme2certifier)
+  - [Security break-glass gate (ACME2CERTIFIER_I_KNOW_THE_RISK)](Security-break-glass-gate-ACME2CERTIFIER_I_KNOW_THE_RISK)
 - **Operations**
   - [CA Polling to Check Pending Enrollment Requests](CA-Polling-to-Check-Pending-Enrollment-Requests)
   - [CA Trigger](CA-Trigger)
@@ -103,6 +104,7 @@ The editable install (`-e`) puts `a2c-manage` and the other [CLI tools](Containe
 export ACME2CERTIFIER_BASE_DIR="$PWD"
 export ACME_SRV_CONFIGFILE="$PWD/acme_srv.cfg"   # or acme_srv.yaml / acme_srv.yml
 export ACME2CERTIFIER_DEBUG=1
+# optional lab-only: export ACME2CERTIFIER_I_KNOW_THE_RISK=1  # see security_gate.md
 ```
 
 | Variable                  | Role                                                           |
@@ -111,6 +113,7 @@ export ACME2CERTIFIER_DEBUG=1
 | `ACME_SRV_CONFIGFILE`     | Absolute path to `acme_srv.cfg` or `acme_srv.yaml` / `.yml` (beats `/var/www/...` and `/opt/...`) |
 | `ACME2CERTIFIER_DEBUG`    | Django `DEBUG` (`1` / `true`). ACME Helper debug follows this only when `[DEFAULT] debug` is unset in `acme_srv.cfg`; an explicit cfg `debug` always wins. |
 | `ACME2CERTIFIER_DATABASE_URL` | Optional Django DB URI. Unset → `$ACME2CERTIFIER_BASE_DIR/db.sqlite3`. Optional `$ACME2CERTIFIER_BASE_DIR/.env`. |
+| `ACME2CERTIFIER_I_KNOW_THE_RISK` | Lab/CI only: unlocks gated security-disable options. See [Security break-glass gate](Security-break-glass-gate-ACME2CERTIFIER_I_KNOW_THE_RISK). |
 
 ## 3. Config and a local OpenSSL CA
 
@@ -303,6 +306,7 @@ Live container coverage is the composite action `.github/actions/wf_specific/err
 
 - [Package layout](architecture/package-layout.md)
 - [acme_srv.cfg](Configuration-options-for-acme2certifier)
+- [Security break-glass gate](Security-break-glass-gate-ACME2CERTIFIER_I_KNOW_THE_RISK)
 - [Upgrading](Upgrading-acme2certifier)
 - [OpenSSL CA handler](CA-Handler-for-an-OpenSSL-based-CA-Stored-on-Local-File-System)
 - [External databases](Support-for-External-Databases) (MySQL template: `examples/django/settings.py`)

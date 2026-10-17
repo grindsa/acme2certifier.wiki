@@ -66,6 +66,7 @@
   - [Configuration options for acme2certifier](Configuration-options-for-acme2certifier)
   - [Example commands for acme clients](Example-commands-for-acme-clients)
   - [Logging in acme2certifier](Logging-in-acme2certifier)
+  - [Security break-glass gate (ACME2CERTIFIER_I_KNOW_THE_RISK)](Security-break-glass-gate-ACME2CERTIFIER_I_KNOW_THE_RISK)
 - **Operations**
   - [CA Polling to Check Pending Enrollment Requests](CA-Polling-to-Check-Pending-Enrollment-Requests)
   - [CA Trigger](CA-Trigger)
@@ -98,7 +99,7 @@ Creating your own hook handler is straightforward. All you need to do is create 
 
 The [skeleton_hooks.py](../acme2certifier/share/skeletons/hooks/skeleton_hooks.py) file contains a template that can be used to create a customized handler.
 
-There is also a built-in [Email Hook](../acme2certifier/hookhandlers/email_hooks.py) (`acme2certifier.hookhandlers.email_hooks`) that sends emails on successful or failed certificate enrollments.
+There is also a built-in [Email Hook](../acme2certifier/hookhandlers/email_hooks.py) (`acme2certifier.hookhandlers.email_hooks`) that sends emails on successful or failed certificate enrollments. SMTP AUTH over cleartext is refused unless `ACME2CERTIFIER_I_KNOW_THE_RISK` is set ([Security break-glass gate](Security-break-glass-gate-ACME2CERTIFIER_I_KNOW_THE_RISK)).
 
 The following code describes the different input parameters provided by `acme2certifier`, as well as the expected return values:
 
