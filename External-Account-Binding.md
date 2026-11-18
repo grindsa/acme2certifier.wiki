@@ -26,26 +26,31 @@
   - [How to build an acme2certifier cluster on Ubuntu 24.04](How-to-build-an-acme2certifier-cluster-on-Ubuntu-24.04)
 - **CA Handlers**
   - [ACME CA Handler](ACME-CA-Handler)
-  - [CA Handler for an OpenSSL-based CA Stored on Local File System](CA-Handler-for-an-OpenSSL-based-CA-Stored-on-Local-File-System)
-  - [CA Handler for Digicert CertCentral](CA-Handler-for-Digicert-CertCentral)
-  - [CA Handler for EJBCA](CA-Handler-for-EJBCA)
-  - [CA Handler for Entrust ECS Enterprise](CA-Handler-for-Entrust-ECS-Enterprise)
-  - [CA Handler for HARICA CertManager](CA-Handler-for-HARICA-CertManager)
-  - [CA Handler for Insta](CA-Handler-for-Insta)
-  - [CA Handler for Microsoft Certification Authority Web Enrollment Service](CA-Handler-for-Microsoft-Certification-Authority-Web-Enrollment-Service)
-  - [CA Handler for Microsoft ICertPassage Remote Protocol (MS-ICPR)](CA-Handler-for-Microsoft-ICertPassage-Remote-Protocol-MS-ICPR)
-  - [CA Handler for Microsoft Windows Client Certificate Enrollment Protocol (MS-WCCE)](CA-Handler-for-Microsoft-Windows-Client-Certificate-Enrollment-Protocol-MS-WCCE)
-  - [CA Handler for NetGuard Certificate Lifecycle Manager](CA-Handler-for-NetGuard-Certificate-Lifecycle-Manager)
+  - [CA Handler for AWS Private CA (ACM PCA) handler](CA-Handler-for-AWS-Private-CA-ACM-PCA-handler)
   - [CA Handler for NetGuard Certificate Manager and Insta Certifier](CA-Handler-for-NetGuard-Certificate-Manager-and-Insta-Certifier)
-  - [CA Handler for OpenXPKI](CA-Handler-for-OpenXPKI)
-  - [CA Handler for XCA](CA-Handler-for-XCA)
-  - [CA Handler using CMPv2 protocol](CA-Handler-using-CMPv2-protocol)
-  - [CA Handler using EST protocol](CA-Handler-using-EST-protocol)
-  - [Dogtag CA Handler Documentation](Dogtag-CA-Handler-Documentation)
-  - [FreeIPA CA Handler User Documentation](FreeIPA-CA-Handler-User-Documentation)
-  - [Hashicorp Vault PKI CA Handler](Hashicorp-Vault-PKI-CA-Handler)
+  - [Cloudflare CFSSL](Cloudflare-CFSSL)
+  - [Digicert CertCentral](Digicert-CertCentral)
+  - [Dogtag CA](Dogtag-CA)
+  - [EJBCA / Keyfactor](EJBCA-Keyfactor)
+  - [Entrust ECS Enterprise](Entrust-ECS-Enterprise)
+  - [FreeIPA CA](FreeIPA-CA)
+  - [Generic CMPv2 protocol Handler](Generic-CMPv2-protocol-Handler)
+  - [Generic EST protocol handler](Generic-EST-protocol-handler)
+  - [Google Cloud Private CAS](Google-Cloud-Private-CAS)
+  - [HARICA CertManager](HARICA-CertManager)
+  - [Hashicorp Vault CA](Hashicorp-Vault-CA)
   - [How to Create Your Own CA Handler](How-to-Create-Your-Own-CA-Handler)
+  - [Insta ActiveCMS](Insta-ActiveCMS)
+  - [Microsoft CEP/CES (MS-XCEP / MS-WSTEP)](Microsoft-CEP-CES-MS-XCEP-MS-WSTEP)
+  - [Microsoft Certification Authority Web Enrollment Service](Microsoft-Certification-Authority-Web-Enrollment-Service)
+  - [Microsoft ICertPassage Remote Protocol (MS-ICPR)](Microsoft-ICertPassage-Remote-Protocol-MS-ICPR)
+  - [Microsoft Windows Client Certificate Enrollment Protocol (MS-WCCE)](Microsoft-Windows-Client-Certificate-Enrollment-Protocol-MS-WCCE)
+  - [NetGuard Certificate Lifecycle Manager](NetGuard-Certificate-Lifecycle-Manager)
+  - [OpenSSL-based CA Stored on Local File System](OpenSSL-based-CA-Stored-on-Local-File-System)
+  - [OpenXPKI CA](OpenXPKI-CA)
   - [SOAP CA Handler Prototype](SOAP-CA-Handler-Prototype)
+  - [XCA](XCA)
+  - [XiPKI CA](XiPKI-CA)
 - **Features**
   - [Asynchronous Mode (`async_mode`) in acme2certifier](Asynchronous-Mode-async_mode-in-acme2certifier)
   - [Dry Run Mode](Dry-Run-Mode)
@@ -53,6 +58,7 @@
   - [Enrollment profiling via external account binding](Enrollment-profiling-via-external-account-binding)
   - [Experimental ACME dns-persist-01 Challenge Support](Experimental-ACME-dns-persist-01-Challenge-Support)
   - [External Account Binding](External-Account-Binding)
+  - [HashiCorp Vault / OpenBao EAB Handler](HashiCorp-Vault-OpenBao-EAB-Handler)
   - [Hooks](Hooks)
   - [Multi-CAhandler configuration](Multi-CAhandler-configuration)
   - [Pass Information from ACME Client to CA Handler](Pass-Information-from-ACME-Client-to-CA-Handler)
@@ -66,6 +72,7 @@
   - [Configuration options for acme2certifier](Configuration-options-for-acme2certifier)
   - [Example commands for acme clients](Example-commands-for-acme-clients)
   - [Logging in acme2certifier](Logging-in-acme2certifier)
+  - [OpenTelemetry (experimental)](OpenTelemetry-experimental)
   - [Security break-glass gate (ACME2CERTIFIER_I_KNOW_THE_RISK)](Security-break-glass-gate-ACME2CERTIFIER_I_KNOW_THE_RISK)
 - **Operations**
   - [CA Polling to Check Pending Enrollment Requests](CA-Polling-to-Check-Pending-Enrollment-Requests)
@@ -175,7 +182,13 @@ Using a database is beneficial also when rotating and managing `kid/mac_key` pai
 
 ### Database Schema
 
-The database schema includes two tables, one for actual credentials used by `acme2certifier` and another for managing accounts related to the credentials. Any number of credentials can be related to a single account.
+The schema includes the credentials table used at runtime and an optional parent table for operator bookkeeping. Any number of credentials can be related to a single parent row.
+
+**Only `acme_credential` is used by `acme2certifier`**, via:
+
+```sql
+SELECT key_id, profile FROM acme_credential WHERE enabled = 1;
+```
 
 Only the `acme_credential` table is actually used by `acme2certifier` in the query `SELECT key_id, profile FROM acme_credential WHERE enabled = 1;`. You may implement any number additional columns for these tables if you wish, as they do not affect the functionality of this application.
 
@@ -232,14 +245,12 @@ INSERT INTO acme_account (name, email)
   VALUES ('myaccount', 'contact@myaccount.com');
 ```
 
-The `profile` column in `acme_credential` table should contain JSON data in the same format as it is used in JSON Handler.
-
-Example:
+The `profile` column must contain JSON in the same shape as the JSON handler (including `hmac`).
 
 ```sql
 INSERT INTO acme_credential (account_id, key_id, description, profile, enabled)
   VALUES (
-    (SELECT id FROM account WHERE account.name = 'myaccount'),
+    (SELECT id FROM acme_account WHERE acme_account.name = 'myaccount'),
     'keyid_03',
     'mykey',
     '{
@@ -252,11 +263,33 @@ INSERT INTO acme_credential (account_id, key_id, description, profile, enabled)
   );
 ```
 
+### Upgrading from the pre-0.46 table names
+
+Older deployments used `credentials` / `status` (and optionally `account`). On connect, the handler detects the legacy credentials table and **automatically** renames:
+
+- `credentials` → `acme_credential`
+- `status` → `enabled`
+
+The optional parent rename is **not** applied automatically. If you want naming consistency:
+
+```sql
+-- PostgreSQL
+ALTER TABLE account RENAME TO acme_account;
+ALTER TABLE acme_account RENAME COLUMN contact TO email;  -- only if you used contact
+
+-- SQL Server
+EXEC sp_rename 'account', 'acme_account';
+EXEC sp_rename 'acme_account.contact', 'email', 'COLUMN';  -- only if you used contact
+```
+
 ### Install additional packages
 
-SQL handler uses [pyodbc](https://pypi.org/project/pyodbc/) for database connections and database drivers are also required. On your acme2certifier server, install the Python module with `pip install pyodbc`. Then, install `unixODBC` with your system's package manager.
+| `db_system` | Python driver | System packages |
+| --- | --- | --- |
+| `postgres` | [psycopg2](https://pypi.org/project/psycopg2/) / `psycopg2-binary` | Django docker images already include `python3-psycopg2` |
+| `mssql` | [pyodbc](https://pypi.org/project/pyodbc/) | `unixODBC` + [Microsoft ODBC Driver 18 for SQL Server](https://learn.microsoft.com/en-us/sql/connect/odbc/microsoft-odbc-driver-for-sql-server) |
 
-For SQL Server, follow these [instructions](https://learn.microsoft.com/en-us/sql/connect/odbc/microsoft-odbc-driver-for-sql-server) to install Microsoft ODBC 18. For PostgreSQL, see [psqlODBC](https://odbc.postgresql.org/) to get packages for your system.
+Drivers are imported lazily: a Postgres-only install does not need `pyodbc`, and an MSSQL-only install does not need `psycopg2`.
 
 ### Activate Handler
 
@@ -274,6 +307,10 @@ db_password:
 ```
 
 Above, allowed values for `db_system` are either `mssql` or `postgres`.
+
+## HashiCorp Vault / OpenBao Handler
+
+To load EAB credentials (and optional profiling data) from HashiCorp Vault or OpenBao KV v2, see [HashiCorp Vault / OpenBao EAB Handler](HashiCorp-Vault-OpenBao-EAB-Handler). That handler supports Vault / OpenBao only.
 
 ## Keyfile Verification
 

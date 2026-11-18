@@ -26,26 +26,31 @@
   - [How to build an acme2certifier cluster on Ubuntu 24.04](How-to-build-an-acme2certifier-cluster-on-Ubuntu-24.04)
 - **CA Handlers**
   - [ACME CA Handler](ACME-CA-Handler)
-  - [CA Handler for an OpenSSL-based CA Stored on Local File System](CA-Handler-for-an-OpenSSL-based-CA-Stored-on-Local-File-System)
-  - [CA Handler for Digicert CertCentral](CA-Handler-for-Digicert-CertCentral)
-  - [CA Handler for EJBCA](CA-Handler-for-EJBCA)
-  - [CA Handler for Entrust ECS Enterprise](CA-Handler-for-Entrust-ECS-Enterprise)
-  - [CA Handler for HARICA CertManager](CA-Handler-for-HARICA-CertManager)
-  - [CA Handler for Insta](CA-Handler-for-Insta)
-  - [CA Handler for Microsoft Certification Authority Web Enrollment Service](CA-Handler-for-Microsoft-Certification-Authority-Web-Enrollment-Service)
-  - [CA Handler for Microsoft ICertPassage Remote Protocol (MS-ICPR)](CA-Handler-for-Microsoft-ICertPassage-Remote-Protocol-MS-ICPR)
-  - [CA Handler for Microsoft Windows Client Certificate Enrollment Protocol (MS-WCCE)](CA-Handler-for-Microsoft-Windows-Client-Certificate-Enrollment-Protocol-MS-WCCE)
-  - [CA Handler for NetGuard Certificate Lifecycle Manager](CA-Handler-for-NetGuard-Certificate-Lifecycle-Manager)
+  - [CA Handler for AWS Private CA (ACM PCA) handler](CA-Handler-for-AWS-Private-CA-ACM-PCA-handler)
   - [CA Handler for NetGuard Certificate Manager and Insta Certifier](CA-Handler-for-NetGuard-Certificate-Manager-and-Insta-Certifier)
-  - [CA Handler for OpenXPKI](CA-Handler-for-OpenXPKI)
-  - [CA Handler for XCA](CA-Handler-for-XCA)
-  - [CA Handler using CMPv2 protocol](CA-Handler-using-CMPv2-protocol)
-  - [CA Handler using EST protocol](CA-Handler-using-EST-protocol)
-  - [Dogtag CA Handler Documentation](Dogtag-CA-Handler-Documentation)
-  - [FreeIPA CA Handler User Documentation](FreeIPA-CA-Handler-User-Documentation)
-  - [Hashicorp Vault PKI CA Handler](Hashicorp-Vault-PKI-CA-Handler)
+  - [Cloudflare CFSSL](Cloudflare-CFSSL)
+  - [Digicert CertCentral](Digicert-CertCentral)
+  - [Dogtag CA](Dogtag-CA)
+  - [EJBCA / Keyfactor](EJBCA-Keyfactor)
+  - [Entrust ECS Enterprise](Entrust-ECS-Enterprise)
+  - [FreeIPA CA](FreeIPA-CA)
+  - [Generic CMPv2 protocol Handler](Generic-CMPv2-protocol-Handler)
+  - [Generic EST protocol handler](Generic-EST-protocol-handler)
+  - [Google Cloud Private CAS](Google-Cloud-Private-CAS)
+  - [HARICA CertManager](HARICA-CertManager)
+  - [Hashicorp Vault CA](Hashicorp-Vault-CA)
   - [How to Create Your Own CA Handler](How-to-Create-Your-Own-CA-Handler)
+  - [Insta ActiveCMS](Insta-ActiveCMS)
+  - [Microsoft CEP/CES (MS-XCEP / MS-WSTEP)](Microsoft-CEP-CES-MS-XCEP-MS-WSTEP)
+  - [Microsoft Certification Authority Web Enrollment Service](Microsoft-Certification-Authority-Web-Enrollment-Service)
+  - [Microsoft ICertPassage Remote Protocol (MS-ICPR)](Microsoft-ICertPassage-Remote-Protocol-MS-ICPR)
+  - [Microsoft Windows Client Certificate Enrollment Protocol (MS-WCCE)](Microsoft-Windows-Client-Certificate-Enrollment-Protocol-MS-WCCE)
+  - [NetGuard Certificate Lifecycle Manager](NetGuard-Certificate-Lifecycle-Manager)
+  - [OpenSSL-based CA Stored on Local File System](OpenSSL-based-CA-Stored-on-Local-File-System)
+  - [OpenXPKI CA](OpenXPKI-CA)
   - [SOAP CA Handler Prototype](SOAP-CA-Handler-Prototype)
+  - [XCA](XCA)
+  - [XiPKI CA](XiPKI-CA)
 - **Features**
   - [Asynchronous Mode (`async_mode`) in acme2certifier](Asynchronous-Mode-async_mode-in-acme2certifier)
   - [Dry Run Mode](Dry-Run-Mode)
@@ -53,6 +58,7 @@
   - [Enrollment profiling via external account binding](Enrollment-profiling-via-external-account-binding)
   - [Experimental ACME dns-persist-01 Challenge Support](Experimental-ACME-dns-persist-01-Challenge-Support)
   - [External Account Binding](External-Account-Binding)
+  - [HashiCorp Vault / OpenBao EAB Handler](HashiCorp-Vault-OpenBao-EAB-Handler)
   - [Hooks](Hooks)
   - [Multi-CAhandler configuration](Multi-CAhandler-configuration)
   - [Pass Information from ACME Client to CA Handler](Pass-Information-from-ACME-Client-to-CA-Handler)
@@ -66,6 +72,7 @@
   - [Configuration options for acme2certifier](Configuration-options-for-acme2certifier)
   - [Example commands for acme clients](Example-commands-for-acme-clients)
   - [Logging in acme2certifier](Logging-in-acme2certifier)
+  - [OpenTelemetry (experimental)](OpenTelemetry-experimental)
   - [Security break-glass gate (ACME2CERTIFIER_I_KNOW_THE_RISK)](Security-break-glass-gate-ACME2CERTIFIER_I_KNOW_THE_RISK)
 - **Operations**
   - [CA Polling to Check Pending Enrollment Requests](CA-Polling-to-Check-Pending-Enrollment-Requests)
@@ -96,6 +103,7 @@ INI (`acme_srv.cfg`) and YAML (`acme_srv.yaml` / `acme_srv.yml`) are equivalent.
 | `DEFAULT`       | `dryrun`                              | Enables a simulation mode where ACME operations are validated and logged without making any changes or issuing real certificates. The `profile` parameter allows client-side control via the [acme-profile](https://datatracker.ietf.org/doc/draft-aaron-acme-profiles) attribute. | True/False/profile                                         | False                                       |
 | `DEFAULT`       | `dryrun_profile`                      | Used only when `dryrun` is set to `profile`. Name of the acme-profile (submitted by the client) that enables dryrun mode.                                                                                             | dry-run                                                                                                                 | None                                        |
 | `DEFAULT`       | `proxy_server_list`                   | [Proxy-server configuration](Proxy-Support-in-acme2certifier)                                                                                                                                                                        | {"bar.local$": "http​://10.0.0.1:3128", "foo.local$": "socks5://10.0.0.1:1080"}                                          | None                                        |
+| `DEFAULT`       | `email_ssl_verify`                    | Verify TLS certificates and hostname for the RFC 8823 email challenge IMAP/SMTP connections only (does not affect CA-handler TLS). Set `False` only for lab setups with untrusted mail-server certs; logs a `WARNING`. See [RFC 8823 email identifiers](Enrollment-of-End-User-Certificates-according-to-RFC8823). | True/False                                                                                                              | True                                        |
 | `Account`       | `contact_check_disable`               | Do not require contact information.                                                                                                                                                                                   | True/False                                                                                                              | False                                       |
 | `Account`       | `ecc_only`                            | Mandate the use of ECC for account key generation.                                                                                                                                                                    | True/False                                                                                                              | False                                       |
 | `Account`       | `inner_header_nonce_allow`            | Allow a nonce header on the inner JWS during key rollover.                                                                                                                                                            | True/False                                                                                                              | False                                       |
@@ -113,14 +121,18 @@ INI (`acme_srv.cfg`) and YAML (`acme_srv.yaml` / `acme_srv.yml`) are equivalent.
 | `CAhandler`     | `cert_chain_link_check`               | When `True` (default), every certificate in chain must certify the previous one (RFC 8555 §9.1). Set to `False` to append unlinked CAs. Can also be set per EAB profile in the `cahandler` block. See [Rewriting the certificate chain](Certificate-chain-rewrite). | True/False                                                                                                              | True                                        |
 | `Certificate`   | `cert_reusage_timeframe`              | If a CSR is resent within this timeframe (in seconds), the certificate already stored in the database is returned and no new enrollment is triggered.                                                                 | Integer                                                                                                                 | (disabled)                                  |
 | `Certificate`   | `csr_binding_strict`                  | When `True` (default), finalize requires bidirectional set equality between order identifiers and CSR names (SAN + CN). With `[Order] email_identifier_rewrite: True`, values containing `@` are typed as `email` on both sides (dns:user@host order matches CSR DNSName+rfc822Name for the same address). When `False`, legacy one-way SAN check applies. | True/False                                                                                                              | True                                        |
+| `Certificate`   | `cert_san_check_strict`             | After enrollment/poll, compare CSR SANs against the issued leaf certificate. Missing SANs are always logged as an error. When `True`, refuse delivery (enrollment fails / poll marks the order invalid) and return the missing SAN list in the ACME error `detail`. When `False` (default), still deliver the certificate. | True/False                                                                                                              | False                                       |
 | `Certificate`   | `enrollment_timeout`                  | Timeout in seconds for asynchronous CA handler processing.                                                                                                                                                            | Integer                                                                                                                 | 5                                           |
 | `Certificate`   | `cert_operations_log`                 | Log certificate issuance and revocation operations.                                                                                                                                                                   | True/False/json                                                                                                         | False                                       |
 | `Certificate`   | `revocation_reason_check_disable`     | Disable revocation-reason checking.                                                                                                                                                                                   | True/False                                                                                                              | False                                       |
 | `Challenge`     | `challenge_validation_disable`        | Skip ACME challenge proof (HTTP-01/DNS-01/…). Allowed without break-glass when combined with `forward_address_check` or `reverse_address_check` (enterprise client-IP binding). Alone it is ignored unless `ACME2CERTIFIER_I_KNOW_THE_RISK=1` (testing only; acknowledgement logged at `CRITICAL`). Same gate applies per EAB profile `challenge` section. | True/False                                                                                                              | False                                       |
 | `Challenge`     | `challenge_validation_timeout`        | Timeout in seconds for challenge validation                                                                                                                                                                           | Integer                                                                                                                 | 10                                          |
 | `Challenge`     | `forward_address_check`               | With `challenge_validation_disable`: check that the ACME client IP is registered for FQDNs in the order. Makes naked disable unnecessary. Can also be enabled per EAB profile in the challenge profile section. | True/False                                                                                                                 | False                                       |
-| `Challenge`     | `reverse_address_check`               | With `challenge_validation_disable`: check that DNS names in the order are PTR records for the requesting client IP. Makes naked disable unnecessary. Can also be enabled per EAB profile in the challenge profile section. | True/False                                                                                                     | False                                       |
+| `Challenge`     | `reverse_address_check`               | With `challenge_validation_disable`: check that the PTR for the requesting client IP matches each DNS name in the order exactly (case-insensitive; trailing dots ignored), then forward-confirm that PTR hostname (FCrDNS: A/AAAA must include the client IP) unless `fcrdns_check_disable` is set. Subdomain PTRs do not validate a parent name. Makes naked disable unnecessary. Can also be enabled per EAB profile in the challenge profile section. | True/False                                                                                                     | False                                       |
+| `Challenge`     | `fcrdns_check_disable`                | When `True`, `reverse_address_check` accepts an exact PTR match without resolving the PTR hostname's A/AAAA (no FCrDNS). Default keeps FCrDNS on. Use only when a2c cannot resolve PTR hostnames (split DNS). Logged at `WARNING`. Can also be enabled per EAB profile in the challenge profile section. | True/False | False |
 | `Challenge`     | `http01_block_private_ips`            | When `True`, HTTP-01 validation rejects non-global (private, loopback, link-local, etc.) resolved addresses. Default remains permissive for enterprise RFC1918 deployments. | True/False | False |
+| `Challenge`     | `http01_max_redirects`                | Maximum number of HTTP redirects followed during HTTP-01 validation (RFC 8555 SHOULD follow redirects). Each hop must use `http`/`https` on ports 80/443 and is re-checked with `http01_block_private_ips`. `0` disables redirects. | Integer | 5 |
+| `Challenge`     | `http01_redirect_allow_ip`            | When `False` (default), HTTP-01 redirects whose `Location` is a literal IP are rejected. Set `True` only if challenge responses are served via IP redirects (still subject to port/scheme limits and `http01_block_private_ips`). | True/False | False |
 | `Challenge`     | `http_01_support`                     | Offer and validate [http-01](https://tools.ietf.org/html/rfc8555#section-8.3) challenges. Set to `False` to disable. Can also be overridden per EAB profile in the challenge profile section.                         | True/False                                                                                                              | True                                        |
 | `Challenge`     | `dns_01_support`                      | Offer and validate [dns-01](https://tools.ietf.org/html/rfc8555#section-8.4) challenges. Set to `False` to disable. Required for wildcard DNS identifiers. Can also be overridden per EAB profile in the challenge profile section. | True/False                                                                                                              | True                                        |
 | `Challenge`     | `tls_alpn_01_support`                 | Offer and validate [tls-alpn-01](https://tools.ietf.org/html/rfc8737) challenges. Set to `False` to disable. Can also be overridden per EAB profile in the challenge profile section.                               | True/False                                                                                                              | True                                        |
@@ -145,7 +157,7 @@ INI (`acme_srv.cfg`) and YAML (`acme_srv.yaml` / `acme_srv.yml`) are equivalent.
 | `EABhandler`    | `eabkid_check_disable`                | Skip per-transaction EAB `kid` revalidation meaning revoked kids keep working. Ignored unless `ACME2CERTIFIER_I_KNOW_THE_RISK=1` is set. For testing/debugging only!                                                  | True/False                                                        | False                                                     |
 | `EABhandler`    | `eab_strict_mode`                     | Enforce strict EAB account usage. When `True`, EAB is mandatory for account registration and accounts without EAB credentials are rejected during request validation. When `False`, mixed mode allows non-EAB accounts. | True/False                                                                                                            | True                                        |
 | `EABhandler`    | `invalid_eabkid_deactivate`           | Deactivate invalid EAB `kid` values.                                                                                                                                                                                  | True/False                                                                                                              | False                                       |
-| `Helper`        | `log_format`                          | Format of logging information. See [Logging](Logging-in-acme2certifier).                                                                                                                                                             | Check the 'LogRecord attributes' section of the [python logging module](https://docs.python.org/3/library/logging.html) | `%(message)s`                               |
+| `Helper`        | `log_format`                          | Format of logging information. With `[OpenTelemetry] opentelemetry_support` on, also `%(otelTraceID)s` / `%(otelSpanID)s` (zeros when no active span). See [Logging](Logging-in-acme2certifier) and [OpenTelemetry](OpenTelemetry-experimental). | Check the 'LogRecord attributes' section of the [python logging module](https://docs.python.org/3/library/logging.html) | `%(message)s`                               |
 | `Helper`        | `syslog_address`                      | Enables syslog when set (Unix socket or `host:port` UDP). Prefer for rotation under multi-worker WSGI. See [Logging](Logging-in-acme2certifier).                                                                                     | path or host:port                                                                                                       | None                                        |
 | `Helper`        | `syslog_facility`                     | Syslog facility when `syslog_address` is set. See [Logging](Logging-in-acme2certifier).                                                                                                                                              | facility name                                                                                                           | `user`                                      |
 | `Helper`        | `log_file`                            | Enables append-only file logging when set (no in-process rotation). See [Logging](Logging-in-acme2certifier).                                                                                                                        | path/file                                                                                                               | None                                        |
@@ -163,7 +175,17 @@ INI (`acme_srv.cfg`) and YAML (`acme_srv.yaml` / `acme_srv.yml`) are equivalent.
 | `Nonce`         | `signature_check_disable`             | Disable signature checks for incoming JWS messages. **Severe security issue** — full ACME auth bypass. Ignored unless `ACME2CERTIFIER_I_KNOW_THE_RISK=1` is set (checks stay enabled and a warning is logged). Testing/debugging only. | True/False                                                                                                              | False                                       |
 | `Nonce`         | `nonce_check_disable`                 | Disable nonce checks. **Severe security issue** — replay attacks. Ignored unless `ACME2CERTIFIER_I_KNOW_THE_RISK=1` is set (checks stay enabled and a warning is logged). Testing/debugging only.                                      | True/False                                                                                                              | False                                       |
 | `Nonce`         | `validity`                            | Nonce validity timer in seconds. During nonce housekeeping, entries with `created_at` older than `(uts - validity)` are treated as expired and removed.                                                               | Integer                                                                                                                 | 86400                                       |
+| `OpenTelemetry` | `opentelemetry_support`               | **Experimental.** Master switch for OTLP HTTP traces (and optional metrics). Requires `pip install 'acme2certifier[otel]'` (Python ≥ 3.8). Default off; missing packages → NoOp facade + error log. Init runs from ACME HTTP boot. See [OpenTelemetry](OpenTelemetry-experimental). | True/False | False |
+| `OpenTelemetry` | `endpoint`                            | OTLP HTTP base URL. Traces POST to `{endpoint}/v1/traces`; metrics (when enabled) to `{endpoint}/v1/metrics`. | URL | `http://127.0.0.1:4318` |
+| `OpenTelemetry` | `protocol`                            | Export protocol. v1 supports `http/protobuf` only (`http` / `http/json` accepted as aliases). Unsupported → NoOp. | `http/protobuf` | `http/protobuf` |
+| `OpenTelemetry` | `service_name`                        | OTEL resource attribute `service.name` (Jaeger service filter). | string | `acme2certifier` |
+| `OpenTelemetry` | `sample_ratio`                        | Trace sampling ratio in \[0.0, 1.0\] (`ParentBasedTraceIdRatio`; `1.0` = always on). Values outside the range are clamped. | float | `1.0` |
+| `OpenTelemetry` | `metrics_export`                      | When `True`, export OTLP metrics to `{endpoint}/v1/metrics`. Leave `False` for Jaeger-only labs (many all-in-one builds have no metrics endpoint → periodic 404s). Counters/histograms stay NoOp when off. | True/False | False |
+| `OpenTelemetry` | `db_span_methods`                     | JSON list of DBstore method names that emit `acme.db.<name>` spans. Default is write/mutate only (lookups/nonce/jwk omitted). `[]` disables DB spans. Invalid JSON → default allowlist. See [OpenTelemetry](OpenTelemetry-experimental). | JSON list | write/mutate allowlist |
 | `Order`         | `allowed_domainlist`                  | List of allowed DNS domain patterns for DNS identifier validation. Can also be overridden per EAB profile in the order profile section.                                                                               | \["host-01.bar.local", "\*.example.local"\]                                                                             | None                                        |
+| `Order`         | `allow_shortname_from_fqdn`           | When `True` and `allowed_domainlist` is set, allow a single-label DNS identifier if the same order/CSR also contains an allowed multi-label FQDN whose first label matches the shortname. Off by default. No wildcards (`*`). A warning is logged if enabled without a non-empty `allowed_domainlist`. Can also be overridden per EAB profile in the order profile section. See [discussion #400](https://github.com/grindsa/acme2certifier/discussions/400). | True/False | False |
+| `Order`         | `allow_shortname_without_challenge_validation` | When `True` (with `allow_shortname_from_fqdn`), mark qualifying shortname authorizations `valid` at order creation without ACME challenge proof; issuance still requires the covering sibling FQDN authorization to complete normally. **Security risk** (shortname is trusted until the FQDN is validated). Ignored unless `ACME2CERTIFIER_I_KNOW_THE_RISK=1` (error when ignored; warning logged only when a shortname is actually approved). Can also be overridden per EAB profile in the order profile section. | True/False | False |
+| `Order`         | `shortname_denylist`                  | JSON list of single-label names rejected by the shortname-from-FQDN shortcut (case-insensitive). Does not block names that are explicitly listed on `allowed_domainlist`. Can also be overridden per EAB profile in the order profile section. | \["mail", "vpn", "www", "login"\] | \[\] |
 | `Order`         | `wildcard_certificate_disable`        | Reject wildcard DNS identifiers in new orders (for example `*.example.com`). When enabled, wildcard certificate requests are denied during identifier validation. Can also be overridden per EAB profile in the order profile section. | True/False                                                                                             | False                                       |
 | `Order`         | `allowed_iplist`                      | List of allowed IP networks in CIDR notation for IP identifier validation. Can also be overridden per EAB profile in the order profile section.                                                                       | \["10.0.0.0/8", "192.168.123.1", "172.16.0.25/32"\]                                                                     | None                                        |
 | `Order`         | `expiry_check_disable`                | Disable order expiration                                                                                                                                                                                              | True/False                                                                                                              | False                                       |
@@ -233,14 +255,14 @@ At each default search location, `acme_srv.cfg` is tried first, then `acme_srv.y
 
 Instructions for [Insta Certifier](CA-Handler-for-NetGuard-Certificate-Manager-and-Insta-Certifier)
 
-Instructions for [NetGuard Certificate Lifecycle Manager](CA-Handler-for-NetGuard-Certificate-Lifecycle-Manager)
+Instructions for [NetGuard Certificate Lifecycle Manager](NetGuard-Certificate-Lifecycle-Manager)
 
-Instructions for [Microsoft Certification Authority Web Enrollment Service](CA-Handler-for-Microsoft-Certification-Authority-Web-Enrollment-Service)
+Instructions for [Microsoft Certification Authority Web Enrollment Service](Microsoft-Certification-Authority-Web-Enrollment-Service)
 
-Instructions for the [generic EST handler](CA-Handler-using-EST-protocol)
+Instructions for the [generic EST handler](Generic-EST-protocol-handler)
 
-Instructions for the [generic CMPv2 handler](CA-Handler-using-CMPv2-protocol)
+Instructions for the [generic CMPv2 handler](Generic-CMPv2-protocol-Handler)
 
-Instructions for [XCA handler](CA-Handler-for-XCA)
+Instructions for [XCA handler](XCA)
 
-Instructions for [Openssl based CA handler](CA-Handler-for-an-OpenSSL-based-CA-Stored-on-Local-File-System)
+Instructions for [Openssl based CA handler](OpenSSL-based-CA-Stored-on-Local-File-System)

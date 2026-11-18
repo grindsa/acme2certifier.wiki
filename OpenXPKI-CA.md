@@ -1,9 +1,9 @@
-<!-- markdownlint-disable  MD013 -->
+<!-- markdownlint-disable MD013 -->
 
-<!-- wiki-title: CA Handler for EJBCA -->
+<!-- wiki-title: OpenXPKI CA -->
 <!-- wiki-category: CA Handlers -->
 
-# Connecting to Keyfactor's EJBCA
+# Connecting to OpenXPKI
 
 **Navigation**
 
@@ -26,26 +26,31 @@
   - [How to build an acme2certifier cluster on Ubuntu 24.04](How-to-build-an-acme2certifier-cluster-on-Ubuntu-24.04)
 - **CA Handlers**
   - [ACME CA Handler](ACME-CA-Handler)
-  - [CA Handler for an OpenSSL-based CA Stored on Local File System](CA-Handler-for-an-OpenSSL-based-CA-Stored-on-Local-File-System)
-  - [CA Handler for Digicert CertCentral](CA-Handler-for-Digicert-CertCentral)
-  - [CA Handler for EJBCA](CA-Handler-for-EJBCA)
-  - [CA Handler for Entrust ECS Enterprise](CA-Handler-for-Entrust-ECS-Enterprise)
-  - [CA Handler for HARICA CertManager](CA-Handler-for-HARICA-CertManager)
-  - [CA Handler for Insta](CA-Handler-for-Insta)
-  - [CA Handler for Microsoft Certification Authority Web Enrollment Service](CA-Handler-for-Microsoft-Certification-Authority-Web-Enrollment-Service)
-  - [CA Handler for Microsoft ICertPassage Remote Protocol (MS-ICPR)](CA-Handler-for-Microsoft-ICertPassage-Remote-Protocol-MS-ICPR)
-  - [CA Handler for Microsoft Windows Client Certificate Enrollment Protocol (MS-WCCE)](CA-Handler-for-Microsoft-Windows-Client-Certificate-Enrollment-Protocol-MS-WCCE)
-  - [CA Handler for NetGuard Certificate Lifecycle Manager](CA-Handler-for-NetGuard-Certificate-Lifecycle-Manager)
+  - [CA Handler for AWS Private CA (ACM PCA) handler](CA-Handler-for-AWS-Private-CA-ACM-PCA-handler)
   - [CA Handler for NetGuard Certificate Manager and Insta Certifier](CA-Handler-for-NetGuard-Certificate-Manager-and-Insta-Certifier)
-  - [CA Handler for OpenXPKI](CA-Handler-for-OpenXPKI)
-  - [CA Handler for XCA](CA-Handler-for-XCA)
-  - [CA Handler using CMPv2 protocol](CA-Handler-using-CMPv2-protocol)
-  - [CA Handler using EST protocol](CA-Handler-using-EST-protocol)
-  - [Dogtag CA Handler Documentation](Dogtag-CA-Handler-Documentation)
-  - [FreeIPA CA Handler User Documentation](FreeIPA-CA-Handler-User-Documentation)
-  - [Hashicorp Vault PKI CA Handler](Hashicorp-Vault-PKI-CA-Handler)
+  - [Cloudflare CFSSL](Cloudflare-CFSSL)
+  - [Digicert CertCentral](Digicert-CertCentral)
+  - [Dogtag CA](Dogtag-CA)
+  - [EJBCA / Keyfactor](EJBCA-Keyfactor)
+  - [Entrust ECS Enterprise](Entrust-ECS-Enterprise)
+  - [FreeIPA CA](FreeIPA-CA)
+  - [Generic CMPv2 protocol Handler](Generic-CMPv2-protocol-Handler)
+  - [Generic EST protocol handler](Generic-EST-protocol-handler)
+  - [Google Cloud Private CAS](Google-Cloud-Private-CAS)
+  - [HARICA CertManager](HARICA-CertManager)
+  - [Hashicorp Vault CA](Hashicorp-Vault-CA)
   - [How to Create Your Own CA Handler](How-to-Create-Your-Own-CA-Handler)
+  - [Insta ActiveCMS](Insta-ActiveCMS)
+  - [Microsoft CEP/CES (MS-XCEP / MS-WSTEP)](Microsoft-CEP-CES-MS-XCEP-MS-WSTEP)
+  - [Microsoft Certification Authority Web Enrollment Service](Microsoft-Certification-Authority-Web-Enrollment-Service)
+  - [Microsoft ICertPassage Remote Protocol (MS-ICPR)](Microsoft-ICertPassage-Remote-Protocol-MS-ICPR)
+  - [Microsoft Windows Client Certificate Enrollment Protocol (MS-WCCE)](Microsoft-Windows-Client-Certificate-Enrollment-Protocol-MS-WCCE)
+  - [NetGuard Certificate Lifecycle Manager](NetGuard-Certificate-Lifecycle-Manager)
+  - [OpenSSL-based CA Stored on Local File System](OpenSSL-based-CA-Stored-on-Local-File-System)
+  - [OpenXPKI CA](OpenXPKI-CA)
   - [SOAP CA Handler Prototype](SOAP-CA-Handler-Prototype)
+  - [XCA](XCA)
+  - [XiPKI CA](XiPKI-CA)
 - **Features**
   - [Asynchronous Mode (`async_mode`) in acme2certifier](Asynchronous-Mode-async_mode-in-acme2certifier)
   - [Dry Run Mode](Dry-Run-Mode)
@@ -53,6 +58,7 @@
   - [Enrollment profiling via external account binding](Enrollment-profiling-via-external-account-binding)
   - [Experimental ACME dns-persist-01 Challenge Support](Experimental-ACME-dns-persist-01-Challenge-Support)
   - [External Account Binding](External-Account-Binding)
+  - [HashiCorp Vault / OpenBao EAB Handler](HashiCorp-Vault-OpenBao-EAB-Handler)
   - [Hooks](Hooks)
   - [Multi-CAhandler configuration](Multi-CAhandler-configuration)
   - [Pass Information from ACME Client to CA Handler](Pass-Information-from-ACME-Client-to-CA-Handler)
@@ -66,6 +72,7 @@
   - [Configuration options for acme2certifier](Configuration-options-for-acme2certifier)
   - [Example commands for acme clients](Example-commands-for-acme-clients)
   - [Logging in acme2certifier](Logging-in-acme2certifier)
+  - [OpenTelemetry (experimental)](OpenTelemetry-experimental)
   - [Security break-glass gate (ACME2CERTIFIER_I_KNOW_THE_RISK)](Security-break-glass-gate-ACME2CERTIFIER_I_KNOW_THE_RISK)
 - **Operations**
   - [CA Polling to Check Pending Enrollment Requests](CA-Polling-to-Check-Pending-Enrollment-Requests)
@@ -79,77 +86,95 @@
 
 ---
 
-This handler can be used to enroll certificates from the [Open Source version of Keyfactor's EJBCA](https://www.ejbca.org) as ACME support is only available in the Enterprise version.
+This handler allows certificate enrollment from [OpenXPKI](https://www.openxpki.org/), as ACME support appears to be available only in the commercial version.
+
+Although connecting to OpenXPKI was previously possible via the [generic EST CA handler](Generic-EST-protocol-handler), this dedicated handler is **preferred** because it supports revocation operations and allows specifying [certificate profiles](https://openxpki.readthedocs.io/en/master/backend/profiles.html).
 
 ## Prerequisites
 
-- [EJBCA](https://www.ejbca.org) needs to have the RESTv1-service enabled
-- you'll need:
-  - a [client certificate and key in p12](https://docs.keyfactor.com/ejbca/latest/authentication-methods) format to authenticate towards the REST service
-  - the name of the CA issuing the certificates from EJBA admin UI
-  - an enrolment code, and a username (optional when `username_append_cn` is used)
-  - a [certificate profile name](https://docs.keyfactor.com/ejbca/latest/certificate-profiles-overview)
-  - an [end-entity profile name](https://docs.keyfactor.com/ejbca/latest/end-entity-profiles-overview)
+To use this handler, ensure you have:
 
-The handler requires the installation of the python [requests_pkcs12](https://github.com/m-click/requests_pkcs12) module. The module can be installed via [pypi](https://pypi.org/project/requests-pkcs12/), RPMs for RH8 can be found in my [rpm-repo](https://github.com/grindsa/sbom/tree/main/rpm-repo/RPMs)
+- A running [OpenXPKI](https://www.openxpki.org/) instance with an **activated [RPC server](https://openxpki.readthedocs.io/en/master/frontend/endpoints.html#rpc-json-rpc)**.
+- An RPC endpoint that supports `RequestCertificate`, `RevokeCertificate`, and `SearchCertificate`, as described in the [example configuration](https://github.com/openxpki/openxpki-config/blob/community/config.d/realm.tpl/rpc/generic.yaml).
+- A **client certificate and key** in PEM format for authentication with OpenXPKI.
+- A [certificate profile](https://openxpki.readthedocs.io/en/master/backend/profiles.html).
+
+## OpenXPKI Configuration
+
+To ensure compatibility with **acme2certifier**, adjust the OpenXPKI configuration:
+
+### 1. Return the Full Certificate Chain
+
+By default, acme2certifier expects a full certificate chain (including the root certificate) in the response to a `RequestCertificate` call. Modify the `export_certificate` parameter in the OpenXPKI endpoint configuration file (`config.d/realm.tpl/rpc/`) as follows:
+
+```yaml
+policy:
+      export_certificate: fullchain
+```
+
+### 2. Configure Approval Points
+
+Although **certificate polling** is supported via the `polling_timeout` parameter in `acme_srv.cfg`, **manual or dual approval should be skipped** to ensure smooth enrollment operations. Set `approval_points` to `1` in `config.d/realm.tpl/rpc/`:
+
+```yaml
+policy:
+      approval_points: 1
+```
+
+### 3. Handle Missing Common Names in CSRs
+
+Some ACME clients, such as [Certbot](https://certbot.eff.org/), generate CSRs without a subject name, causing OpenXPKI to reject them. To address this, modify the OpenXPKI certificate profile (`config.d/realm.tpl/profile/`) to use the **first Subject Alternative DNS name (SAN DNS.0) as the CN** when no CN is present:
+
+```yaml
+style:
+    # RPC endpoint name, e.g., "enroll"
+    enroll:
+        subject:
+            dn: "[% IF CN.0 && CN.0 != '' %]CN=[% CN.0 %][% ELSE %]CN=[% SAN_DNS.0 %][% END %]"
+```
+
+- acme2certifier will issue certificates on behalf of the end nodes. This needs to be allowed in OpenXPKI. Please see more info on enroll modes (especially `Signer on Behalf` section) here: [Enrollment Workflow](https://openxpki.readthedocs.io/en/master/lifecycle/enrollment.html). For this, you will need to set the client certificate as an `authorized_signer` for your RPC endpoint. You can set this in `config.d/realm.tpl/rpc/enroll.yaml`:
+
+```yaml
+authorized_signer:
+    rule1:
+        # Full DN
+        subject: CN=cn-of-your-client-cert-here(?:,.+|$)
+```
 
 ## Configuration
 
-- modify the server configuration (`acme_srv.cfg`) and add the following parameters
+Modify the **acme2certifier** configuration (`acme_srv.cfg`) and add the following parameters:
 
-```config
+```ini
 [CAhandler]
-handler_module: acme2certifier.cahandlers.ejbca_ca_handler
-api_host: https://<fqdn or ip>:8443
-cert_file: <filename>
-cert_passphrase: <passphrase>
+handler_module: acme2certifier.cahandlers.openxpki_ca_handler
+host: <URL>
+client_key: <filename>
+client_cert: <filename>
 ca_bundle: <filename>
 cert_profile_name: <name>
-ee_profile_name: <name>
-username: <name>
-username_append_cn: <True|False>
-enrollment_code: <value>
-ca_name: <name>
-request_timeout: <seconds>
+endpoint_name: <name>
+polling_timeout: <seconds>
 ```
 
-- api_host - URL of the EJBCA-Rest service
-- cert_file - certificate and key in pkcs#12 format to authenticate towards EJBCA-Rest service
-- cert_passphrase - passphrase to access the pkcs#12 container
-- cert_passphrase_variable - *optional* - name of the environment variable containing the cert_passphrase (a configured `cert_passphrase` parameter in acme_srv.cfg takes precedence)
-- ca_bundle - optional - ca certificate chain in pem format needed to validate the EJBCA server certificate - can be True/False or a filename (default: True)
-- username - EJBCA username. *optional* when `username_append_cn` is set, in which case the common-name is used on its own
-- username_variable - *optional* - name of the environment variable containing the EJBCA username (a configured `username` parameter in acme_srv.cfg takes precedence)
-- username_append_cn - *optional* - add common-name (or 1st SAN) to EJBCA username to allow a better differentiation in the EJBCA-UI. Leaving `username` unset then names the end-entity after the common-name alone
-- enrollment_code - enrollment code
-- enrollment_code_variable - *optional* - name of the environment variable containing the enrollment_code for the EJBCA user (a configured `enrollment_code` parameter in acme_srv.cfg takes precedence)
-- cert_profile_name - name of the certificate profile
-- ee_profile_name - name of the end entity profile
-- ca_name - name of the CA used to enroll certificates
-- cert_chain_skip_list - optional - handler-independent JSON list of SHA-256 fingerprints to drop from the chain returned by EJBCA (typically the self-signed root). See [Rewriting the certificate chain](Certificate-chain-rewrite)
-- cert_chain_append - optional - handler-independent JSON list of PEM files appended after skip (typically a cross-signed intermediate and replacement root). See [Rewriting the certificate chain](Certificate-chain-rewrite)
-- allowed_domainlist - optional - list of domain-names allowed for enrollment in JSON format, for example: \["bar.local$, bar.foo.local\] (default: \[\])
-- enrollment_config_log - optional - log enrollment parameters (default False)
-- enrollment_config_log_skip_list - optional - list of enrollment parameters not to be logged in JSON format, for example: \[ "parameter1", "parameter2" \] (default: \[\])
-- request_timeout - optional - requests timeout in seconds for requests (default: 5s)
+### Parameter Explanations
 
-You can test the connection by running the following curl command against your EJBCA server.
+- **host** – URL of the OpenXPKI server.
+- **client_cert** – Client certificate in PEM or PKCS#12 format, used for authentication.
+- **client_key** – *(Required if using PEM format)* Key file used for authentication.
+- **cert_passphrase** – *(Required if using PKCS#12 format)* Passphrase for accessing the PKCS#12 container.
+- **cert_passphrase_variable** *(optional)* – Environment variable containing the certificate passphrase (overridden if `cert_passphrase` is set in `acme_srv.cfg`).
+- **ca_bundle** *(optional)* – CA certificate chain in PEM format needed to validate the OpenXPKI server certificate. Accepts `True`, `False`, or a filename (default: `True`).
+- **cert_profile_name** – Name of the OpenXPKI certificate profile to be used.
+- **endpoint_name** – Name of the OpenXPKI RPC endpoint.
+- **polling_timeout** – Timeout (in seconds) for enrollment operations (default: `0`, polling disabled).
+- **request_timeout** *(optional)* – Timeout (in seconds) for OpenXPKI requests (default: `5s`).
+- **allowed_domainlist** *(optional)* – List of domain names allowed for enrollment (JSON format). Example: `["bar.local", "bar.foo.local"]` (default: `[]`).
 
-```bash
-root@rlh:~#  curl https://<api-host>/ejbca/ejbca-rest-api/v1/certificate/status --cert-type P12 --cert <cert_file>:<cert_passphrase> --cacert <ca_bundle>
-```
+## Certificate Enrollment
 
-The response to this call will show a dictionary containing status und version number of the server.
-
-```json
-{
-  "status":"OK",
-  "version":"1.0",
-  "revision":"EJBCA 7.11.0 Community (8d14e27cda0b32eba35a1fd1423f8e6a31d1ed8e)"
-}
-```
-
-Use your favorite acme client for certificate enrollment. A list of clients used in our regression can be found in the [disclaimer section of our README file](Containerized-Installation-Using-Apache2-or-Nginx-as-Web-Server-with-WSGI-or-Django)
+Use your preferred ACME client for certificate enrollment. A list of clients used in our regression testing is available in the [disclaimer section of our README](Containerized-Installation-Using-Apache2-or-Nginx-as-Web-Server-with-WSGI-or-Django).
 
 ## Passing a profile_id from client to server
 

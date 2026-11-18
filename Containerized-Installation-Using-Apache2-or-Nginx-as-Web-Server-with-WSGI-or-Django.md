@@ -26,26 +26,31 @@
   - [How to build an acme2certifier cluster on Ubuntu 24.04](How-to-build-an-acme2certifier-cluster-on-Ubuntu-24.04)
 - **CA Handlers**
   - [ACME CA Handler](ACME-CA-Handler)
-  - [CA Handler for an OpenSSL-based CA Stored on Local File System](CA-Handler-for-an-OpenSSL-based-CA-Stored-on-Local-File-System)
-  - [CA Handler for Digicert CertCentral](CA-Handler-for-Digicert-CertCentral)
-  - [CA Handler for EJBCA](CA-Handler-for-EJBCA)
-  - [CA Handler for Entrust ECS Enterprise](CA-Handler-for-Entrust-ECS-Enterprise)
-  - [CA Handler for HARICA CertManager](CA-Handler-for-HARICA-CertManager)
-  - [CA Handler for Insta](CA-Handler-for-Insta)
-  - [CA Handler for Microsoft Certification Authority Web Enrollment Service](CA-Handler-for-Microsoft-Certification-Authority-Web-Enrollment-Service)
-  - [CA Handler for Microsoft ICertPassage Remote Protocol (MS-ICPR)](CA-Handler-for-Microsoft-ICertPassage-Remote-Protocol-MS-ICPR)
-  - [CA Handler for Microsoft Windows Client Certificate Enrollment Protocol (MS-WCCE)](CA-Handler-for-Microsoft-Windows-Client-Certificate-Enrollment-Protocol-MS-WCCE)
-  - [CA Handler for NetGuard Certificate Lifecycle Manager](CA-Handler-for-NetGuard-Certificate-Lifecycle-Manager)
+  - [CA Handler for AWS Private CA (ACM PCA) handler](CA-Handler-for-AWS-Private-CA-ACM-PCA-handler)
   - [CA Handler for NetGuard Certificate Manager and Insta Certifier](CA-Handler-for-NetGuard-Certificate-Manager-and-Insta-Certifier)
-  - [CA Handler for OpenXPKI](CA-Handler-for-OpenXPKI)
-  - [CA Handler for XCA](CA-Handler-for-XCA)
-  - [CA Handler using CMPv2 protocol](CA-Handler-using-CMPv2-protocol)
-  - [CA Handler using EST protocol](CA-Handler-using-EST-protocol)
-  - [Dogtag CA Handler Documentation](Dogtag-CA-Handler-Documentation)
-  - [FreeIPA CA Handler User Documentation](FreeIPA-CA-Handler-User-Documentation)
-  - [Hashicorp Vault PKI CA Handler](Hashicorp-Vault-PKI-CA-Handler)
+  - [Cloudflare CFSSL](Cloudflare-CFSSL)
+  - [Digicert CertCentral](Digicert-CertCentral)
+  - [Dogtag CA](Dogtag-CA)
+  - [EJBCA / Keyfactor](EJBCA-Keyfactor)
+  - [Entrust ECS Enterprise](Entrust-ECS-Enterprise)
+  - [FreeIPA CA](FreeIPA-CA)
+  - [Generic CMPv2 protocol Handler](Generic-CMPv2-protocol-Handler)
+  - [Generic EST protocol handler](Generic-EST-protocol-handler)
+  - [Google Cloud Private CAS](Google-Cloud-Private-CAS)
+  - [HARICA CertManager](HARICA-CertManager)
+  - [Hashicorp Vault CA](Hashicorp-Vault-CA)
   - [How to Create Your Own CA Handler](How-to-Create-Your-Own-CA-Handler)
+  - [Insta ActiveCMS](Insta-ActiveCMS)
+  - [Microsoft CEP/CES (MS-XCEP / MS-WSTEP)](Microsoft-CEP-CES-MS-XCEP-MS-WSTEP)
+  - [Microsoft Certification Authority Web Enrollment Service](Microsoft-Certification-Authority-Web-Enrollment-Service)
+  - [Microsoft ICertPassage Remote Protocol (MS-ICPR)](Microsoft-ICertPassage-Remote-Protocol-MS-ICPR)
+  - [Microsoft Windows Client Certificate Enrollment Protocol (MS-WCCE)](Microsoft-Windows-Client-Certificate-Enrollment-Protocol-MS-WCCE)
+  - [NetGuard Certificate Lifecycle Manager](NetGuard-Certificate-Lifecycle-Manager)
+  - [OpenSSL-based CA Stored on Local File System](OpenSSL-based-CA-Stored-on-Local-File-System)
+  - [OpenXPKI CA](OpenXPKI-CA)
   - [SOAP CA Handler Prototype](SOAP-CA-Handler-Prototype)
+  - [XCA](XCA)
+  - [XiPKI CA](XiPKI-CA)
 - **Features**
   - [Asynchronous Mode (`async_mode`) in acme2certifier](Asynchronous-Mode-async_mode-in-acme2certifier)
   - [Dry Run Mode](Dry-Run-Mode)
@@ -53,6 +58,7 @@
   - [Enrollment profiling via external account binding](Enrollment-profiling-via-external-account-binding)
   - [Experimental ACME dns-persist-01 Challenge Support](Experimental-ACME-dns-persist-01-Challenge-Support)
   - [External Account Binding](External-Account-Binding)
+  - [HashiCorp Vault / OpenBao EAB Handler](HashiCorp-Vault-OpenBao-EAB-Handler)
   - [Hooks](Hooks)
   - [Multi-CAhandler configuration](Multi-CAhandler-configuration)
   - [Pass Information from ACME Client to CA Handler](Pass-Information-from-ACME-Client-to-CA-Handler)
@@ -66,6 +72,7 @@
   - [Configuration options for acme2certifier](Configuration-options-for-acme2certifier)
   - [Example commands for acme clients](Example-commands-for-acme-clients)
   - [Logging in acme2certifier](Logging-in-acme2certifier)
+  - [OpenTelemetry (experimental)](OpenTelemetry-experimental)
   - [Security break-glass gate (ACME2CERTIFIER_I_KNOW_THE_RISK)](Security-break-glass-gate-ACME2CERTIFIER_I_KNOW_THE_RISK)
 - **Operations**
   - [CA Polling to Check Pending Enrollment Requests](CA-Polling-to-Check-Pending-Enrollment-Requests)
@@ -100,20 +107,20 @@ The **data folder path** can be modified in [`docker-compose.yml`](https://githu
 
 ## Database handler selection
 
-Images ship with a baked default:
+Compose builds one image per webserver (`apache2` / `nginx`). Both WSGI and Django stacks are in-image; the entrypoint retargets Apache site conf or uWSGI module and runs the matching bootstrap.
 
-| Image tag / `CONTEXT` | `ACME_SRV_DB_HANDLER` |
+| Setting | `ACME_SRV_DB_HANDLER` |
 | --- | --- |
-| `*-wsgi` | `wsgi` |
-| `*-django` | `django` |
+| compose `.env` / `docker run -e` / Hub `apache2`/`nginx` | `wsgi` (default) |
+| Hub `*-django` alias | `django` (baked) |
 
 Precedence matches the application:
 
 1. `[DBhandler] handler_module` or `handler` in `acme_srv.cfg` (wins)
-1. `ACME_SRV_DB_HANDLER` (image default, or override with `docker run -e`)
+1. `ACME_SRV_DB_HANDLER` (compose/env, or image default)
 1. default `wsgi`
 
-You can switch the **DB backend** via cfg without rebuilding the image. That does **not** retarget the web stack: Apache/nginx config and the WSGI/Django app entry stay image-specific. Use a `django` image for a full Django deployment (settings, migrations, Django app entry).
+Switching handlers needs a **container restart**. WSGI → Django data still requires a real migration; see [Migrate WSGI to Django](Migrate-WSGI-to-Django).
 
 ## Ports
 
@@ -147,17 +154,15 @@ ports:
 
 The `.env` file allows customization, including:
 
-- **Branch Selection:** `master` or `devel`
-- **Context:** `wsgi` or `django` (selects image variant and baked `ACME_SRV_DB_HANDLER`)
-- **Web Server:** `apache2` or `nginx`
+- **Web Server:** `apache2` or `nginx` (selects Dockerfile / image name)
+- **DB handler:** `ACME_SRV_DB_HANDLER=wsgi` or `django` (runtime; cfg wins if set)
 
 Example `.env` file:
 
 ```ini
 COMPOSE_PROJECT_NAME=acme2certifier
-BRANCH=master
-CONTEXT=wsgi
 WEBSERVER=apache2
+ACME_SRV_DB_HANDLER=wsgi
 ```
 
 ### Security break-glass (`ACME2CERTIFIER_I_KNOW_THE_RISK`)
@@ -272,10 +277,10 @@ ______________________________________________________________________
 docker-compose up -d
 ```
 
-If you modify `.env`, rebuild the image:
+If you change `WEBSERVER`, rebuild. If you only change `ACME_SRV_DB_HANDLER`, recreate/restart:
 
 ```bash
-docker-compose build --no-cache
+docker compose up -d --force-recreate
 ```
 
 During startup, the **entry-point script** checks for missing configuration files in `data/`:
@@ -283,7 +288,7 @@ During startup, the **entry-point script** checks for missing configuration file
 - **Configuration file:** [`acme_srv.cfg`](../../examples/acme_srv.cfg)
 - **Stub handler:** [`skeleton_ca_handler.py`](../../acme2certifier/share/skeletons/ca_handler/skeleton_ca_handler.py)
 
-For **Django images** (when the resolved DB handler is `django`), a **project-specific `settings.py`** and migrations are also created/linked under `data/`. The entrypoint does **not** write `handler: django` into `acme_srv.cfg`; the image default comes from `ACME_SRV_DB_HANDLER`.
+When the resolved DB handler is `django`, a **project-specific `settings.py`** is created/linked under `data/`. Django migration **files** ship in the image (not under `data/migrations`). The entrypoint does **not** write `handler: django` into `acme_srv.cfg`; set it in cfg or via `ACME_SRV_DB_HANDLER`. See [Upgrading — Docker (Django)](Upgrading-acme2certifier#docker-django).
 
 When the MariaDB or PostgreSQL server requires TLS, put the server CA on the volume as `db-ca.pem` and set `DATABASES['OPTIONS']` as described in [external database support](Support-for-External-Databases#encrypting-the-django-database-connection-tls).
 
@@ -391,8 +396,13 @@ ______________________________________________________________________
 You can run the **container manually** with:
 
 ```bash
-docker run -d -p 22280:80 -p 22443:443 --rm --name=a2c-srv   -v "/home/grindsa/docker/a2c/data":/var/www/acme2certifier/volume/   grindsa/acme2certifier:apache2-wsgi
+docker run -d -p 22280:80 -p 22443:443 --rm --name=a2c-srv \
+  -e ACME_SRV_DB_HANDLER=wsgi \
+  -v "/home/grindsa/docker/a2c/data":/var/www/acme2certifier/volume/ \
+  grindsa/acme2certifier:apache2
 ```
+
+Legacy tags `apache2-wsgi` / `apache2-django` remain available during the transition.
 
 This will:
 

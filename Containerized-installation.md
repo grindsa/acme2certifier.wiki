@@ -26,26 +26,31 @@
   - [How to build an acme2certifier cluster on Ubuntu 24.04](How-to-build-an-acme2certifier-cluster-on-Ubuntu-24.04)
 - **CA Handlers**
   - [ACME CA Handler](ACME-CA-Handler)
-  - [CA Handler for an OpenSSL-based CA Stored on Local File System](CA-Handler-for-an-OpenSSL-based-CA-Stored-on-Local-File-System)
-  - [CA Handler for Digicert CertCentral](CA-Handler-for-Digicert-CertCentral)
-  - [CA Handler for EJBCA](CA-Handler-for-EJBCA)
-  - [CA Handler for Entrust ECS Enterprise](CA-Handler-for-Entrust-ECS-Enterprise)
-  - [CA Handler for HARICA CertManager](CA-Handler-for-HARICA-CertManager)
-  - [CA Handler for Insta](CA-Handler-for-Insta)
-  - [CA Handler for Microsoft Certification Authority Web Enrollment Service](CA-Handler-for-Microsoft-Certification-Authority-Web-Enrollment-Service)
-  - [CA Handler for Microsoft ICertPassage Remote Protocol (MS-ICPR)](CA-Handler-for-Microsoft-ICertPassage-Remote-Protocol-MS-ICPR)
-  - [CA Handler for Microsoft Windows Client Certificate Enrollment Protocol (MS-WCCE)](CA-Handler-for-Microsoft-Windows-Client-Certificate-Enrollment-Protocol-MS-WCCE)
-  - [CA Handler for NetGuard Certificate Lifecycle Manager](CA-Handler-for-NetGuard-Certificate-Lifecycle-Manager)
+  - [CA Handler for AWS Private CA (ACM PCA) handler](CA-Handler-for-AWS-Private-CA-ACM-PCA-handler)
   - [CA Handler for NetGuard Certificate Manager and Insta Certifier](CA-Handler-for-NetGuard-Certificate-Manager-and-Insta-Certifier)
-  - [CA Handler for OpenXPKI](CA-Handler-for-OpenXPKI)
-  - [CA Handler for XCA](CA-Handler-for-XCA)
-  - [CA Handler using CMPv2 protocol](CA-Handler-using-CMPv2-protocol)
-  - [CA Handler using EST protocol](CA-Handler-using-EST-protocol)
-  - [Dogtag CA Handler Documentation](Dogtag-CA-Handler-Documentation)
-  - [FreeIPA CA Handler User Documentation](FreeIPA-CA-Handler-User-Documentation)
-  - [Hashicorp Vault PKI CA Handler](Hashicorp-Vault-PKI-CA-Handler)
+  - [Cloudflare CFSSL](Cloudflare-CFSSL)
+  - [Digicert CertCentral](Digicert-CertCentral)
+  - [Dogtag CA](Dogtag-CA)
+  - [EJBCA / Keyfactor](EJBCA-Keyfactor)
+  - [Entrust ECS Enterprise](Entrust-ECS-Enterprise)
+  - [FreeIPA CA](FreeIPA-CA)
+  - [Generic CMPv2 protocol Handler](Generic-CMPv2-protocol-Handler)
+  - [Generic EST protocol handler](Generic-EST-protocol-handler)
+  - [Google Cloud Private CAS](Google-Cloud-Private-CAS)
+  - [HARICA CertManager](HARICA-CertManager)
+  - [Hashicorp Vault CA](Hashicorp-Vault-CA)
   - [How to Create Your Own CA Handler](How-to-Create-Your-Own-CA-Handler)
+  - [Insta ActiveCMS](Insta-ActiveCMS)
+  - [Microsoft CEP/CES (MS-XCEP / MS-WSTEP)](Microsoft-CEP-CES-MS-XCEP-MS-WSTEP)
+  - [Microsoft Certification Authority Web Enrollment Service](Microsoft-Certification-Authority-Web-Enrollment-Service)
+  - [Microsoft ICertPassage Remote Protocol (MS-ICPR)](Microsoft-ICertPassage-Remote-Protocol-MS-ICPR)
+  - [Microsoft Windows Client Certificate Enrollment Protocol (MS-WCCE)](Microsoft-Windows-Client-Certificate-Enrollment-Protocol-MS-WCCE)
+  - [NetGuard Certificate Lifecycle Manager](NetGuard-Certificate-Lifecycle-Manager)
+  - [OpenSSL-based CA Stored on Local File System](OpenSSL-based-CA-Stored-on-Local-File-System)
+  - [OpenXPKI CA](OpenXPKI-CA)
   - [SOAP CA Handler Prototype](SOAP-CA-Handler-Prototype)
+  - [XCA](XCA)
+  - [XiPKI CA](XiPKI-CA)
 - **Features**
   - [Asynchronous Mode (`async_mode`) in acme2certifier](Asynchronous-Mode-async_mode-in-acme2certifier)
   - [Dry Run Mode](Dry-Run-Mode)
@@ -53,6 +58,7 @@
   - [Enrollment profiling via external account binding](Enrollment-profiling-via-external-account-binding)
   - [Experimental ACME dns-persist-01 Challenge Support](Experimental-ACME-dns-persist-01-Challenge-Support)
   - [External Account Binding](External-Account-Binding)
+  - [HashiCorp Vault / OpenBao EAB Handler](HashiCorp-Vault-OpenBao-EAB-Handler)
   - [Hooks](Hooks)
   - [Multi-CAhandler configuration](Multi-CAhandler-configuration)
   - [Pass Information from ACME Client to CA Handler](Pass-Information-from-ACME-Client-to-CA-Handler)
@@ -66,6 +72,7 @@
   - [Configuration options for acme2certifier](Configuration-options-for-acme2certifier)
   - [Example commands for acme clients](Example-commands-for-acme-clients)
   - [Logging in acme2certifier](Logging-in-acme2certifier)
+  - [OpenTelemetry (experimental)](OpenTelemetry-experimental)
   - [Security break-glass gate (ACME2CERTIFIER_I_KNOW_THE_RISK)](Security-break-glass-gate-ACME2CERTIFIER_I_KNOW_THE_RISK)
 - **Operations**
   - [CA Polling to Check Pending Enrollment Requests](CA-Polling-to-Check-Pending-Enrollment-Requests)
@@ -81,21 +88,33 @@
 
 See [acme2certifier in Docker](Containerized-Installation-Using-Apache2-or-Nginx-as-Web-Server-with-WSGI-or-Django).
 
-Images are Ubuntu **26.04**-based and install from a prebuilt `.deb`. Variants differ by web stack (`*-wsgi` vs `*-django`, apache2/nginx). Upgrading or rolling back tags: see [Upgrading — Docker WSGI vs Django](Upgrading-acme2certifier#docker-wsgi-vs-django-and-rollback).
+Images are Ubuntu **26.04**-based and install from a prebuilt `.deb`. Each webserver image (`apache2`, `nginx`) includes both WSGI and Django stacks; the DB backend is selected at runtime. Upgrading or rolling back: see [Upgrading — Docker WSGI vs Django](Upgrading-acme2certifier#docker-wsgi-vs-django-and-rollback).
+
+Security-disable options in `acme_srv.cfg` need `ACME2CERTIFIER_I_KNOW_THE_RISK` in the container environment — see [Security break-glass gate](Security-break-glass-gate-ACME2CERTIFIER_I_KNOW_THE_RISK).
 
 Security-disable options in `acme_srv.cfg` need `ACME2CERTIFIER_I_KNOW_THE_RISK` in the container environment — see [Security break-glass gate](Security-break-glass-gate-ACME2CERTIFIER_I_KNOW_THE_RISK).
 
 ## Image tag vs `[DBhandler] handler:`
 
-Docker images are tagged by web stack (`*-wsgi` vs `*-django`). Each image also sets `ACME_SRV_DB_HANDLER`. That can look like the same choice twice.
+One Dockerfile per webserver (`examples/Docker/{apache2,nginx}/Dockerfile`).
+
+## Hub tags
+
+| Tag | Meaning |
+| --- | --- |
+| `apache2` / `nginx` (and `VERSION-apache2` / `VERSION-nginx`) | Primary images (default handler `wsgi`). `latest` → `apache2`. |
+| `*-wsgi` | Same digest as the primary webserver tag (compat alias). |
+| `*-django` | Thin alias (`FROM` primary + `ENV ACME_SRV_DB_HANDLER=django`) so pull-and-run without cfg still boots Django. |
+
+For the time being we will still publish the legacy `*-wsgi` / `*-django` tags for compatibility reasons.
 
 They control different things:
 
-- **Image tag** — Apache/nginx and uWSGI/mod_wsgi wiring (how HTTP reaches Python).
-- **`[DBhandler] handler:`** — which database backend the ACME core uses (`wsgi` = SQLite file, `django` = Django ORM).
+- **Image tag (webserver)** — Apache vs nginx (how HTTP reaches Python).
+- **`[DBhandler] handler:` / `ACME_SRV_DB_HANDLER`** — which database backend the ACME core uses (`wsgi` = SQLite file, `django` = Django ORM). The entrypoint also retargets the web entry (Apache site conf or uWSGI module) and bootstrap for that handler.
 
-Precedence: `acme_srv.cfg` → `ACME_SRV_DB_HANDLER` → default `wsgi`. The entrypoint and `a2c-manage` read the resolved value (for example to bootstrap Django settings and migrations).
+Precedence: `acme_srv.cfg` → `ACME_SRV_DB_HANDLER` → default `wsgi`.
 
-**Today:** keep tag and `handler:` aligned. Changing only cfg does not switch the baked-in web entry. On a matching image you may omit `handler:` and rely on the image default.
+**Switching handlers** requires a container restart (Apache/uWSGI already loaded). WSGI → Django data migration remains a real migration ([Migrate WSGI to Django](Migrate-WSGI-to-Django)); consolidation only removes the image barrier.
 
-**Why cfg at all:** one setting works the same on pip, DEB, RPM, and Docker — the same surface as `handler_module` for CA handlers. The long-term goal is a single image where switching WSGI ↔ Django is a cfg and migration change, not a retag. Separate tags remain until that procedure is in place.
+**Django schema files:** migration modules ship in the image/package. The volume needs `settings.py` (and cfg/DB/CA material), not a local `migrations/` tree. Stale `volume/migrations` from older images is ignored — see [Upgrading — Docker (Django)](Upgrading-acme2certifier#docker-django).

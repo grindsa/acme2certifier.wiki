@@ -26,26 +26,31 @@
   - [How to build an acme2certifier cluster on Ubuntu 24.04](How-to-build-an-acme2certifier-cluster-on-Ubuntu-24.04)
 - **CA Handlers**
   - [ACME CA Handler](ACME-CA-Handler)
-  - [CA Handler for an OpenSSL-based CA Stored on Local File System](CA-Handler-for-an-OpenSSL-based-CA-Stored-on-Local-File-System)
-  - [CA Handler for Digicert CertCentral](CA-Handler-for-Digicert-CertCentral)
-  - [CA Handler for EJBCA](CA-Handler-for-EJBCA)
-  - [CA Handler for Entrust ECS Enterprise](CA-Handler-for-Entrust-ECS-Enterprise)
-  - [CA Handler for HARICA CertManager](CA-Handler-for-HARICA-CertManager)
-  - [CA Handler for Insta](CA-Handler-for-Insta)
-  - [CA Handler for Microsoft Certification Authority Web Enrollment Service](CA-Handler-for-Microsoft-Certification-Authority-Web-Enrollment-Service)
-  - [CA Handler for Microsoft ICertPassage Remote Protocol (MS-ICPR)](CA-Handler-for-Microsoft-ICertPassage-Remote-Protocol-MS-ICPR)
-  - [CA Handler for Microsoft Windows Client Certificate Enrollment Protocol (MS-WCCE)](CA-Handler-for-Microsoft-Windows-Client-Certificate-Enrollment-Protocol-MS-WCCE)
-  - [CA Handler for NetGuard Certificate Lifecycle Manager](CA-Handler-for-NetGuard-Certificate-Lifecycle-Manager)
+  - [CA Handler for AWS Private CA (ACM PCA) handler](CA-Handler-for-AWS-Private-CA-ACM-PCA-handler)
   - [CA Handler for NetGuard Certificate Manager and Insta Certifier](CA-Handler-for-NetGuard-Certificate-Manager-and-Insta-Certifier)
-  - [CA Handler for OpenXPKI](CA-Handler-for-OpenXPKI)
-  - [CA Handler for XCA](CA-Handler-for-XCA)
-  - [CA Handler using CMPv2 protocol](CA-Handler-using-CMPv2-protocol)
-  - [CA Handler using EST protocol](CA-Handler-using-EST-protocol)
-  - [Dogtag CA Handler Documentation](Dogtag-CA-Handler-Documentation)
-  - [FreeIPA CA Handler User Documentation](FreeIPA-CA-Handler-User-Documentation)
-  - [Hashicorp Vault PKI CA Handler](Hashicorp-Vault-PKI-CA-Handler)
+  - [Cloudflare CFSSL](Cloudflare-CFSSL)
+  - [Digicert CertCentral](Digicert-CertCentral)
+  - [Dogtag CA](Dogtag-CA)
+  - [EJBCA / Keyfactor](EJBCA-Keyfactor)
+  - [Entrust ECS Enterprise](Entrust-ECS-Enterprise)
+  - [FreeIPA CA](FreeIPA-CA)
+  - [Generic CMPv2 protocol Handler](Generic-CMPv2-protocol-Handler)
+  - [Generic EST protocol handler](Generic-EST-protocol-handler)
+  - [Google Cloud Private CAS](Google-Cloud-Private-CAS)
+  - [HARICA CertManager](HARICA-CertManager)
+  - [Hashicorp Vault CA](Hashicorp-Vault-CA)
   - [How to Create Your Own CA Handler](How-to-Create-Your-Own-CA-Handler)
+  - [Insta ActiveCMS](Insta-ActiveCMS)
+  - [Microsoft CEP/CES (MS-XCEP / MS-WSTEP)](Microsoft-CEP-CES-MS-XCEP-MS-WSTEP)
+  - [Microsoft Certification Authority Web Enrollment Service](Microsoft-Certification-Authority-Web-Enrollment-Service)
+  - [Microsoft ICertPassage Remote Protocol (MS-ICPR)](Microsoft-ICertPassage-Remote-Protocol-MS-ICPR)
+  - [Microsoft Windows Client Certificate Enrollment Protocol (MS-WCCE)](Microsoft-Windows-Client-Certificate-Enrollment-Protocol-MS-WCCE)
+  - [NetGuard Certificate Lifecycle Manager](NetGuard-Certificate-Lifecycle-Manager)
+  - [OpenSSL-based CA Stored on Local File System](OpenSSL-based-CA-Stored-on-Local-File-System)
+  - [OpenXPKI CA](OpenXPKI-CA)
   - [SOAP CA Handler Prototype](SOAP-CA-Handler-Prototype)
+  - [XCA](XCA)
+  - [XiPKI CA](XiPKI-CA)
 - **Features**
   - [Asynchronous Mode (`async_mode`) in acme2certifier](Asynchronous-Mode-async_mode-in-acme2certifier)
   - [Dry Run Mode](Dry-Run-Mode)
@@ -53,6 +58,7 @@
   - [Enrollment profiling via external account binding](Enrollment-profiling-via-external-account-binding)
   - [Experimental ACME dns-persist-01 Challenge Support](Experimental-ACME-dns-persist-01-Challenge-Support)
   - [External Account Binding](External-Account-Binding)
+  - [HashiCorp Vault / OpenBao EAB Handler](HashiCorp-Vault-OpenBao-EAB-Handler)
   - [Hooks](Hooks)
   - [Multi-CAhandler configuration](Multi-CAhandler-configuration)
   - [Pass Information from ACME Client to CA Handler](Pass-Information-from-ACME-Client-to-CA-Handler)
@@ -66,6 +72,7 @@
   - [Configuration options for acme2certifier](Configuration-options-for-acme2certifier)
   - [Example commands for acme clients](Example-commands-for-acme-clients)
   - [Logging in acme2certifier](Logging-in-acme2certifier)
+  - [OpenTelemetry (experimental)](OpenTelemetry-experimental)
   - [Security break-glass gate (ACME2CERTIFIER_I_KNOW_THE_RISK)](Security-break-glass-gate-ACME2CERTIFIER_I_KNOW_THE_RISK)
 - **Operations**
   - [CA Polling to Check Pending Enrollment Requests](CA-Polling-to-Check-Pending-Enrollment-Requests)
@@ -196,7 +203,7 @@ ______________________________________________________________________
 
 1. Backup the volume (`data/` or your compose mount → `/var/www/acme2certifier/volume`).
 
-1. Pull the matching image tag (`*-wsgi`, apache2 or nginx). Keep the same webserver variant.
+1. Pull the matching webserver image (`apache2` / `nginx`, or legacy `*-wsgi`). Keep the same webserver variant.
 
 1. On the volume, edit `acme_srv.cfg` → set `handler_module` / `eab_handler_module` / `hooks_module` as above. Set `[DBhandler] handler: wsgi` (or omit; image default is wsgi).
 
@@ -214,9 +221,11 @@ ______________________________________________________________________
 
 ## Docker (Django)
 
-Same as WSGI, but:
+Same as WSGI, but on the same webserver image (`apache2` / `nginx`, or legacy `*-django`).
 
-1. Use a `*-django` image tag (do not switch WSGI↔Django via cfg alone). Keep the volume, including `migrations/` (entrypoint symlinks the package migrations dir to the volume).
+Migration **files** ship in the image (same as DEB/RPM). Applied state lives in the DB (`django_migrations`). The volume needs `acme_srv.cfg`, `settings.py`, and DB/CA material — **not** `migrations/`.
+
+1. Keep the volume (`acme_srv.cfg`, `settings.py`, DB). Stale `volume/migrations/` from older images is **ignored**; safe to delete after a successful upgrade. Prefer `docker compose up -d --force-recreate` so a legacy package→volume migrations symlink is not left on an old container layer.
 
 1. Edit `volume/settings.py`:
 
@@ -229,7 +238,7 @@ Same as WSGI, but:
    WSGI_APPLICATION = "acme2certifier.django_project.wsgi.application"
    ```
 
-1. Set `[DBhandler] handler: django` in `volume/acme_srv.cfg`.
+1. Set `[DBhandler] handler: django` in `volume/acme_srv.cfg` (or `ACME_SRV_DB_HANDLER=django` in compose `.env`). Recreate the container so the entrypoint retargets Apache/uWSGI and runs Django bootstrap (`a2c-schema-update --mode django`).
 
 1. After start, ensure migrations ran (entrypoint usually does this). If needed:
 
@@ -240,35 +249,54 @@ Same as WSGI, but:
 
 1. Verify: `curl -sS http://127.0.0.1:<host-port>/directory`
 
+### Docker Django: migration history inventory / repair
+
+`__dbversion__` (housekeeping) and the Django migration graph are separate. Having all current image migrations on an old volume is **not** guaranteed.
+
+| Class | Meaning | Action |
+| --- | --- | --- |
+| A / B | `django_migrations` is a prefix of the image chain (`0001`…`000N`, same names) | Normal start / `a2c-schema-update --mode django` |
+| C | Tables exist but `django_migrations` empty or incomplete | Backup DB; confirm DDL matches image models; then opt-in `a2c-manage migrate --fake-initial` and/or `--fake` for recorded-but-unapplied gaps — **never** auto-faked by the entrypoint |
+| D / E | History names not in the image, or same name with different file content | Backup DB; support playbook — align history or re-bootstrap via supported tools; do not trust `volume/migrations` |
+| F | WSGI DB / mixed path | [Migrate WSGI to Django](Migrate-WSGI-to-Django) |
+
+Inventory (before or after a failed start):
+
+```bash
+docker compose exec <service> a2c-manage showmigrations acme_srv
+# compare applied names to the image tree under
+# /usr/lib/python3/dist-packages/acme2certifier/django_app/migrations/
+```
+
+Also compare `housekeeping.dbversion` to the image `__dbversion__`. If schema update fails, fix history with the table above — do not use `--fake` unless you have confirmed the schema already matches.
+
 ### Docker: WSGI vs Django (and rollback)
 
-Image tags encode the web stack (`*-wsgi` vs `*-django`, plus apache2/nginx).
-`[DBhandler] handler:` in `acme_srv.cfg` selects the DB backend but does **not** retarget the baked-in web entry — keep both aligned for now. Background: [Image tag vs handler](Containerized-installation#image-tag-vs-dbhandler-handler).
+Webserver image (`apache2` / `nginx`) plus runtime handler selection. Background: [Image tag vs handler](Containerized-installation#image-tag-vs-dbhandler-handler).
 
-| You run | Image tag must be | Volume must include |
+| You run | Image | Volume must include |
 | --- | --- | --- |
-| WSGI | `*-wsgi` | `acme_srv.cfg`, DB, CA material |
-| Django | `*-django` | above + `settings.py`, `migrations/` |
+| WSGI | `apache2` / `nginx` (default wsgi) | `acme_srv.cfg`, DB, CA material |
+| Django | same image; `handler: django` or `ACME_SRV_DB_HANDLER=django` | above + `settings.py` (not `migrations/`) |
 
-**Wrong tag pulled (e.g. `*-django` on a WSGI volume):**
+Legacy Hub tags `*-wsgi` (same digest as primary) / `*-django` (thin ENV alias) still work; prefer the webserver tag + cfg/env.
+
+**Wrong handler on a volume (e.g. django mode on a WSGI-only volume):**
 
 1. Do **not** run `docker compose down -v` (destroys the volume).
 
-1. Revert `docker-compose.yml` (or `.env`) to the previous image tag.
-
-1. If you already edited `volume/acme_srv.cfg` or `volume/settings.py`, restore from backup — or set `[DBhandler] handler:` back to match the image you roll back to.
+1. Set `[DBhandler] handler:` / `ACME_SRV_DB_HANDLER` back to match the volume (or restore cfg from backup).
 
 1. Recreate the container:
 
    ```bash
-   docker compose pull
    docker compose up -d --force-recreate
    curl -sS http://127.0.0.1:<host-port>/directory
    ```
 
 1. Check logs: `docker compose logs --tail=50 <service>`.
 
-**Intentional WSGI → Django (or reverse):** treat as a migration, not a tag swap. Follow [Migrate WSGI to Django](Migrate-WSGI-to-Django) for the full export/import/check flow, then apply Docker-specific stack alignment from [Docker (Django)](#docker-django) and [Docker (WSGI)](#docker-wsgi).
+**Intentional WSGI → Django (or reverse):** treat as a migration, not an env flip alone. Follow [Migrate WSGI to Django](Migrate-WSGI-to-Django) for the full export/import/check flow, then apply Docker-specific stack alignment from [Docker (Django)](#docker-django) and [Docker (WSGI)](#docker-wsgi).
 
 ______________________________________________________________________
 
@@ -305,7 +333,7 @@ Paths: `/var/www/acme2certifier`, config `/var/www/acme2certifier/acme_srv.cfg`.
 
 ## DEB (Django)
 
-1. Backup cfg, DB (includes `django_migrations` history), and `settings.py` (if customized). Migration *files* ship in the package — no separate migrations directory to preserve (unlike Docker).
+1. Backup cfg, DB (includes `django_migrations` history), and `settings.py` (if customized). Migration *files* ship in the package — no separate migrations directory to preserve (same as Docker).
 
 1. Install with Django mode:
 

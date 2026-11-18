@@ -26,26 +26,31 @@
   - [How to build an acme2certifier cluster on Ubuntu 24.04](How-to-build-an-acme2certifier-cluster-on-Ubuntu-24.04)
 - **CA Handlers**
   - [ACME CA Handler](ACME-CA-Handler)
-  - [CA Handler for an OpenSSL-based CA Stored on Local File System](CA-Handler-for-an-OpenSSL-based-CA-Stored-on-Local-File-System)
-  - [CA Handler for Digicert CertCentral](CA-Handler-for-Digicert-CertCentral)
-  - [CA Handler for EJBCA](CA-Handler-for-EJBCA)
-  - [CA Handler for Entrust ECS Enterprise](CA-Handler-for-Entrust-ECS-Enterprise)
-  - [CA Handler for HARICA CertManager](CA-Handler-for-HARICA-CertManager)
-  - [CA Handler for Insta](CA-Handler-for-Insta)
-  - [CA Handler for Microsoft Certification Authority Web Enrollment Service](CA-Handler-for-Microsoft-Certification-Authority-Web-Enrollment-Service)
-  - [CA Handler for Microsoft ICertPassage Remote Protocol (MS-ICPR)](CA-Handler-for-Microsoft-ICertPassage-Remote-Protocol-MS-ICPR)
-  - [CA Handler for Microsoft Windows Client Certificate Enrollment Protocol (MS-WCCE)](CA-Handler-for-Microsoft-Windows-Client-Certificate-Enrollment-Protocol-MS-WCCE)
-  - [CA Handler for NetGuard Certificate Lifecycle Manager](CA-Handler-for-NetGuard-Certificate-Lifecycle-Manager)
+  - [CA Handler for AWS Private CA (ACM PCA) handler](CA-Handler-for-AWS-Private-CA-ACM-PCA-handler)
   - [CA Handler for NetGuard Certificate Manager and Insta Certifier](CA-Handler-for-NetGuard-Certificate-Manager-and-Insta-Certifier)
-  - [CA Handler for OpenXPKI](CA-Handler-for-OpenXPKI)
-  - [CA Handler for XCA](CA-Handler-for-XCA)
-  - [CA Handler using CMPv2 protocol](CA-Handler-using-CMPv2-protocol)
-  - [CA Handler using EST protocol](CA-Handler-using-EST-protocol)
-  - [Dogtag CA Handler Documentation](Dogtag-CA-Handler-Documentation)
-  - [FreeIPA CA Handler User Documentation](FreeIPA-CA-Handler-User-Documentation)
-  - [Hashicorp Vault PKI CA Handler](Hashicorp-Vault-PKI-CA-Handler)
+  - [Cloudflare CFSSL](Cloudflare-CFSSL)
+  - [Digicert CertCentral](Digicert-CertCentral)
+  - [Dogtag CA](Dogtag-CA)
+  - [EJBCA / Keyfactor](EJBCA-Keyfactor)
+  - [Entrust ECS Enterprise](Entrust-ECS-Enterprise)
+  - [FreeIPA CA](FreeIPA-CA)
+  - [Generic CMPv2 protocol Handler](Generic-CMPv2-protocol-Handler)
+  - [Generic EST protocol handler](Generic-EST-protocol-handler)
+  - [Google Cloud Private CAS](Google-Cloud-Private-CAS)
+  - [HARICA CertManager](HARICA-CertManager)
+  - [Hashicorp Vault CA](Hashicorp-Vault-CA)
   - [How to Create Your Own CA Handler](How-to-Create-Your-Own-CA-Handler)
+  - [Insta ActiveCMS](Insta-ActiveCMS)
+  - [Microsoft CEP/CES (MS-XCEP / MS-WSTEP)](Microsoft-CEP-CES-MS-XCEP-MS-WSTEP)
+  - [Microsoft Certification Authority Web Enrollment Service](Microsoft-Certification-Authority-Web-Enrollment-Service)
+  - [Microsoft ICertPassage Remote Protocol (MS-ICPR)](Microsoft-ICertPassage-Remote-Protocol-MS-ICPR)
+  - [Microsoft Windows Client Certificate Enrollment Protocol (MS-WCCE)](Microsoft-Windows-Client-Certificate-Enrollment-Protocol-MS-WCCE)
+  - [NetGuard Certificate Lifecycle Manager](NetGuard-Certificate-Lifecycle-Manager)
+  - [OpenSSL-based CA Stored on Local File System](OpenSSL-based-CA-Stored-on-Local-File-System)
+  - [OpenXPKI CA](OpenXPKI-CA)
   - [SOAP CA Handler Prototype](SOAP-CA-Handler-Prototype)
+  - [XCA](XCA)
+  - [XiPKI CA](XiPKI-CA)
 - **Features**
   - [Asynchronous Mode (`async_mode`) in acme2certifier](Asynchronous-Mode-async_mode-in-acme2certifier)
   - [Dry Run Mode](Dry-Run-Mode)
@@ -53,6 +58,7 @@
   - [Enrollment profiling via external account binding](Enrollment-profiling-via-external-account-binding)
   - [Experimental ACME dns-persist-01 Challenge Support](Experimental-ACME-dns-persist-01-Challenge-Support)
   - [External Account Binding](External-Account-Binding)
+  - [HashiCorp Vault / OpenBao EAB Handler](HashiCorp-Vault-OpenBao-EAB-Handler)
   - [Hooks](Hooks)
   - [Multi-CAhandler configuration](Multi-CAhandler-configuration)
   - [Pass Information from ACME Client to CA Handler](Pass-Information-from-ACME-Client-to-CA-Handler)
@@ -66,6 +72,7 @@
   - [Configuration options for acme2certifier](Configuration-options-for-acme2certifier)
   - [Example commands for acme clients](Example-commands-for-acme-clients)
   - [Logging in acme2certifier](Logging-in-acme2certifier)
+  - [OpenTelemetry (experimental)](OpenTelemetry-experimental)
   - [Security break-glass gate (ACME2CERTIFIER_I_KNOW_THE_RISK)](Security-break-glass-gate-ACME2CERTIFIER_I_KNOW_THE_RISK)
 - **Operations**
   - [CA Polling to Check Pending Enrollment Requests](CA-Polling-to-Check-Pending-Enrollment-Requests)
@@ -262,11 +269,11 @@ Typical root: `/opt/acme2certifier`.
 
 ## Docker Migration
 
-Use matching web stack tags; do not switch only `handler:` in cfg.
+Use the same webserver image (`apache2` / `nginx`). Switching handlers is a cfg/env + data migration, not a retag. Legacy Hub `*-django` tags remain available for pull-and-run defaults.
 
 1. Stop/quiet writers and back up the full mounted volume.
 
-1. Export from current `*-wsgi` runtime:
+1. Export from the current WSGI runtime:
 
    ```bash
    docker compose exec <service> a2c-wsgi2django export \
@@ -274,19 +281,23 @@ Use matching web stack tags; do not switch only `handler:` in cfg.
      --out /var/www/acme2certifier/volume/dump.json
    ```
 
-1. Update image tag from `*-wsgi` to matching `*-django` variant.
-
 1. In volume config:
 
    - set `volume/acme_srv.cfg` to `[DBhandler] handler: django`
    - ensure `volume/settings.py` references `acme2certifier.django_app.apps.AcmeSrvConfig`
+   - optionally set compose `.env` `ACME_SRV_DB_HANDLER=django` (cfg wins when both are set)
+   - do **not** rely on `volume/migrations` — migration files come from the image
 
-1. Recreate container and run Django schema setup if needed:
+1. Recreate the container so the entrypoint retargets Apache/uWSGI and bootstraps Django (`a2c-schema-update --mode django` + `loaddata status`):
 
    ```bash
-   docker compose pull
    docker compose up -d --force-recreate
-   docker compose exec <service> a2c-manage migrate
+   ```
+
+   If needed manually:
+
+   ```bash
+   docker compose exec <service> a2c-schema-update --mode django
    docker compose exec <service> a2c-manage loaddata status
    ```
 
@@ -325,7 +336,7 @@ If migration fails:
 1. Restore backed-up `acme_srv.cfg`, database, and runtime material.
 1. Restore previous WSGI deployment flavor:
    - pip/deb/rpm: WSGI web entry + `[DBhandler] handler: wsgi`
-   - docker: previous `*-wsgi` image tag plus original volume content
+   - docker: same webserver image with `[DBhandler] handler: wsgi` (or `ACME_SRV_DB_HANDLER=wsgi`) plus original volume content
 1. Start services and verify `/directory`.
 
 ## Troubleshooting
@@ -343,4 +354,6 @@ If migration fails:
 - `ImproperlyConfigured: ACME2CERTIFIER_SECRET_KEY`:
   - export `ACME2CERTIFIER_SECRET_KEY` (e.g. via `a2c-django-secret-keygen`) and `ACME2CERTIFIER_ALLOWED_HOSTS` before `a2c-manage`; or run `a2c-schema-update --mode django` / use install-script persistence — see [Prerequisites](#prerequisites) and [Django deployment environment variables](Django-deployment-environment-variables).
 - Docker runs wrong backend after migration:
-  - ensure both image tag (`*-django`) and cfg (`handler: django`) match.
+  - ensure cfg (`handler: django`) or `ACME_SRV_DB_HANDLER=django`, then recreate/restart the container so the entrypoint retargets the web stack.
+- Docker Django schema update fails after upgrade:
+  - `volume/migrations` is ignored; inventory `django_migrations` vs the image chain — see [Upgrading — Docker (Django)](Upgrading-acme2certifier#docker-django).
